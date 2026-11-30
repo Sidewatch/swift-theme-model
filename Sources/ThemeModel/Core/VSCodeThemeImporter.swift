@@ -68,7 +68,10 @@ public enum VSCodeThemeImporter {
             ansiBrightBlack: ui.ansi("BrightBlack"), ansiBrightRed: ui.ansi("BrightRed"),
             ansiBrightGreen: ui.ansi("BrightGreen"), ansiBrightYellow: ui.ansi("BrightYellow"),
             ansiBrightBlue: ui.ansi("BrightBlue"), ansiBrightMagenta: ui.ansi("BrightMagenta"),
-            ansiBrightCyan: ui.ansi("BrightCyan"), ansiBrightWhite: ui.ansi("BrightWhite"))
+            ansiBrightCyan: ui.ansi("BrightCyan"), ansiBrightWhite: ui.ansi("BrightWhite"),
+            // VS Code's own order: the guide colour, its older name, then the whitespace colour it
+            // defaults to. A theme that sets none leaves it to the palette.
+            indentGuide: ui.firstHex("editorIndentGuide.background1", "editorIndentGuide.background", "editorWhitespace.foreground"))
     }
 
     /// "light" or "dark". Many theme JSONs omit `type` (it lives in the extension manifest), so

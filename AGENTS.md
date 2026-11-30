@@ -8,14 +8,20 @@ A tiny, dependency-free editor **theme model** + a robust **VS Code theme import
 
 ## Module map
 
-- `Support/` — VSCodeTokenRules (scope → foreground, last rule wins), VSCodeUIColors (the colors map)
+- `Support/` — VSCodeTokenRules (scope → foreground, last rule wins), VSCodeUIColors (the colors map; `firstHex` reads the first key a theme sets), ThemePalette+Identifier (the colour of plain names, explicit or derived; `blendHex`), ThemePalette+IndentGuide (the guide colour, explicit or derived, and the same colour as an overlay)
 - `Core/` — the engine: BuiltInThemes, VSCodeThemeImporter
-- `Models/` — value types — the shape of a thing, nothing else: ANSIColors, ThemePalette
+- `Models/` — value types — the shape of a thing, nothing else: ANSIColors, ThemePalette, ThemeOverlay (a colour and the opacity to lay it at)
 
 ## Rules
 
 Read `CONTRIBUTING.md` for the folder layout and the pull-request rules.
 
 @CONTRIBUTING.md
+
+- **A new palette colour is optional, derived when absent, and written out by every built-in.** A palette saved
+  before the colour existed must still decode (`indentGuide`, `selectionText` and `identifier` are the pattern), the
+  importer leaves it nil unless the theme says, and `testEveryBuiltInSetsEveryColour` fails a built-in that leaves it
+  to the derivation. A published theme's value comes from its authors' own file, named in its doc comment, and a test
+  holds each one as written there.
 
 - **Auditing? Read `AUDIT.md` first** — what the last full audit checked and fixed, and the known non-issues to skip; extend it, do not redo it.

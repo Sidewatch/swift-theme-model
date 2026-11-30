@@ -25,11 +25,6 @@ extension ThemePalette {
     /// `from` moved `fraction` of the way toward `to`, both `#RRGGBB`, as `#RRGGBB`; nil when either is
     /// not a six-digit hex colour.
     static func blendHex(_ from: String, toward to: String, fraction: Double) -> String? {
-        func channels(_ hex: String) -> [Double]? {
-            let digits = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex
-            guard digits.count == 6, let value = UInt32(digits, radix: 16) else { return nil }
-            return [Double((value >> 16) & 0xFF), Double((value >> 8) & 0xFF), Double(value & 0xFF)]
-        }
         guard let a = channels(from), let b = channels(to) else { return nil }
         let mixed = zip(a, b).map { Int(($0 + ($1 - $0) * fraction).rounded()) }
         return String(format: "#%02X%02X%02X", mixed[0], mixed[1], mixed[2])

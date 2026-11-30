@@ -57,6 +57,9 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// Plain names — the identifiers no other role claims. Optional so palettes written before it existed
     /// still decode; read it through ``resolvedIdentifier``, which derives one when it is absent.
     public var identifier: String?
+    /// The editor's indent guides, as they look on the ``background``. Optional so palettes written before
+    /// it existed still decode; read it through ``resolvedIndentGuide``, which derives one when it is absent.
+    public var indentGuide: String?
 
     // Accents / chrome
 
@@ -173,11 +176,13 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         ansiBrightBlue: String? = nil, ansiBrightMagenta: String? = nil,
         ansiBrightCyan: String? = nil, ansiBrightWhite: String? = nil,
         selectionText: String? = nil,
-        identifier: String? = nil
+        identifier: String? = nil,
+        indentGuide: String? = nil
     ) {
         self.name = name; self.appearance = appearance
         self.selectionText = selectionText
         self.identifier = identifier
+        self.indentGuide = indentGuide
         self.background = background; self.foreground = foreground
         self.cursor = cursor; self.selection = selection
         self.comment = comment; self.string = string; self.keyword = keyword

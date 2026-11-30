@@ -699,7 +699,7 @@ final class ThemeModelTests: XCTestCase {
     }
 
     /// Nothing is left to a fallback: every built-in sets every colour the palette has, the optional
-    /// ones included (selection text, the identifier role and all 16 terminal colours), and its
+    /// ones included (selection text, the identifier role, the indent guides and all 16 terminal colours), and its
     /// terminal is its own, never the curated set a theme without one gets. A published theme's
     /// terminal colours are its authors' own (each theme's doc comment names the source).
     func testEveryBuiltInSetsEveryColour() {
@@ -711,6 +711,121 @@ final class ThemeModelTests: XCTestCase {
             XCTAssertEqual(unset, [], "\(t.name) leaves colours unset")
             XCTAssertNotEqual(t.resolvedANSI, ANSIColors.curated(isDark: t.isDark), "\(t.name) wears the fallback terminal colours")
         }
+    }
+
+    // MARK: - Indent guides
+
+    /// A palette's guide colour is optional: one written before it existed decodes and derives it,
+    /// one that sets it keeps it through the encoder.
+    func testIndentGuideIsOptionalAndRoundTrips() throws {
+        let base: [String: Any] = [
+            "name": "T", "appearance": "dark", "background": "#000000", "foreground": "#ffffff", "cursor": "#ffffff",
+            "selection": "#333333", "comment": "#888888", "string": "#00ff00", "keyword": "#ff00ff", "type": "#00ffff",
+            "number": "#ffff00", "function": "#0000ff", "variable": "#ffffff", "property": "#cccccc", "accent": "#ff8800",
+            "sidebarBackground": "#111111", "sidebarText": "#eeeeee", "tabBarBackground": "#111111", "tabText": "#aaaaaa",
+            "tabActiveText": "#ffffff", "border": "#222222", "gutterBackground": "#000000", "gutterText": "#666666",
+            "gutterActiveText": "#ffffff", "statusBackground": "#111111", "statusText": "#aaaaaa",
+        ]
+        let without = try JSONDecoder().decode(ThemePalette.self, from: JSONSerialization.data(withJSONObject: base))
+        XCTAssertNil(without.indentGuide)
+        XCTAssertEqual(without.resolvedIndentGuide, "#171717", "white, 9% of the way from black")
+        var withKey = base; withKey["indentGuide"] = "#404040"
+        let decoded = try JSONDecoder().decode(ThemePalette.self, from: JSONSerialization.data(withJSONObject: withKey))
+        XCTAssertEqual(decoded.resolvedIndentGuide, "#404040", "its own colour wins")
+        let again = try JSONDecoder().decode(ThemePalette.self, from: JSONEncoder().encode(decoded))
+        XCTAssertEqual(again.indentGuide, "#404040")
+    }
+
+    /// The importer reads the guide colour in VS Code's own order (the guide colour, its older name,
+    /// then the whitespace colour VS Code falls back to), lays an alpha over the page, and leaves a
+    /// theme that sets none of them to the palette's derivation.
+    func testTheImporterReadsTheGuideColourAsVSCodeResolvesIt() throws {
+        func guide(_ extra: [String: String]) throws -> String? {
+            var colors = ["editor.background": "#101010", "editor.foreground": "#F0F0F0"]
+            colors.merge(extra) { _, new in new }
+            let data = try JSONSerialization.data(withJSONObject: ["name": "G", "type": "dark", "colors": colors])
+            return try XCTUnwrap(VSCodeThemeImporter.palette(from: data, fallbackName: "x")).indentGuide
+        }
+        let newer = "editorIndentGuide.background1", older = "editorIndentGuide.background", whitespace = "editorWhitespace.foreground"
+        XCTAssertEqual(try guide([newer: "#aabbcc", older: "#111111", whitespace: "#222222"]), "#aabbcc")
+        XCTAssertEqual(try guide([older: "#111111", whitespace: "#222222"]), "#111111")
+        XCTAssertEqual(try guide([whitespace: "#222222"]), "#222222")
+        XCTAssertEqual(try guide([newer: "#ffffff80"]), "#888888", "half-white over #101010")
+        XCTAssertEqual(try guide([newer: "nonsense", older: "#333333"]), "#333333")
+        XCTAssertNil(try guide([:]), "nothing set: the palette derives one")
+    }
+
+    /// The colour each published theme's own VS Code file gives its guides, as written there (an
+    /// alpha included). VS Code Dark+ and Light+ set none: theirs is VS Code's default.
+    private var authorsGuides: [(ThemePalette, String)] {
+        [
+            (BuiltInThemes.monokai, "#464741"), (BuiltInThemes.oneDark, "#3b4048"), (BuiltInThemes.githubDark, "#e6edf31f"),
+            (BuiltInThemes.githubLight, "#1f23281f"), (BuiltInThemes.solarizedDark, "#93A1A180"),
+            (BuiltInThemes.solarizedLight, "#586E7580"), (BuiltInThemes.dracula, "#FFFFFF1A"), (BuiltInThemes.nord, "#434c5eb3"),
+            (BuiltInThemes.tokyoNight, "#232433"), (BuiltInThemes.tokyoNightLight, "#d0d4e3"), (BuiltInThemes.catppuccin, "#45475a"),
+            (BuiltInThemes.catppuccinLatte, "#bcc0cc"), (BuiltInThemes.ayu, "#6c738033"), (BuiltInThemes.rosePine, "#6e6a8666"),
+            (BuiltInThemes.rosePineDawn, "#6e6a8626"), (BuiltInThemes.everforestDark, "#9aa79d20"),
+            (BuiltInThemes.everforestLight, "#87968620"), (BuiltInThemes.nightOwl, "#5e81ce52"),
+            (BuiltInThemes.vscodeDarkPlus, "#e3e4e229"), (BuiltInThemes.vscodeLightPlus, "#33333333"),
+            (BuiltInThemes.poimandres, "#303340"), (BuiltInThemes.vitesseDark, "#ffffff15"), (BuiltInThemes.vitesseLight, "#00000015"),
+            (BuiltInThemes.houston, "#343841"), (BuiltInThemes.aura, "#2d2d2d"), (BuiltInThemes.flexokiDark, "#343331"),
+            (BuiltInThemes.flexokiLight, "#DAD8CE"),
+        ]
+    }
+
+    /// A published theme wears its authors' guide colour, laid over its own page.
+    func testPublishedBuiltInsWearTheirAuthorsGuideColour() {
+        XCTAssertEqual(authorsGuides.count, 27)
+        for (theme, written) in authorsGuides {
+            let laid = VSCodeThemeImporter.hex6(written, over: theme.background)?.uppercased()
+            XCTAssertEqual(theme.indentGuide, laid, theme.name)
+        }
+    }
+
+    /// Every other built-in writes out the colour a palette with none derives, so its guides are what
+    /// they were before a palette could say.
+    func testTheOtherBuiltInsWriteOutTheDerivedGuide() {
+        let published = Set(authorsGuides.map(\.0.name))
+        let others = BuiltInThemes.all.filter { !published.contains($0.name) }
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 27)
+        for theme in others {
+            XCTAssertEqual(
+                theme.indentGuide, ThemePalette.blendHex(theme.background, toward: theme.foreground, fraction: 0.09), "\(theme.name)")
+        }
+    }
+
+    /// A guide is there to be seen and never to be read: on every built-in it stands off the page,
+    /// and less than the theme's comments do.
+    func testEveryBuiltInGuideIsVisibleAndQuieterThanItsComments() {
+        for theme in BuiltInThemes.all {
+            let guide = contrast(theme.resolvedIndentGuide, theme.background)
+            XCTAssertGreaterThanOrEqual(guide, 1.1, "\(theme.name): the guide is lost in the page")
+            XCTAssertLessThan(guide, contrast(theme.comment, theme.background), "\(theme.name): the guide is louder than a comment")
+        }
+    }
+
+    /// The overlay is the guide colour for drawing over anything: laid over the page at its opacity it
+    /// gives the guide colour back, and it is the most transparent colour that does.
+    func testTheGuideOverlayGivesTheGuideColourOverThePage() throws {
+        for theme in BuiltInThemes.all {
+            let overlay = theme.indentGuideOverlay
+            XCTAssertGreaterThan(overlay.opacity, 0, theme.name)
+            XCTAssertLessThanOrEqual(overlay.opacity, 1, theme.name)
+            let laid = try XCTUnwrap(ThemePalette.blendHex(theme.background, toward: overlay.hex, fraction: overlay.opacity))
+            let got = rgb(laid), want = rgb(theme.resolvedIndentGuide)
+            XCTAssertLessThanOrEqual(
+                max(abs(got.r - want.r), abs(got.g - want.g), abs(got.b - want.b)) * 255, 1.0,
+                "\(theme.name): \(laid) for \(theme.resolvedIndentGuide)")
+        }
+        XCTAssertEqual(ThemePalette.overlay(producing: "#808080", over: "#000000"), ThemeOverlay(hex: "#FFFFFF", opacity: 128.0 / 255))
+        XCTAssertEqual(
+            ThemePalette.overlay(producing: "#E6E6E6", over: "#FFFFFF"), ThemeOverlay(hex: "#000000", opacity: 25.0 / 255),
+            "a darker line on a light page")
+        let oneDark = try XCTUnwrap(ThemePalette.overlay(producing: "#3B4048", over: "#282C34"))
+        XCTAssertEqual(oneDark.opacity, 20.0 / 203, accuracy: 0.0001, "what the blue channel needs, the furthest pushed")
+        XCTAssertEqual(oneDark.hex, "#E9F7FF")
+        XCTAssertEqual(ThemePalette.overlay(producing: "#123456", over: "#123456")?.opacity, 0, "the page's own colour is no line")
+        XCTAssertNil(ThemePalette.overlay(producing: "red", over: "#000000"))
     }
 
     /// The terminal colours designed for Sidewatch's own themes (not copied from an upstream): every
