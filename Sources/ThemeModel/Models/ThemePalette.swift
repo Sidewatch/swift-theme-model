@@ -72,6 +72,15 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// A line or file git sees as deleted. Optional; read it through ``resolvedGitDeleted``.
     public var gitDeleted: String?
 
+    // Buttons
+
+    /// The fill of a surface's main button (Send, Commit, Run). Optional so palettes written before it
+    /// existed still decode; read it through ``resolvedButtonBackground``, which falls back to the accent.
+    public var buttonBackground: String?
+    /// The text on that button. Optional; read it through ``resolvedButtonForeground``, which picks
+    /// whichever of white and near-black reads better on the button.
+    public var buttonForeground: String?
+
     // Accents / chrome
 
     /// The theme's accent color (buttons, highlights, active indicators).
@@ -189,13 +198,15 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         selectionText: String? = nil,
         identifier: String? = nil,
         indentGuide: String? = nil,
-        gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil
+        gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil,
+        buttonBackground: String? = nil, buttonForeground: String? = nil
     ) {
         self.name = name; self.appearance = appearance
         self.selectionText = selectionText
         self.identifier = identifier
         self.indentGuide = indentGuide
         self.gitAdded = gitAdded; self.gitModified = gitModified; self.gitDeleted = gitDeleted
+        self.buttonBackground = buttonBackground; self.buttonForeground = buttonForeground
         self.background = background; self.foreground = foreground
         self.cursor = cursor; self.selection = selection
         self.comment = comment; self.string = string; self.keyword = keyword

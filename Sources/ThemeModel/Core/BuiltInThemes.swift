@@ -21,13 +21,21 @@ import Foundation
 ///
 /// Every palette sets its git colours too. A published theme whose VS Code file gives them wears those (its
 /// doc comment names the file): its file-name colours, which are made to be read as text, else its change-bar
-/// colours (One Dark excepted: it keeps its blue). The rest write out what a palette with none derives: Sidewatch's green and red, and the accent
-/// for modified unless it looks like either, when VS Code's own modified blue.
+/// colours (One Dark excepted: it keeps its blue). The rest write out what a palette with none derives:
+/// Sidewatch's green and red, and the accent for modified unless it looks like either, when VS Code's own
+/// modified blue.
+///
+/// And its main button: a published theme's own `button.background` and `button.foreground` where its file
+/// sets them (One Dark excepted: its button is a grey, and it keeps its blue), its text derived where the file
+/// sets none or sets one that reads under 3:1; the rest the accent with the derived text (Redline excepted:
+/// a red button there reads as delete).
 public enum BuiltInThemes {
 
     /// Monokai — the classic warm dark theme.
     /// Terminal colours: VS Code's built-in Monokai (microsoft/vscode, extensions/theme-monokai).
     /// Indent guides: VS Code's built-in Monokai's (`editorIndentGuide.background`).
+    /// Button: microsoft/vscode at 0e2a1a6, `extensions/theme-monokai/themes/monokai-color-theme.json` (`button.background`; the text
+    /// derived).
     public static let monokai = ThemePalette(
         name: "Monokai",
         appearance: "dark",
@@ -60,7 +68,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#E2E22E", ansiBrightBlue: "#819AFF", ansiBrightMagenta: "#AE81FF", ansiBrightCyan: "#66D9EF",
         ansiBrightWhite: "#F8F8F2", selectionText: "#F8F8F2", identifier: "#FD971F",
         indentGuide: "#464741",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#75715E", buttonForeground: "#FFFFFF"
     )
 
     /// One Dark — Atom's default dark theme.
@@ -100,13 +109,15 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#F0A45D", ansiBrightBlue: "#4DC4FF", ansiBrightMagenta: "#DE73FF", ansiBrightCyan: "#4CD1E0",
         ansiBrightWhite: "#E6E6E6", selectionText: "#ABB2BF", identifier: "#E06C75",
         indentGuide: "#3B4048",
-        gitAdded: "#3DB554", gitModified: "#61AFEF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#61AFEF", gitDeleted: "#F24F4A",
+        buttonBackground: "#61AFEF", buttonForeground: "#0F1A24"
     )
 
     /// GitHub Dark — GitHub's dark web/editor scheme.
     /// Terminal colours: GitHub Dark Default's (primer/github-vscode-theme over @primer/primitives 7.10.0, ansi.*).
     /// Indent guides: GitHub Dark Default's (github-vscode-theme 6.3.5, `editorIndentGuide.background`, laid over the page).
     /// Git colours: Open VSX GitHub.github-vscode-theme 6.3.5, `themes/dark-default.json` (its `gitDecoration` file-name colours).
+    /// Button: Open VSX GitHub.github-vscode-theme 6.3.5, `themes/dark-default.json` (`button.background`, `button.foreground`).
     public static let githubDark = ThemePalette(
         name: "GitHub Dark",
         appearance: "dark",
@@ -139,12 +150,15 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#E3B341", ansiBrightBlue: "#79C0FF", ansiBrightMagenta: "#D2A8FF", ansiBrightCyan: "#56D4DD",
         ansiBrightWhite: "#FFFFFF", selectionText: "#C9D1D9", identifier: "#FFA657",
         indentGuide: "#272C32",
-        gitAdded: "#3FB950", gitModified: "#D29922", gitDeleted: "#F85149"
+        gitAdded: "#3FB950", gitModified: "#D29922", gitDeleted: "#F85149",
+        buttonBackground: "#238636", buttonForeground: "#FFFFFF"
     )
 
     /// Solarized Dark — Ethan Schoonover's low-contrast dark palette.
     /// Terminal colours: Solarized's official 16-colour table (ethanschoonover.com/solarized; the same for both modes).
     /// Indent guides: VS Code's built-in Solarized Dark's (`editorIndentGuide.background`, half-transparent, laid over the page).
+    /// Button: microsoft/vscode at 0e2a1a6, `extensions/theme-solarized-dark/themes/solarized-dark-color-theme.json`
+    /// (`button.background`, laid over the page; the text derived).
     public static let solarizedDark = ThemePalette(
         name: "Solarized Dark",
         appearance: "dark",
@@ -177,12 +191,15 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#657B83", ansiBrightBlue: "#839496", ansiBrightMagenta: "#6C71C4", ansiBrightCyan: "#93A1A1",
         ansiBrightWhite: "#FDF6E3", selectionText: "#839496", identifier: "#CB4B16",
         indentGuide: "#4A666C",
-        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
+        buttonBackground: "#197271", buttonForeground: "#FFFFFF"
     )
 
     /// Solarized Light — the light counterpart to Solarized Dark.
     /// Terminal colours: Solarized's official 16-colour table (ethanschoonover.com/solarized; the same for both modes).
     /// Indent guides: VS Code's built-in Solarized Light's (`editorIndentGuide.background`, half-transparent, laid over the page).
+    /// Button: microsoft/vscode at 0e2a1a6, `extensions/theme-solarized-light/themes/solarized-light-color-theme.json`
+    /// (`button.background`; the text derived).
     public static let solarizedLight = ThemePalette(
         name: "Solarized Light",
         appearance: "light",
@@ -215,7 +232,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#657B83", ansiBrightBlue: "#839496", ansiBrightMagenta: "#6C71C4", ansiBrightCyan: "#93A1A1",
         ansiBrightWhite: "#FDF6E3", selectionText: "#657B83", identifier: "#CB4B16",
         indentGuide: "#AAB2AC",
-        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
+        buttonBackground: "#AC9D57", buttonForeground: "#1A180D"
     )
 
     /// Neon — near-black with electric neon-green; hacker/terminal aesthetic.
@@ -253,7 +271,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#EFDF8E", ansiBrightBlue: "#8EAEEF", ansiBrightMagenta: "#EF8EEF", ansiBrightCyan: "#98E2F2",
         ansiBrightWhite: "#D8E4DE", selectionText: "#C6D0CB", identifier: "#A9D1D5",
         indentGuide: "#1B1F1D",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#3DE86A", buttonForeground: "#092310"
     )
 
     /// Dracula — the popular purple-tinted dark theme.
@@ -261,6 +280,7 @@ public enum BuiltInThemes {
     /// Indent guides: Dracula's (`src/dracula.yml`, `editorIndentGuide.background`: white at a tenth, laid over the page).
     /// Git colours: dracula/visual-studio-code at b50e62e, `src/dracula.yml` (its `gitDecoration` file-name colours, added from
     /// `editorGutter` as it names no added file, laid over the page).
+    /// Button: Open VSX dracula-theme.theme-dracula 2.25.1, `theme/dracula.json` (`button.background`, `button.foreground`).
     public static let dracula = ThemePalette(
         name: "Dracula", appearance: "dark",
         background: "#282A36", foreground: "#F8F8F2", cursor: "#F8F8F2", selection: "#44475A",
@@ -275,7 +295,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFFFA5", ansiBrightBlue: "#D6ACFF", ansiBrightMagenta: "#FF92DF", ansiBrightCyan: "#A4FFFF",
         ansiBrightWhite: "#FFFFFF", selectionText: "#F8F8F2", identifier: "#D4F3F6",
         indentGuide: "#3E404A",
-        gitAdded: "#3C9259", gitModified: "#8BE9FD", gitDeleted: "#FF5555"
+        gitAdded: "#3C9259", gitModified: "#8BE9FD", gitDeleted: "#FF5555",
+        buttonBackground: "#44475A", buttonForeground: "#F8F8F2"
     )
 
     /// Nord — the arctic blue-grey palette.
@@ -283,6 +304,8 @@ public enum BuiltInThemes {
     /// Indent guides: Nord's (`themes/nord-color-theme.json`, `editorIndentGuide.background`, laid over the page).
     /// Git colours: nordtheme/visual-studio-code at 8ead098, `themes/nord-color-theme.json` (its `gitDecoration` file-name colours,
     /// added from `editorGutter` as it names no added file).
+    /// Button: nordtheme/visual-studio-code at 8ead098, `themes/nord-color-theme.json` (`button.background`, `button.foreground`, laid
+    /// over the page).
     public static let nord = ThemePalette(
         name: "Nord", appearance: "dark",
         background: "#2E3440", foreground: "#D8DEE9", cursor: "#D8DEE9", selection: "#434C5E",
@@ -297,7 +320,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#EBCB8B", ansiBrightBlue: "#81A1C1", ansiBrightMagenta: "#B48EAD", ansiBrightCyan: "#8FBCBB",
         ansiBrightWhite: "#ECEFF4", selectionText: "#D8DEE9", identifier: "#C0D3DA",
         indentGuide: "#3D4555",
-        gitAdded: "#A3BE8C", gitModified: "#EBCB8B", gitDeleted: "#BF616A"
+        gitAdded: "#A3BE8C", gitModified: "#EBCB8B", gitDeleted: "#BF616A",
+        buttonBackground: "#82B7C6", buttonForeground: "#2E3440"
     )
 
     /// Tokyo Night — deep indigo with pastel syntax colors.
@@ -305,6 +329,8 @@ public enum BuiltInThemes {
     /// Indent guides: Tokyo Night's (`editorIndentGuide.background1`).
     /// Git colours: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-color-theme.json` (its `gitDecoration`
     /// file-name colours).
+    /// Button: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-color-theme.json` (`button.background`,
+    /// `button.foreground`, laid over the page).
     public static let tokyoNight = ThemePalette(
         name: "Tokyo Night", appearance: "dark",
         background: "#1A1B26", foreground: "#A9B1D6", cursor: "#C0CAF5", selection: "#33467C",
@@ -319,13 +345,15 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#E0AF68", ansiBrightBlue: "#7AA2F7", ansiBrightMagenta: "#BB9AF7", ansiBrightCyan: "#7DCFFF",
         ansiBrightWhite: "#ACB0D0", selectionText: "#A9B1D6", identifier: "#C0CAF5",
         indentGuide: "#232433",
-        gitAdded: "#449DAB", gitModified: "#6183BB", gitDeleted: "#914C54"
+        gitAdded: "#449DAB", gitModified: "#6183BB", gitDeleted: "#914C54",
+        buttonBackground: "#385191", buttonForeground: "#FFFFFF"
     )
 
     /// Catppuccin Mocha — the soothing pastel dark variant.
     /// Terminal colours: Catppuccin's own (catppuccin/palette, mocha.ansiColors).
     /// Indent guides: the Catppuccin VS Code extension's (catppuccin-vsc 3.19.0, `editorIndentGuide.background`: surface1).
     /// Git colours: Open VSX Catppuccin.catppuccin-vsc 3.19.0, `themes/mocha.json` (its `gitDecoration` file-name colours).
+    /// Button: Open VSX Catppuccin.catppuccin-vsc 3.19.0, `themes/mocha.json` (`button.background`, `button.foreground`).
     public static let catppuccin = ThemePalette(
         name: "Catppuccin Mocha", appearance: "dark",
         background: "#1E1E2E", foreground: "#CDD6F4", cursor: "#F5E0DC", selection: "#414458",
@@ -340,7 +368,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#EBD391", ansiBrightBlue: "#74A8FC", ansiBrightMagenta: "#F2AEDE", ansiBrightCyan: "#6BD7CA",
         ansiBrightWhite: "#BAC2DE", selectionText: "#CDD6F4", identifier: "#BADAEA",
         indentGuide: "#45475A",
-        gitAdded: "#A6E3A1", gitModified: "#F9E2AF", gitDeleted: "#F38BA8"
+        gitAdded: "#A6E3A1", gitModified: "#F9E2AF", gitDeleted: "#F38BA8",
+        buttonBackground: "#CBA6F7", buttonForeground: "#11111B"
     )
 
     /// Gruvbox Dark — retro warm earth tones.
@@ -359,7 +388,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FABD2F", ansiBrightBlue: "#83A598", ansiBrightMagenta: "#D3869B", ansiBrightCyan: "#8EC07C",
         ansiBrightWhite: "#EBDBB2", selectionText: "#EBDBB2", identifier: "#83A598",
         indentGuide: "#3A3834",
-        gitAdded: "#3DB554", gitModified: "#FE8019", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#FE8019", gitDeleted: "#F24F4A",
+        buttonBackground: "#FE8019", buttonForeground: "#261304"
     )
 
     /// Gruvbox Light — the cream-paper companion to Gruvbox Dark (morhetz, MIT).
@@ -378,7 +408,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#B57614", ansiBrightBlue: "#076678", ansiBrightMagenta: "#8F3F71", ansiBrightCyan: "#427B58",
         ansiBrightWhite: "#3C3836", selectionText: "#3C3836", identifier: "#AF3A03",
         indentGuide: "#EAE0BA",
-        gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A",
+        buttonBackground: "#AF3A03", buttonForeground: "#FFFFFF"
     )
 
     /// Ayu Dark — near-black with warm orange/gold accents.
@@ -386,6 +417,7 @@ public enum BuiltInThemes {
     /// Indent guides: the same file's `editorIndentGuide.background`, laid over the page.
     /// Git colours: Open VSX teabyii.ayu 1.0.3, `ayu-dark.json` (its `gitDecoration` file-name colours, added from `editorGutter` as it
     /// names no added file, laid over the page).
+    /// Button: Open VSX teabyii.ayu 1.0.3, `ayu-dark.json` (`button.background`, `button.foreground`).
     public static let ayu = ThemePalette(
         name: "Ayu Dark", appearance: "dark",
         background: "#0B0E14", foreground: "#BFBDB6", cursor: "#E6B450", selection: "#1C2733",
@@ -400,7 +432,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFB454", ansiBrightBlue: "#59C2FF", ansiBrightMagenta: "#D2A6FF", ansiBrightCyan: "#95E6CB",
         ansiBrightWhite: "#FFFFFF", selectionText: "#BFBDB6", identifier: "#9DBFCE",
         indentGuide: "#1E222A",
-        gitAdded: "#68B052", gitModified: "#5485B9", gitDeleted: "#AD515A"
+        gitAdded: "#68B052", gitModified: "#5485B9", gitDeleted: "#AD515A",
+        buttonBackground: "#E6B450", buttonForeground: "#0B0E14"
     )
 
     // MARK: - Signature — Windshield
@@ -455,7 +488,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#6FD3E0", ansiBrightWhite: "#F1F5FA",
         selectionText: "#BDC1C5", identifier: "#B7BBBF",
         indentGuide: "#202124",
-        gitAdded: "#3DB554", gitModified: "#9A8CFF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#9A8CFF", gitDeleted: "#F24F4A",
+        buttonBackground: "#9A8CFF", buttonForeground: "#171526"
     )
 
     /// Windshield Light — the daylight half of the signature pair, same thesis as
@@ -500,7 +534,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#0B5764", ansiBrightWhite: "#3B3E41",
         selectionText: "#3B3E41", identifier: "#3F4346",
         indentGuide: "#EBEBEC",
-        gitAdded: "#3DB554", gitModified: "#4338CA", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#4338CA", gitDeleted: "#F24F4A",
+        buttonBackground: "#4338CA", buttonForeground: "#FFFFFF"
     )
 
     /// Claude — a warm-charcoal theme built around Anthropic's brand clay
@@ -548,7 +583,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#8FD0CB", ansiBrightWhite: "#F0EBE3",
         selectionText: "#E6E1DA", identifier: "#DBD5CD",
         indentGuide: "#2D2B29",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#D97757", buttonForeground: "#21120D"
     )
 
     // MARK: - Modern
@@ -576,7 +612,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#F1E4A0", ansiBrightBlue: "#8BC1FF", ansiBrightMagenta: "#F1A0F1", ansiBrightCyan: "#A0F1F1",
         ansiBrightWhite: "#F5F5F6", selectionText: "#ECECEE", identifier: "#D4E5F4",
         indentGuide: "#202021",
-        gitAdded: "#3DB554", gitModified: "#3B9EFF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#3B9EFF", gitDeleted: "#F24F4A",
+        buttonBackground: "#3B9EFF", buttonForeground: "#091826"
     )
 
     /// Synthwave — neon magenta + cyan on a deep indigo; the retro-modern glow.
@@ -596,7 +633,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFF1BB", ansiBrightBlue: "#A9C2F3", ansiBrightMagenta: "#FF9DE3", ansiBrightCyan: "#5EEBEB",
         ansiBrightWhite: "#F5EDFF", selectionText: "#E5DBF0", identifier: "#ABDDEB",
         indentGuide: "#2B243A",
-        gitAdded: "#3DB554", gitModified: "#FF6AD5", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#FF6AD5", gitDeleted: "#F24F4A",
+        buttonBackground: "#FF6AD5", buttonForeground: "#261020"
     )
 
     /// Frost — a cool, clean modern light theme: soft blue-white surfaces, crisp blue accent.
@@ -616,7 +654,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#65580F", ansiBrightBlue: "#0E4DDA", ansiBrightMagenta: "#A818A8", ansiBrightCyan: "#07586E",
         ansiBrightWhite: "#DBE7FB", selectionText: "#2A2E37", identifier: "#214555",
         indentGuide: "#E8E9EC",
-        gitAdded: "#3DB554", gitModified: "#3B82F6", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#3B82F6", gitDeleted: "#F24F4A",
+        buttonBackground: "#3B82F6", buttonForeground: "#091425"
     )
 
     // MARK: - Ports
@@ -633,6 +672,7 @@ public enum BuiltInThemes {
     /// is *rose*, and normal/bright are the same colour in every slot but black.
     /// Indent guides: the Rosé Pine VS Code theme's (`editorIndentGuide.background1`, laid over the page).
     /// Git colours: rose-pine/vscode at d8f5ebe, `themes/rose-pine-color-theme.json` (its `gitDecoration` file-name colours).
+    /// Button: rose-pine/vscode at d8f5ebe, `themes/rose-pine-color-theme.json` (`button.background`, `button.foreground`).
     public static let rosePine = ThemePalette(
         name: "Rosé Pine", appearance: "dark",
         background: "#191724", foreground: "#E0DEF4", cursor: "#E0DEF4", selection: "#403D52",
@@ -651,7 +691,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#EBBCBA", ansiBrightWhite: "#E0DEF4",
         selectionText: "#E0DEF4", identifier: "#C9D9EB",
         indentGuide: "#3B384B",
-        gitAdded: "#9CCFD8", gitModified: "#EBBCBA", gitDeleted: "#908CAA"
+        gitAdded: "#9CCFD8", gitModified: "#EBBCBA", gitDeleted: "#908CAA",
+        buttonBackground: "#EBBCBA", buttonForeground: "#191724"
     )
 
     /// Rosé Pine Dawn — the light variant.
@@ -661,6 +702,8 @@ public enum BuiltInThemes {
     /// but nothing consumes that file and it predates the built output).
     /// Indent guides: the Rosé Pine VS Code theme's (`editorIndentGuide.background1`, laid over the page).
     /// Git colours: rose-pine/vscode at d8f5ebe, `themes/rose-pine-dawn-color-theme.json` (its `gitDecoration` file-name colours).
+    /// Button: rose-pine/vscode at d8f5ebe, `themes/rose-pine-dawn-color-theme.json` (`button.background`; its `button.foreground`,
+    /// #FAF4ED, reads under 3:1 on it, so the text is derived).
     public static let rosePineDawn = ThemePalette(
         name: "Rosé Pine Dawn", appearance: "light",
         background: "#FAF4ED", foreground: "#575279", cursor: "#575279", selection: "#DFDAD9",
@@ -679,7 +722,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#D7827E", ansiBrightWhite: "#575279",
         selectionText: "#575279", identifier: "#576886",
         indentGuide: "#E5DFDE",
-        gitAdded: "#56949F", gitModified: "#D7827E", gitDeleted: "#797593"
+        gitAdded: "#56949F", gitModified: "#D7827E", gitDeleted: "#797593",
+        buttonBackground: "#D7827E", buttonForeground: "#201413"
     )
 
     /// Kanagawa Wave — inspired by Katsushika Hokusai's *The Great Wave*.
@@ -706,7 +750,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#7AA89F", ansiBrightWhite: "#DCD7BA",
         selectionText: "#DCD7BA", identifier: "#DFD0A8",
         indentGuide: "#303035",
-        gitAdded: "#3DB554", gitModified: "#7E9CD8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#7E9CD8", gitDeleted: "#F24F4A",
+        buttonBackground: "#7E9CD8", buttonForeground: "#131720"
     )
 
     /// Everforest Dark (medium) — a green-based, low-contrast forest palette.
@@ -717,6 +762,7 @@ public enum BuiltInThemes {
     /// Indent guides: the VS Code port's (sainnhe/everforest-vscode, `editorIndentGuide.background`, laid over the page).
     /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-dark.json` (its `gitDecoration` file-name colours, laid
     /// over the page).
+    /// Button: sainnhe/everforest-vscode at b17f8af, `themes/everforest-dark.json` (`button.background`, `button.foreground`).
     public static let everforestDark = ThemePalette(
         name: "Everforest Dark", appearance: "dark",
         background: "#2D353B", foreground: "#D3C6AA", cursor: "#D3C6AA", selection: "#543A48",
@@ -735,13 +781,16 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#83C092", ansiBrightWhite: "#D3C6AA",
         selectionText: "#D3C6AA", identifier: "#B7C2AD",
         indentGuide: "#3B4347",
-        gitAdded: "#7A8C66", gitModified: "#608986", gitDeleted: "#A16366"
+        gitAdded: "#7A8C66", gitModified: "#608986", gitDeleted: "#A16366",
+        buttonBackground: "#A7C080", buttonForeground: "#2D353B"
     )
 
     /// Everforest Light (medium) — the light counterpart to ``everforestDark``.
     /// Indent guides: the VS Code port's (sainnhe/everforest-vscode, `editorIndentGuide.background`, laid over the page).
     /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (its `gitDecoration` file-name colours, laid
     /// over the page).
+    /// Button: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (`button.background`; its `button.foreground`,
+    /// #FDF6E3, reads under 3:1 on it, so the text is derived).
     public static let everforestLight = ThemePalette(
         name: "Everforest Light", appearance: "light",
         background: "#FDF6E3", foreground: "#5C6A72", cursor: "#5C6A72", selection: "#EAEDC8",
@@ -760,7 +809,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#35A77C", ansiBrightWhite: "#F4F0D9",
         selectionText: "#5C6A72", identifier: "#51788E",
         indentGuide: "#EEEAD7",
-        gitAdded: "#B7C155", gitModified: "#83B9D0", gitDeleted: "#FA9188"
+        gitAdded: "#B7C155", gitModified: "#83B9D0", gitDeleted: "#FA9188",
+        buttonBackground: "#93B259", buttonForeground: "#161B0D"
     )
 
     /// Night Owl — Sarah Drasner's theme "for the night owls out there."
@@ -770,6 +820,8 @@ public enum BuiltInThemes {
     /// Indent guides: the theme's own `editorIndentGuide.background`, laid over the page.
     /// Git colours: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (its `gitDecoration` file-name
     /// colours, added from `editorGutter` as it names no added file, laid over the page).
+    /// Button: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (`button.background`, `button.foreground`,
+    /// laid over the page).
     public static let nightOwl = ThemePalette(
         name: "Night Owl", appearance: "dark",
         background: "#011627", foreground: "#D6DEEB", cursor: "#80A4C2", selection: "#1D3B53",
@@ -788,7 +840,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#7FDBCA", ansiBrightWhite: "#FFFFFF",
         selectionText: "#D6DEEB", identifier: "#C5E478",
         indentGuide: "#1F385D",
-        gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#87383E"
+        gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#87383E",
+        buttonBackground: "#654AA3", buttonForeground: "#E0DBED"
     )
 
     /// Catppuccin Latte — the light counterpart to ``catppuccin`` (Mocha). Palette from
@@ -797,6 +850,7 @@ public enum BuiltInThemes {
     /// which scores 1.71:1 on Latte's `surface0` selection and vanishes while selecting.
     /// Indent guides: the Catppuccin VS Code extension's (catppuccin-vsc 3.19.0, `editorIndentGuide.background`: surface1).
     /// Git colours: Open VSX Catppuccin.catppuccin-vsc 3.19.0, `themes/latte.json` (its `gitDecoration` file-name colours).
+    /// Button: Open VSX Catppuccin.catppuccin-vsc 3.19.0, `themes/latte.json` (`button.background`, `button.foreground`).
     public static let catppuccinLatte = ThemePalette(
         name: "Catppuccin Latte", appearance: "light",
         background: "#EFF1F5", foreground: "#4C4F69", cursor: "#4C4F69", selection: "#CCD0DA",
@@ -815,7 +869,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#2D9FA8", ansiBrightWhite: "#BCC0CC",
         selectionText: "#4C4F69", identifier: "#3A6579",
         indentGuide: "#BCC0CC",
-        gitAdded: "#40A02B", gitModified: "#DF8E1D", gitDeleted: "#D20F39"
+        gitAdded: "#40A02B", gitModified: "#DF8E1D", gitDeleted: "#D20F39",
+        buttonBackground: "#8839EF", buttonForeground: "#DCE0E8"
     )
 
     /// GitHub Light — GitHub's light web/editor scheme, and the counterpart to
@@ -826,6 +881,7 @@ public enum BuiltInThemes {
     /// non-high-contrast builds drop it and inherit VS Code's default.
     /// Indent guides: GitHub Light Default's (github-vscode-theme 6.3.5, `editorIndentGuide.background`, laid over the page).
     /// Git colours: Open VSX GitHub.github-vscode-theme 6.3.5, `themes/light-default.json` (its `gitDecoration` file-name colours).
+    /// Button: Open VSX GitHub.github-vscode-theme 6.3.5, `themes/light-default.json` (`button.background`, `button.foreground`).
     public static let githubLight = ThemePalette(
         name: "GitHub Light", appearance: "light",
         background: "#FFFFFF", foreground: "#1F2328", cursor: "#0969DA", selection: "#CEE1F8",
@@ -844,7 +900,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#3192AA", ansiBrightWhite: "#8C959F",
         selectionText: "#1F2328", identifier: "#953800",
         indentGuide: "#E4E4E5",
-        gitAdded: "#1A7F37", gitModified: "#9A6700", gitDeleted: "#CF222E"
+        gitAdded: "#1A7F37", gitModified: "#9A6700", gitDeleted: "#CF222E",
+        buttonBackground: "#1F883D", buttonForeground: "#FFFFFF"
     )
 
     /// Notion — the warm off-white document look: white page, `#F7F6F3` sidebar,
@@ -872,7 +929,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#22615C", ansiBrightWhite: "#37352F",
         selectionText: "#37352F", identifier: "#344850",
         indentGuide: "#EDEDEC",
-        gitAdded: "#3DB554", gitModified: "#2383E2", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#2383E2", gitDeleted: "#F24F4A",
+        buttonBackground: "#2383E2", buttonForeground: "#051422"
     )
 
     /// Sidewatch — the default, and the app's signature look: a `#191919` page with `#202020`
@@ -897,7 +955,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#7BD3D1", ansiBrightWhite: "#EDEDED",
         selectionText: "#D4D4D4", identifier: "#A9C1D1",
         indentGuide: "#2A2A2A",
-        gitAdded: "#3DB554", gitModified: "#4A9EE0", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#4A9EE0", gitDeleted: "#F24F4A",
+        buttonBackground: "#4A9EE0", buttonForeground: "#0B1822"
     )
 
     /// Graphite — near-black neutral greys with a cool, restrained accent set. The
@@ -921,7 +980,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#99F6E4", ansiBrightWhite: "#FAFAFA",
         selectionText: "#E4E4E7", identifier: "#B7E6E1",
         indentGuide: "#1E1E1E",
-        gitAdded: "#3DB554", gitModified: "#60A5FA", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#60A5FA", gitDeleted: "#F24F4A",
+        buttonBackground: "#60A5FA", buttonForeground: "#0E1926"
     )
 
     /// Porcelain — the cool-neutral light counterpart to ``graphite``: white page,
@@ -948,7 +1008,8 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#115E59", ansiBrightWhite: "#18181B",
         selectionText: "#18181B", identifier: "#153737",
         indentGuide: "#EAEAEA",
-        gitAdded: "#3DB554", gitModified: "#2563EB", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#2563EB", gitDeleted: "#F24F4A",
+        buttonBackground: "#2563EB", buttonForeground: "#FFFFFF"
     )
 
     /// Every built-in palette, in theme-picker display order (not alphabetical):
@@ -957,6 +1018,7 @@ public enum BuiltInThemes {
     /// Redline — danger-red neon on warm black. Full send.
     /// Terminal colours: designed for this theme, from its own syntax hues where it has one near each ANSI hue
     /// (red within 15 degrees, the rest within 25, each colour used once), every colour at least 4.5:1 on its background.
+    /// Button: its own text colour with dark text, as a red button here would read as delete.
     public static let redline = ThemePalette(
         name: "Redline",
         appearance: "dark",
@@ -989,7 +1051,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFD380", ansiBrightBlue: "#88AAEE", ansiBrightMagenta: "#EE88EE", ansiBrightCyan: "#84E6DF",
         ansiBrightWhite: "#FBF2F3", selectionText: "#F2E9EA", identifier: "#F6C4D4",
         indentGuide: "#211A1C",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#F2E9EA", buttonForeground: "#242323"
     )
 
     /// Blackout — OLED black with acid-lime signal. Near-total darkness for the
@@ -1028,7 +1091,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFD09E", ansiBrightBlue: "#9CE1FF", ansiBrightMagenta: "#EF91EF", ansiBrightCyan: "#88F2E5",
         ansiBrightWhite: "#F5F5F8", selectionText: "#E8E8EC", identifier: "#DDCEF2",
         indentGuide: "#19191C",
-        gitAdded: "#3DB554", gitModified: "#C8FF00", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#C8FF00", gitDeleted: "#F24F4A",
+        buttonBackground: "#C8FF00", buttonForeground: "#1E2600"
     )
 
     /// Ultraviolet — deep violet dusk with magenta neon. The edgy one.
@@ -1066,7 +1130,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFDEAD", ansiBrightBlue: "#94DAFF", ansiBrightMagenta: "#FF61D5", ansiBrightCyan: "#8DF2EC",
         ansiBrightWhite: "#F5EEFC", selectionText: "#E9E0F7", identifier: "#BCD8FA",
         indentGuide: "#211A2A",
-        gitAdded: "#3DB554", gitModified: "#FF2EC8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#FF2EC8", gitDeleted: "#F24F4A",
+        buttonBackground: "#FF2EC8", buttonForeground: "#26071E"
     )
 
     /// Meridian — cool charcoal with a teal signal and pastel-electric syntax: the
@@ -1122,7 +1187,8 @@ public enum BuiltInThemes {
         ansiBrightWhite: "#F8FAFC",
         selectionText: "#E6EAF2", identifier: "#B9EAE8",
         indentGuide: "#22252B",
-        gitAdded: "#3DB554", gitModified: "#2DD4BF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#2DD4BF", gitDeleted: "#F24F4A",
+        buttonBackground: "#2DD4BF", buttonForeground: "#07201D"
     )
 
     /// Osaka Jade — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from the theme's
@@ -1144,7 +1210,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#ACD4CF", ansiBrightMagenta: "#75BBB3", ansiBrightCyan: "#8CD3CB", ansiBrightWhite: "#F7E8B2",
         selectionText: "#C1C497", identifier: "#90CAA2",
         indentGuide: "#212B23",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#509475", buttonForeground: "#0C1612"
     )
 
     /// Miasma — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from miasma.vim, the
@@ -1165,7 +1232,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#78824B", ansiBrightMagenta: "#BB7744", ansiBrightCyan: "#C9A554", ansiBrightWhite: "#C2C2B0",
         selectionText: "#C2C2B0", identifier: "#D7C483",
         indentGuide: "#30302F",
-        gitAdded: "#3DB554", gitModified: "#78824B", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#78824B", gitDeleted: "#F24F4A",
+        buttonBackground: "#78824B", buttonForeground: "#12140B"
     )
 
     /// Retro 82 — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
@@ -1186,7 +1254,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#FAA968", ansiBrightMagenta: "#3F8F8A", ansiBrightCyan: "#8CBFB8", ansiBrightWhite: "#F6DCAC",
         selectionText: "#F6DCAC", identifier: "#ECD4A7",
         indentGuide: "#1B2A39",
-        gitAdded: "#3DB554", gitModified: "#FAA968", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#FAA968", gitDeleted: "#F24F4A",
+        buttonBackground: "#FAA968", buttonForeground: "#261910"
     )
 
     /// Hackerman — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
@@ -1207,7 +1276,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#C4D2ED", ansiBrightMagenta: "#CDDBF4", ansiBrightCyan: "#D1FFFE", ansiBrightWhite: "#DDF7FF",
         selectionText: "#DDF7FF", identifier: "#D5EEF6",
         indentGuide: "#1E212B",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
+        buttonBackground: "#82FB9C", buttonForeground: "#142617"
     )
 
     /// Matte Black — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from
@@ -1228,12 +1298,14 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#F59E0B", ansiBrightMagenta: "#B91C1C", ansiBrightCyan: "#EAEAEA", ansiBrightWhite: "#BEBEBE",
         selectionText: "#BEBEBE", identifier: "#D97706",
         indentGuide: "#212121",
-        gitAdded: "#3DB554", gitModified: "#E68E0D", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#E68E0D", gitDeleted: "#F24F4A",
+        buttonBackground: "#E68E0D", buttonForeground: "#231502"
     )
 
     /// Flexoki Light — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
     /// Indent guides: Flexoki's own VS Code file's (kepano/flexoki, `vscode/Flexoki-Light-color-theme.json`, `editorIndentGuide.background1`).
     /// Git colours: kepano/flexoki at 8d723ba, `vscode/Flexoki-Light-color-theme.json` (its `editorGutter` change-bar colours).
+    /// Button: kepano/flexoki at 8d723ba, `vscode/Flexoki-Light-color-theme.json` (`button.background`, `button.foreground`).
     public static let flexokiLight = ThemePalette(
         name: "Flexoki Light", appearance: "light",
         background: "#FFFCF0", foreground: "#100F0F", cursor: "#100F0F", selection: "#FFF2BD",
@@ -1249,7 +1321,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#100F0F", ansiBrightMagenta: "#100F0F", ansiBrightCyan: "#100F0F", ansiBrightWhite: "#100F0F",
         selectionText: "#100F0F", identifier: "#1A1818",
         indentGuide: "#DAD8CE",
-        gitAdded: "#66800B", gitModified: "#24837B", gitDeleted: "#AF3029"
+        gitAdded: "#66800B", gitModified: "#24837B", gitDeleted: "#AF3029",
+        buttonBackground: "#24837B", buttonForeground: "#FFFCF0"
     )
 
     /// Solitude — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from ashen.nvim, its
@@ -1270,7 +1343,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#5D6367", ansiBrightMagenta: "#9A9A9A", ansiBrightCyan: "#707070", ansiBrightWhite: "#A5AEB4",
         selectionText: "#CACCCC", identifier: "#B4B4B4",
         indentGuide: "#212425",
-        gitAdded: "#3DB554", gitModified: "#798186", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#798186", gitDeleted: "#F24F4A",
+        buttonBackground: "#798186", buttonForeground: "#121314"
     )
 
     /// Last Horizon — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from the theme's
@@ -1292,7 +1366,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#B59790", ansiBrightMagenta: "#C4D8E2", ansiBrightCyan: "#A5A0B6", ansiBrightWhite: "#E2DDDC",
         selectionText: "#FAFCFB", identifier: "#D3CFD6",
         indentGuide: "#212122",
-        gitAdded: "#3DB554", gitModified: "#B59790", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#B59790", gitDeleted: "#F24F4A",
+        buttonBackground: "#B59790", buttonForeground: "#1B1716"
     )
 
     /// Ethereal — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
@@ -1311,7 +1386,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#C2C4F0", ansiBrightMagenta: "#EAD7E7", ansiBrightCyan: "#DFEAF0", ansiBrightWhite: "#FFCEAD",
         selectionText: "#FFCEAD", identifier: "#F4D7C3",
         indentGuide: "#1C1D2B",
-        gitAdded: "#3DB554", gitModified: "#7D82D9", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#7D82D9", gitDeleted: "#F24F4A",
+        buttonBackground: "#7D82D9", buttonForeground: "#131421"
     )
 
     /// Beacon — a Sidewatch original. Cool slate ground, one warm gold accent.
@@ -1337,7 +1413,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#9CBFF0", ansiBrightMagenta: "#D8BCF0", ansiBrightCyan: "#8FD4D8", ansiBrightWhite: "#EDF0F4",
         selectionText: "#D3D7DE", identifier: "#C2D5DB",
         indentGuide: "#26292E",
-        gitAdded: "#3DB554", gitModified: "#DCBF4B", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#DCBF4B", gitDeleted: "#F24F4A",
+        buttonBackground: "#DCBF4B", buttonForeground: "#211D0B"
     )
 
     /// VS Code Dark+ — Microsoft's classic default dark theme (MIT, microsoft/vscode,
@@ -1382,7 +1459,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#F5F543", ansiBrightBlue: "#3B8EEA", ansiBrightMagenta: "#D670D6", ansiBrightCyan: "#29B8DB",
         ansiBrightWhite: "#E5E5E5", selectionText: "#D4D4D4", identifier: "#9CDCFE",
         indentGuide: "#3E3E3E",
-        gitAdded: "#3DB554", gitModified: "#569CD6", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#569CD6", gitDeleted: "#F24F4A",
+        buttonBackground: "#569CD6", buttonForeground: "#0D1720"
     )
 
     /// Foundry — orange keywords, blue functions, green strings, teal numbers and purple fields
@@ -1422,7 +1500,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#E1D182", ansiBrightBlue: "#76A2F9", ansiBrightMagenta: "#DA9DD0", ansiBrightCyan: "#3BCCDA",
         ansiBrightWhite: "#DFE1E5", selectionText: "#BCBEC4", identifier: "#C0A8C1",
         indentGuide: "#2C2D31",
-        gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A",
+        buttonBackground: "#3574F0", buttonForeground: "#081124"
     )
 
     /// Foundry Light — the light half of ``foundry``: blue keywords, green strings, teal functions
@@ -1461,7 +1540,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#67590F", ansiBrightBlue: "#0B56E9", ansiBrightMagenta: "#680972", ansiBrightCyan: "#004151",
         ansiBrightWhite: "#A6D2FF", selectionText: "#080808", identifier: "#320B37",
         indentGuide: "#E9E9E9",
-        gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A",
+        buttonBackground: "#3574F0", buttonForeground: "#081124"
     )
 
     /// VS Code Light+ — the light half of the same set, from `light_plus.json` merged onto
@@ -1504,7 +1584,8 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#B5BA00", ansiBrightBlue: "#3B8EEA", ansiBrightMagenta: "#D670D6", ansiBrightCyan: "#29B8DB",
         ansiBrightWhite: "#A5A5A5", selectionText: "#000000", identifier: "#001080",
         indentGuide: "#D6D6D6",
-        gitAdded: "#3DB554", gitModified: "#0000FF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#0000FF", gitDeleted: "#F24F4A",
+        buttonBackground: "#0000FF", buttonForeground: "#FFFFFF"
     )
 
     // MARK: - Sidewatch originals — pastel pairs and a modern dark
@@ -1546,7 +1627,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#C0D9FA", ansiBrightMagenta: "#E9CFFF", ansiBrightCyan: "#BDEAF4", ansiBrightWhite: "#FBF5FF",
         selectionText: "#EFE6F3", identifier: "#E2D6F7",
         indentGuide: "#362F3D",
-        gitAdded: "#3DB554", gitModified: "#F2A7C3", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#F2A7C3", gitDeleted: "#F24F4A",
+        buttonBackground: "#F2A7C3", buttonForeground: "#24191D"
     )
 
     /// Sakura — the warm pastel dark. Cocoa-rose ground, blossom-pink accent, and warm
@@ -1585,7 +1667,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#CDDDFA", ansiBrightMagenta: "#EED0F7", ansiBrightCyan: "#C2EEE9", ansiBrightWhite: "#FFF6F8",
         selectionText: "#F3E8EA", identifier: "#F7DBD4",
         indentGuide: "#3C3136",
-        gitAdded: "#3DB554", gitModified: "#FFAFC5", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#FFAFC5", gitDeleted: "#F24F4A",
+        buttonBackground: "#FFAFC5", buttonForeground: "#261A1E"
     )
 
     /// Peony — a pastel light. Blush-white ground, plum-grey text, rose accent. The pastel is
@@ -1624,7 +1707,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#2B5A95", ansiBrightMagenta: "#6F44A8", ansiBrightCyan: "#226A88", ansiBrightWhite: "#4A3B47",
         selectionText: "#4A3B47", identifier: "#55456D",
         indentGuide: "#EDE5E8",
-        gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A",
+        buttonBackground: "#D9578A", buttonForeground: "#210D15"
     )
 
     /// Lilac — the cool pastel light. Lavender-white ground, slate-violet text, violet accent,
@@ -1662,7 +1746,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#2E5AA8", ansiBrightMagenta: "#5740B3", ansiBrightCyan: "#26786D", ansiBrightWhite: "#3F3A55",
         selectionText: "#3F3A55", identifier: "#4A4C7E",
         indentGuide: "#E6E4ED",
-        gitAdded: "#3DB554", gitModified: "#7C5CE6", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#7C5CE6", gitDeleted: "#F24F4A",
+        buttonBackground: "#7C5CE6", buttonForeground: "#FFFFFF"
     )
 
     /// Volt — a modern dark. Graphite-black ground with a cold cast, one electric ice-cyan
@@ -1702,7 +1787,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#8CC4FF", ansiBrightMagenta: "#E2B3FF", ansiBrightCyan: "#B3FBFF", ansiBrightWhite: "#FFFFFF",
         selectionText: "#EDEDED", identifier: "#D1EBF3",
         indentGuide: "#1E2024",
-        gitAdded: "#3DB554", gitModified: "#7DF9FF", gitDeleted: "#F24F4A"
+        gitAdded: "#3DB554", gitModified: "#7DF9FF", gitDeleted: "#F24F4A",
+        buttonBackground: "#7DF9FF", buttonForeground: "#132526"
     )
 
     /// Vesper — Rauno Freiberg's near-black theme: white names, grey keywords, one peach and one mint
@@ -1713,6 +1799,7 @@ public enum BuiltInThemes {
     /// Terminal colours: the Vesper scheme in mbadolato/iTerm2-Color-Schemes (`ghostty/Vesper`); the
     /// VS Code theme carries none.
     /// Git colours: raunofreiberg/vesper at 9043f38, `themes/Vesper-dark-color-theme.json` (its `editorGutter` change-bar colours).
+    /// Button: raunofreiberg/vesper at 9043f38, `themes/Vesper-dark-color-theme.json` (`button.background`, `button.foreground`).
     public static let vesper = ThemePalette(
         name: "Vesper", appearance: "dark",
         background: "#101010", foreground: "#FFFFFF", cursor: "#FFFFFF", selection: "#333333",
@@ -1728,7 +1815,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#B9AEDA", ansiBrightMagenta: "#ECAAD6", ansiBrightCyan: "#F591B2", ansiBrightWhite: "#FFFFFF",
         selectionText: "#FFFFFF", identifier: "#DFDFDF",
         indentGuide: "#262626",
-        gitAdded: "#99FFE4", gitModified: "#FFC799", gitDeleted: "#FF8080"
+        gitAdded: "#99FFE4", gitModified: "#FFC799", gitDeleted: "#FF8080",
+        buttonBackground: "#FFC799", buttonForeground: "#000000"
     )
 
     /// Poimandres — a cool slate theme in blues and one teal (MIT, drcmda/poimandres-theme,
@@ -1739,6 +1827,7 @@ public enum BuiltInThemes {
     /// Terminal colours: the theme's own `terminal.ansi*`.
     /// Indent guides: the file's `editorIndentGuide.background`.
     /// Git colours: drcmda/poimandres-theme at 737d141, `themes/poimandres-color-theme.json` (its `gitDecoration` file-name colours).
+    /// Button: drcmda/poimandres-theme at 737d141, `themes/poimandres-color-theme.json` (`button.background`, `button.foreground`).
     public static let poimandres = ThemePalette(
         name: "Poimandres", appearance: "dark",
         background: "#1B1E28", foreground: "#A6ACCD", cursor: "#A6ACCD", selection: "#272C3C",
@@ -1754,7 +1843,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#ADD7FF", ansiBrightMagenta: "#F087BD", ansiBrightCyan: "#ADD7FF", ansiBrightWhite: "#FFFFFF",
         selectionText: "#A6ACCD", identifier: "#E4F0FB",
         indentGuide: "#303340",
-        gitAdded: "#5FB3A1", gitModified: "#ADD7FF", gitDeleted: "#D0679D"
+        gitAdded: "#5FB3A1", gitModified: "#ADD7FF", gitDeleted: "#D0679D",
+        buttonBackground: "#303340", buttonForeground: "#FFFFFF"
     )
 
     /// Vitesse Dark — Anthony Fu's soft, earthy dark theme (MIT, antfu/vscode-theme-vitesse,
@@ -1762,6 +1852,7 @@ public enum BuiltInThemes {
     /// Terminal colours: the theme's own `terminal.ansi*`.
     /// Indent guides: the file's `editorIndentGuide.background`, laid over the page.
     /// Git colours: antfu/vscode-theme-vitesse at 2862595, `themes/vitesse-dark.json` (its `gitDecoration` file-name colours).
+    /// Button: antfu/vscode-theme-vitesse at 2862595, `themes/vitesse-dark.json` (`button.background`, `button.foreground`).
     public static let vitesseDark = ThemePalette(
         name: "Vitesse Dark", appearance: "dark",
         background: "#121212", foreground: "#CECABE", cursor: "#CECABE", selection: "#272727",
@@ -1777,7 +1868,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#6394BF", ansiBrightMagenta: "#D9739F", ansiBrightCyan: "#5EAAB5", ansiBrightWhite: "#FFFFFF",
         selectionText: "#CECABE", identifier: "#BD976A",
         indentGuide: "#262626",
-        gitAdded: "#4D9375", gitModified: "#6394BF", gitDeleted: "#CB7676"
+        gitAdded: "#4D9375", gitModified: "#6394BF", gitDeleted: "#CB7676",
+        buttonBackground: "#4D9375", buttonForeground: "#121212"
     )
 
     /// Vitesse Light — the light variant, on white (MIT, antfu/vscode-theme-vitesse,
@@ -1785,6 +1877,7 @@ public enum BuiltInThemes {
     /// Terminal colours: the theme's own `terminal.ansi*`.
     /// Indent guides: the file's `editorIndentGuide.background`, laid over the page.
     /// Git colours: antfu/vscode-theme-vitesse at 2862595, `themes/vitesse-light.json` (its `gitDecoration` file-name colours).
+    /// Button: antfu/vscode-theme-vitesse at 2862595, `themes/vitesse-light.json` (`button.background`, `button.foreground`).
     public static let vitesseLight = ThemePalette(
         name: "Vitesse Light", appearance: "light",
         background: "#FFFFFF", foreground: "#393A34", cursor: "#393A34", selection: "#EAEAEA",
@@ -1800,7 +1893,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#296AA3", ansiBrightMagenta: "#A13865", ansiBrightCyan: "#2993A3", ansiBrightWhite: "#DDDDDD",
         selectionText: "#393A34", identifier: "#B07D48",
         indentGuide: "#EAEAEA",
-        gitAdded: "#1E754F", gitModified: "#296AA3", gitDeleted: "#AB5959"
+        gitAdded: "#1E754F", gitModified: "#296AA3", gitDeleted: "#AB5959",
+        buttonBackground: "#1C6B48", buttonForeground: "#FFFFFF"
     )
 
     /// Tokyo Night Light — the daylight variant of Tokyo Night (MIT, tokyo-night/tokyo-night-vscode-theme,
@@ -1812,6 +1906,8 @@ public enum BuiltInThemes {
     /// Indent guides: the file's `editorIndentGuide.background1`.
     /// Git colours: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-light-color-theme.json` (its `gitDecoration`
     /// file-name colours).
+    /// Button: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-light-color-theme.json` (`button.background`,
+    /// `button.foreground`, laid over the page).
     public static let tokyoNightLight = ThemePalette(
         name: "Tokyo Night Light", appearance: "light",
         background: "#E6E7ED", foreground: "#343B59", cursor: "#363C4D", selection: "#D7D9E1",
@@ -1827,7 +1923,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#2959AA", ansiBrightMagenta: "#7B43BA", ansiBrightCyan: "#006C86", ansiBrightWhite: "#707280",
         selectionText: "#343B59", identifier: "#284060",
         indentGuide: "#D0D4E3",
-        gitAdded: "#166775", gitModified: "#2959AA", gitDeleted: "#914C54"
+        gitAdded: "#166775", gitModified: "#2959AA", gitDeleted: "#914C54",
+        buttonBackground: "#426CB3", buttonForeground: "#FFFFFF"
     )
 
     /// Houston — Astro's theme: a charcoal page, mint variables, cyan calls and a blue status bar
@@ -1836,6 +1933,7 @@ public enum BuiltInThemes {
     /// Terminal colours: the theme's own `terminal.ansi*`.
     /// Indent guides: the file's `editorIndentGuide.background`.
     /// Git colours: withastro/houston-vscode at 4d9923d, `themes/houston.json` (its `gitDecoration` file-name colours).
+    /// Button: withastro/houston-vscode at 4d9923d, `themes/houston.json` (`button.background`, `button.foreground`).
     public static let houston = ThemePalette(
         name: "Houston", appearance: "dark",
         background: "#17191E", foreground: "#EEF0F9", cursor: "#AEAFAD", selection: "#3F2B4C",
@@ -1851,7 +1949,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#54B9FF", ansiBrightMagenta: "#CC75F4", ansiBrightCyan: "#00DAEF", ansiBrightWhite: "#FAFAFA",
         selectionText: "#EEF0F9", identifier: "#4BF3C8",
         indentGuide: "#343841",
-        gitAdded: "#4BF3C8", gitModified: "#FFD493", gitDeleted: "#F4587E"
+        gitAdded: "#4BF3C8", gitModified: "#FFD493", gitDeleted: "#F4587E",
+        buttonBackground: "#4BF3C8", buttonForeground: "#17191E"
     )
 
     /// Aura — Dalton Menezes's violet-and-mint dark theme (MIT, daltonmenezes/aura-theme,
@@ -1860,6 +1959,8 @@ public enum BuiltInThemes {
     /// Indent guides: the file's `editorIndentGuide.background`.
     /// Git colours: daltonmenezes/aura-theme at 20924aa, `packages/vscode/themes/aura-dark-color-theme.json` (its `gitDecoration`
     /// file-name colours, added from `editorGutter` as it names no added file).
+    /// Button: daltonmenezes/aura-theme at 20924aa, `packages/vscode/themes/aura-dark-color-theme.json` (`button.background`,
+    /// `button.foreground`).
     public static let aura = ThemePalette(
         name: "Aura", appearance: "dark",
         background: "#15141B", foreground: "#EDECEE", cursor: "#A277FF", selection: "#29253C",
@@ -1875,7 +1976,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#A277FF", ansiBrightMagenta: "#61FFCA", ansiBrightCyan: "#61FFCA", ansiBrightWhite: "#EDECEE",
         selectionText: "#EDECEE", identifier: "#F0CFF4",
         indentGuide: "#2D2D2D",
-        gitAdded: "#61FFCA", gitModified: "#FFCA85", gitDeleted: "#FF6767"
+        gitAdded: "#61FFCA", gitModified: "#FFCA85", gitDeleted: "#FF6767",
+        buttonBackground: "#61FFCA", buttonForeground: "#15141B"
     )
 
     /// Flexoki Dark — Steph Ango's inky scheme, the dark side of Flexoki Light above (MIT, kepano/flexoki,
@@ -1885,6 +1987,7 @@ public enum BuiltInThemes {
     /// as the normal colours, the 400 shades as the bright ones.
     /// Indent guides: the file's `editorIndentGuide.background1`.
     /// Git colours: kepano/flexoki at 8d723ba, `vscode/Flexoki-Dark-color-theme.json` (its `editorGutter` change-bar colours).
+    /// Button: kepano/flexoki at 8d723ba, `vscode/Flexoki-Dark-color-theme.json` (`button.background`, `button.foreground`).
     public static let flexokiDark = ThemePalette(
         name: "Flexoki Dark", appearance: "dark",
         background: "#100F0F", foreground: "#CECDC3", cursor: "#CECDC3", selection: "#363533",
@@ -1900,7 +2003,8 @@ public enum BuiltInThemes {
         ansiBrightBlue: "#4385BE", ansiBrightMagenta: "#CE5D97", ansiBrightCyan: "#3AA99F", ansiBrightWhite: "#CECDC3",
         selectionText: "#CECDC3", identifier: "#A0B5C1",
         indentGuide: "#343331",
-        gitAdded: "#879A39", gitModified: "#3AA99F", gitDeleted: "#D14D41"
+        gitAdded: "#879A39", gitModified: "#3AA99F", gitDeleted: "#D14D41",
+        buttonBackground: "#3AA99F", buttonForeground: "#100F0F"
     )
 
     /// Every built-in theme, for populating a picker.

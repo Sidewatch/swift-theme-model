@@ -32,6 +32,12 @@ struct VSCodeUIColors {
         keys.lazy.compactMap { VSCodeThemeImporter.hex6(colors[$0] as? String, over: background) }.first
     }
 
+    /// `#RRGGBB` for `key`, an alpha laid over `surface` (the colour the theme draws it on) rather than the
+    /// editor background; nil when the theme does not set it.
+    func hex(_ key: String, over surface: String) -> String? {
+        VSCodeThemeImporter.hex6(colors[key] as? String, over: surface)
+    }
+
     /// `terminal.ansi<Name>` as an optional: a theme that omits it resolves to the curated set
     /// for its appearance via `ThemePalette.resolvedANSI`, rather than being pinned here.
     func ansi(_ name: String) -> String? { VSCodeThemeImporter.hex6(colors["terminal.ansi" + name] as? String, over: background) }
