@@ -78,7 +78,8 @@ final class GitColorsTests: XCTestCase {
     }
 
     /// The colours each published theme's own VS Code file gives, as written there (an alpha included): its
-    /// file-name colour, else its change bar. Monokai, Solarized and VS Code Dark+ and Light+ set neither.
+    /// file-name colour, else its change bar. Monokai, Solarized and VS Code Dark+ and Light+ set neither; One Dark
+    /// keeps its blue over One Dark Pro's khaki-gold.
     private var authorsColours: [(ThemePalette, String, String, String)] {
         [
             (BuiltInThemes.aura, "#61ffca", "#ffca85", "#ff6767"),
@@ -95,7 +96,6 @@ final class GitColorsTests: XCTestCase {
             (BuiltInThemes.houston, "#4bf3c8", "#ffd493", "#f4587e"),
             (BuiltInThemes.nightOwl, "#9CCC65", "#a2bffc", "#EF535090"),
             (BuiltInThemes.nord, "#a3be8c", "#ebcb8b", "#bf616a"),
-            (BuiltInThemes.oneDark, "#109868", "#948B60", "#9A353D"),
             (BuiltInThemes.poimandres, "#5fb3a1", "#ADD7FF", "#d0679d"),
             (BuiltInThemes.rosePine, "#9ccfd8", "#ebbcba", "#908caa"),
             (BuiltInThemes.rosePineDawn, "#56949f", "#d7827e", "#797593"),
@@ -109,7 +109,7 @@ final class GitColorsTests: XCTestCase {
 
     /// A published theme wears its authors' git colours, laid over its own page.
     func testPublishedBuiltInsWearTheirAuthorsGitColours() {
-        XCTAssertEqual(authorsColours.count, 23)
+        XCTAssertEqual(authorsColours.count, 22)
         for (theme, added, modified, deleted) in authorsColours {
             let laid = [added, modified, deleted].map { VSCodeThemeImporter.hex6($0, over: theme.background)?.uppercased() }
             XCTAssertEqual([theme.gitAdded, theme.gitModified, theme.gitDeleted], laid, theme.name)
@@ -121,7 +121,7 @@ final class GitColorsTests: XCTestCase {
     func testTheOtherBuiltInsWriteOutTheDerivedGitColours() {
         let published = Set(authorsColours.map(\.0.name))
         let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 23)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 22)
         for theme in others {
             var bare = theme
             bare.gitAdded = nil; bare.gitModified = nil; bare.gitDeleted = nil
@@ -129,6 +129,7 @@ final class GitColorsTests: XCTestCase {
                 [theme.gitAdded, theme.gitModified, theme.gitDeleted],
                 [bare.resolvedGitAdded, bare.resolvedGitModified, bare.resolvedGitDeleted], theme.name)
         }
+        XCTAssertEqual(BuiltInThemes.oneDark.gitModified, "#61AFEF", "One Dark keeps its blue")
         let redline = BuiltInThemes.all.first { $0.name == "Redline" }
         XCTAssertEqual(redline?.gitModified, "#1B81A8", "Redline's red accent read as deleted")
     }

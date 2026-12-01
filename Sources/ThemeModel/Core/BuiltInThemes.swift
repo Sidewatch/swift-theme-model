@@ -21,7 +21,7 @@ import Foundation
 ///
 /// Every palette sets its git colours too. A published theme whose VS Code file gives them wears those (its
 /// doc comment names the file): its file-name colours, which are made to be read as text, else its change-bar
-/// colours. The rest write out what a palette with none derives: Sidewatch's green and red, and the accent
+/// colours (One Dark excepted: it keeps its blue). The rest write out what a palette with none derives: Sidewatch's green and red, and the accent
 /// for modified unless it looks like either, when VS Code's own modified blue.
 public enum BuiltInThemes {
 
@@ -66,7 +66,8 @@ public enum BuiltInThemes {
     /// One Dark — Atom's default dark theme.
     /// Terminal colours: One Dark Pro's (Binaryify/OneDark-Pro, src/themes/data/oneDarkPro.ts).
     /// Indent guides: One Dark Pro's (`themes/OneDark-Pro.json`, `editorIndentGuide.background1`).
-    /// Git colours: Open VSX zhuangtongfa.material-theme 3.20.7, `themes/OneDark-Pro.json` (its `editorGutter` change-bar colours).
+    /// Git colours: the derived ones, its blue accent for modified. One Dark Pro's own (Open VSX zhuangtongfa.material-theme
+    /// 3.20.7, `editorGutter`) are a muted green, a khaki-gold modified and a dim red; this palette keeps its blue.
     public static let oneDark = ThemePalette(
         name: "One Dark",
         appearance: "dark",
@@ -99,7 +100,7 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#F0A45D", ansiBrightBlue: "#4DC4FF", ansiBrightMagenta: "#DE73FF", ansiBrightCyan: "#4CD1E0",
         ansiBrightWhite: "#E6E6E6", selectionText: "#ABB2BF", identifier: "#E06C75",
         indentGuide: "#3B4048",
-        gitAdded: "#109868", gitModified: "#948B60", gitDeleted: "#9A353D"
+        gitAdded: "#3DB554", gitModified: "#61AFEF", gitDeleted: "#F24F4A"
     )
 
     /// GitHub Dark — GitHub's dark web/editor scheme.
