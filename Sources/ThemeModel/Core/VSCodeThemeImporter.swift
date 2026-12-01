@@ -81,7 +81,9 @@ public enum VSCodeThemeImporter {
             gitDeleted: ui.firstHex("gitDecoration.deletedResourceForeground", "editorGutter.deletedBackground"),
             // The primary button. Its text, when it has an alpha, is laid over the button, not the page.
             buttonBackground: ui.firstHex("button.background"),
-            buttonForeground: ui.hex("button.foreground", over: ui.firstHex("button.background") ?? bg))
+            buttonForeground: ui.hex("button.foreground", over: ui.firstHex("button.background") ?? bg),
+            secondaryButtonBackground: ui.firstHex("button.secondaryBackground"),
+            secondaryButtonForeground: ui.hex("button.secondaryForeground", over: ui.firstHex("button.secondaryBackground") ?? bg))
     }
 
     /// "light" or "dark". Many theme JSONs omit `type` (it lives in the extension manifest), so

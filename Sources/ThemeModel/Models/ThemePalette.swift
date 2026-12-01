@@ -80,6 +80,11 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// The text on that button. Optional; read it through ``resolvedButtonForeground``, which picks
     /// whichever of white and near-black reads better on the button.
     public var buttonForeground: String?
+    /// The fill of every other button (Browse…, Import…, Restore Defaults). Optional; read it through
+    /// ``resolvedSecondaryButtonBackground``, which derives an opaque fill a step off the page.
+    public var secondaryButtonBackground: String?
+    /// The text on those buttons. Optional; read it through ``resolvedSecondaryButtonForeground``.
+    public var secondaryButtonForeground: String?
 
     // Accents / chrome
 
@@ -199,7 +204,8 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         identifier: String? = nil,
         indentGuide: String? = nil,
         gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil,
-        buttonBackground: String? = nil, buttonForeground: String? = nil
+        buttonBackground: String? = nil, buttonForeground: String? = nil,
+        secondaryButtonBackground: String? = nil, secondaryButtonForeground: String? = nil
     ) {
         self.name = name; self.appearance = appearance
         self.selectionText = selectionText
@@ -207,6 +213,7 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         self.indentGuide = indentGuide
         self.gitAdded = gitAdded; self.gitModified = gitModified; self.gitDeleted = gitDeleted
         self.buttonBackground = buttonBackground; self.buttonForeground = buttonForeground
+        self.secondaryButtonBackground = secondaryButtonBackground; self.secondaryButtonForeground = secondaryButtonForeground
         self.background = background; self.foreground = foreground
         self.cursor = cursor; self.selection = selection
         self.comment = comment; self.string = string; self.keyword = keyword

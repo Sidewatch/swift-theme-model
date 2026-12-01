@@ -94,16 +94,19 @@ final class ButtonColorsTests: XCTestCase {
         ]
     }
 
-    /// A published theme's button is its authors', laid over its page; its text is theirs, laid over the
-    /// button, unless they set none or one that reads under 3:1 there, when it is derived.
+    /// A published theme's button is its authors', laid over its page, unless it stands under 20 from the page
+    /// (Dracula's and Poimandres' greys), when it is the accent; its text is theirs, laid over the button,
+    /// unless they set none or one that reads under 3:1 there, when it is derived.
     func testPublishedBuiltInsWearTheirAuthorsButton() throws {
         XCTAssertEqual(authorsButtons.count, 25)
         for (theme, background, foreground) in authorsButtons {
-            let fill = try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased())
+            let theirs = try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased())
+            let standsOff = (ColorDifference.ciede2000(theirs, theme.background) ?? 0) >= 20
+            let fill = standsOff ? theirs : theme.accent
             XCTAssertEqual(theme.buttonBackground, fill, theme.name)
-            let theirs = foreground.flatMap { VSCodeThemeImporter.hex6($0, over: fill)?.uppercased() }
-            if let theirs, (ContrastRatio.between(theirs, fill) ?? 0) >= 3 {
-                XCTAssertEqual(theme.buttonForeground, theirs, theme.name)
+            let text = foreground.flatMap { VSCodeThemeImporter.hex6($0, over: fill)?.uppercased() }
+            if let text, (ContrastRatio.between(text, fill) ?? 0) >= 3 {
+                XCTAssertEqual(theme.buttonForeground, text, theme.name)
             } else {
                 XCTAssertEqual(theme.buttonForeground, ThemePalette.readableText(on: fill), theme.name)
             }
@@ -131,6 +134,96 @@ final class ButtonColorsTests: XCTestCase {
         for theme in BuiltInThemes.all {
             let ratio = ContrastRatio.between(theme.resolvedButtonForeground, theme.resolvedButtonBackground) ?? 0
             XCTAssertGreaterThanOrEqual(ratio, 3, "\(theme.name): \(theme.resolvedButtonForeground) on \(theme.resolvedButtonBackground)")
+        }
+    }
+
+    /// A theme's own main button gives way to its accent when it stands too close to the page to be seen, and
+    /// its own label to a readable one when it reads under 3:1 on the button.
+    func testAButtonThatDisappearsIntoThePageGivesWayToTheAccent() {
+        var p = BuiltInThemes.dracula
+        p.buttonBackground = "#44475A"; p.buttonForeground = "#F8F8F2"
+        XCTAssertEqual(p.resolvedButtonBackground, p.accent, "Dracula's own grey, under 10 from its page")
+        XCTAssertEqual(p.resolvedButtonForeground, ThemePalette.readableText(on: p.accent), "its white reads under 3:1 on purple")
+        p.buttonBackground = "#FF79C6"
+        XCTAssertEqual(p.resolvedButtonBackground, "#FF79C6", "a pink that stands off the page is kept")
+    }
+
+    /// Every other button: the palette's own, else an opaque fill a step off the page (22% toward the text on a
+    /// dark theme, 16% on a light one) with the text colour where it reads at 3:1.
+    func testSecondaryButtonsAreOptionalAndDerived() {
+        var dark = BuiltInThemes.oneDark
+        dark.secondaryButtonBackground = nil; dark.secondaryButtonForeground = nil
+        XCTAssertEqual(
+            dark.resolvedSecondaryButtonBackground, ThemePalette.blendHex(dark.background, toward: dark.foreground, fraction: 0.22))
+        XCTAssertEqual(dark.resolvedSecondaryButtonForeground, dark.foreground)
+        var light = BuiltInThemes.githubLight
+        light.secondaryButtonBackground = nil; light.secondaryButtonForeground = nil
+        XCTAssertEqual(
+            light.resolvedSecondaryButtonBackground, ThemePalette.blendHex(light.background, toward: light.foreground, fraction: 0.16))
+        var sidebarShade = dark
+        sidebarShade.secondaryButtonBackground = "#30333D"
+        XCTAssertEqual(
+            sidebarShade.resolvedSecondaryButtonBackground, dark.resolvedSecondaryButtonBackground,
+            "One Dark Pro's own, 2.8 off the page, gives way to the derived fill")
+        var own = dark
+        own.secondaryButtonBackground = "#A6ACCD"; own.secondaryButtonForeground = "#FFFFFF"
+        XCTAssertEqual(own.resolvedSecondaryButtonBackground, "#A6ACCD")
+        XCTAssertEqual(own.resolvedSecondaryButtonForeground, ThemePalette.readableText(on: "#A6ACCD"), "white on lavender reads under 3:1")
+    }
+
+    /// The importer reads the secondary button, its text laid over it.
+    func testTheImporterReadsTheSecondaryButton() throws {
+        let colors = [
+            "editor.background": "#101010", "editor.foreground": "#F0F0F0",
+            "button.secondaryBackground": "#3A3D41", "button.secondaryForeground": "#ffffff80",
+        ]
+        let data = try JSONSerialization.data(withJSONObject: ["name": "S", "type": "dark", "colors": colors])
+        let p = try XCTUnwrap(VSCodeThemeImporter.palette(from: data, fallbackName: "x"))
+        XCTAssertEqual(p.secondaryButtonBackground, "#3A3D41")
+        XCTAssertEqual(p.secondaryButtonForeground, "#9D9EA0", "half-white over the button")
+    }
+
+    /// The published themes whose own secondary button stands 15 or more off the page, as written in their files
+    /// (nil: no text colour set). The others' shade a hair off the page and are derived.
+    private var authorsSecondaryButtons: [(ThemePalette, String, String?)] {
+        [
+            (BuiltInThemes.catppuccin, "#585b70", "#cdd6f4"),
+            (BuiltInThemes.catppuccinLatte, "#acb0be", "#4c4f69"),
+            (BuiltInThemes.houston, "#545864", "#eef0f9"),
+            (BuiltInThemes.poimandres, "#a6accd", "#ffffff"),
+            (BuiltInThemes.tokyoNightLight, "#707280", nil),
+        ]
+    }
+
+    /// A published theme's secondary button is its authors'; every other built-in writes out the derived one.
+    func testBuiltInsWearTheirSecondaryButtons() throws {
+        XCTAssertEqual(authorsSecondaryButtons.count, 5)
+        let published = Set(authorsSecondaryButtons.map(\.0.name))
+        for (theme, background, _) in authorsSecondaryButtons {
+            XCTAssertEqual(
+                theme.secondaryButtonBackground, try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased()),
+                theme.name)
+        }
+        for theme in BuiltInThemes.all where !published.contains(theme.name) {
+            var bare = theme
+            bare.secondaryButtonBackground = nil; bare.secondaryButtonForeground = nil
+            XCTAssertEqual(theme.secondaryButtonBackground, bare.resolvedSecondaryButtonBackground, theme.name)
+        }
+    }
+
+    /// Every built-in writes out exactly what its palette resolves, so what is written is what is drawn, and
+    /// every label reads: 3:1 or better on its button.
+    func testEveryBuiltInWritesOutWhatItResolves() {
+        for t in BuiltInThemes.all {
+            XCTAssertEqual(
+                [t.buttonBackground, t.buttonForeground, t.secondaryButtonBackground, t.secondaryButtonForeground],
+                [
+                    t.resolvedButtonBackground, t.resolvedButtonForeground, t.resolvedSecondaryButtonBackground,
+                    t.resolvedSecondaryButtonForeground,
+                ],
+                t.name)
+            XCTAssertGreaterThanOrEqual(
+                ContrastRatio.between(t.resolvedSecondaryButtonForeground, t.resolvedSecondaryButtonBackground) ?? 0, 3, t.name)
         }
     }
 }
