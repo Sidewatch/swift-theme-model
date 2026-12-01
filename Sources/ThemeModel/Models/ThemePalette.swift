@@ -61,6 +61,17 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// it existed still decode; read it through ``resolvedIndentGuide``, which derives one when it is absent.
     public var indentGuide: String?
 
+    // Git changes
+
+    /// A line or file git sees as added: the gutter bar, the minimap mark, a tab's or a tree row's name.
+    /// Optional so palettes written before it existed still decode; read it through ``resolvedGitAdded``.
+    public var gitAdded: String?
+    /// A line or file git sees as modified (or renamed). Optional; read it through ``resolvedGitModified``,
+    /// which derives one that stays apart from the added and deleted colours.
+    public var gitModified: String?
+    /// A line or file git sees as deleted. Optional; read it through ``resolvedGitDeleted``.
+    public var gitDeleted: String?
+
     // Accents / chrome
 
     /// The theme's accent color (buttons, highlights, active indicators).
@@ -177,12 +188,14 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         ansiBrightCyan: String? = nil, ansiBrightWhite: String? = nil,
         selectionText: String? = nil,
         identifier: String? = nil,
-        indentGuide: String? = nil
+        indentGuide: String? = nil,
+        gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil
     ) {
         self.name = name; self.appearance = appearance
         self.selectionText = selectionText
         self.identifier = identifier
         self.indentGuide = indentGuide
+        self.gitAdded = gitAdded; self.gitModified = gitModified; self.gitDeleted = gitDeleted
         self.background = background; self.foreground = foreground
         self.cursor = cursor; self.selection = selection
         self.comment = comment; self.string = string; self.keyword = keyword

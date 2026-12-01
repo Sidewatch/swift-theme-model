@@ -8,7 +8,7 @@ A tiny, dependency-free editor **theme model** + a robust **VS Code theme import
 
 ## Module map
 
-- `Support/` — VSCodeTokenRules (scope → foreground, last rule wins), VSCodeUIColors (the colors map; `firstHex` reads the first key a theme sets), ThemePalette+Identifier (the colour of plain names, explicit or derived; `blendHex`), ThemePalette+IndentGuide (the guide colour, explicit or derived, and the same colour as an overlay)
+- `Support/` — VSCodeTokenRules (scope → foreground, last rule wins), VSCodeUIColors (the colors map; `firstHex` reads the first key a theme sets), ThemePalette+Identifier (the colour of plain names, explicit or derived; `blendHex`), ThemePalette+IndentGuide (the guide colour, explicit or derived, and the same colour as an overlay), ThemePalette+GitColors (added, modified and deleted, explicit or derived; a derived modified never looks like added or deleted), ColorDifference (CIEDE2000, checked against Sharma's published pairs)
 - `Core/` — the engine: BuiltInThemes, VSCodeThemeImporter
 - `Models/` — value types — the shape of a thing, nothing else: ANSIColors, ThemePalette, ThemeOverlay (a colour and the opacity to lay it at)
 

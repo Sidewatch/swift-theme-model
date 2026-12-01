@@ -71,7 +71,14 @@ public enum VSCodeThemeImporter {
             ansiBrightCyan: ui.ansi("BrightCyan"), ansiBrightWhite: ui.ansi("BrightWhite"),
             // VS Code's own order: the guide colour, its older name, then the whitespace colour it
             // defaults to. A theme that sets none leaves it to the palette.
-            indentGuide: ui.firstHex("editorIndentGuide.background1", "editorIndentGuide.background", "editorWhitespace.foreground"))
+            indentGuide: ui.firstHex("editorIndentGuide.background1", "editorIndentGuide.background", "editorWhitespace.foreground"),
+            // Git's colours mark lines AND name files (a tab, a tree row), so the theme's file-name colours
+            // come first: they are made to be read as text, where many change bars are faint washes. A
+            // theme that names no file in one of them gives its change bar; one that sets neither leaves
+            // that colour to the palette.
+            gitAdded: ui.firstHex("gitDecoration.addedResourceForeground", "editorGutter.addedBackground"),
+            gitModified: ui.firstHex("gitDecoration.modifiedResourceForeground", "editorGutter.modifiedBackground"),
+            gitDeleted: ui.firstHex("gitDecoration.deletedResourceForeground", "editorGutter.deletedBackground"))
     }
 
     /// "light" or "dark". Many theme JSONs omit `type` (it lives in the extension manifest), so
