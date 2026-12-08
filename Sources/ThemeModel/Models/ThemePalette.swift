@@ -60,6 +60,9 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// The editor's indent guides, as they look on the ``background``. Optional so palettes written before
     /// it existed still decode; read it through ``resolvedIndentGuide``, which derives one when it is absent.
     public var indentGuide: String?
+    /// The guide of the block the caret is in, as it looks on the ``background``. Optional; read it
+    /// through ``resolvedActiveIndentGuide``, which derives one from the guide colour when it is absent.
+    public var activeIndentGuide: String?
 
     // Git changes
 
@@ -202,7 +205,7 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         ansiBrightCyan: String? = nil, ansiBrightWhite: String? = nil,
         selectionText: String? = nil,
         identifier: String? = nil,
-        indentGuide: String? = nil,
+        indentGuide: String? = nil, activeIndentGuide: String? = nil,
         gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil,
         buttonBackground: String? = nil, buttonForeground: String? = nil,
         secondaryButtonBackground: String? = nil, secondaryButtonForeground: String? = nil
@@ -211,6 +214,7 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         self.selectionText = selectionText
         self.identifier = identifier
         self.indentGuide = indentGuide
+        self.activeIndentGuide = activeIndentGuide
         self.gitAdded = gitAdded; self.gitModified = gitModified; self.gitDeleted = gitDeleted
         self.buttonBackground = buttonBackground; self.buttonForeground = buttonForeground
         self.secondaryButtonBackground = secondaryButtonBackground; self.secondaryButtonForeground = secondaryButtonForeground

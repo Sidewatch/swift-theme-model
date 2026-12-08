@@ -20,6 +20,25 @@ extension ThemePalette {
         indentGuide ?? Self.blendHex(background, toward: foreground, fraction: Self.derivedIndentGuideStrength) ?? foreground
     }
 
+    /// How far from the guide colour toward the ``foreground`` a derived active guide stands: about
+    /// where theme authors put theirs (One Dark's 35 %, Monokai's 27 %).
+    static let derivedActiveIndentGuideStrength = 0.3
+
+    /// The colour of the guide of the block the caret is in. The palette's own ``activeIndentGuide``
+    /// when it sets one; else the guide colour a little of the way toward the ``foreground``.
+    public var resolvedActiveIndentGuide: String {
+        activeIndentGuide
+            ?? Self.blendHex(resolvedIndentGuide, toward: foreground, fraction: Self.derivedActiveIndentGuideStrength)
+            ?? foreground
+    }
+
+    /// ``resolvedActiveIndentGuide`` as a colour to lay over whatever a line is painted with, as
+    /// ``indentGuideOverlay`` is.
+    public var activeIndentGuideOverlay: ThemeOverlay {
+        Self.overlay(producing: resolvedActiveIndentGuide, over: background)
+            ?? ThemeOverlay(hex: resolvedActiveIndentGuide, opacity: 1)
+    }
+
     /// ``resolvedIndentGuide`` as a colour to lay over whatever a line is painted with: at this opacity
     /// over the plain ``background`` it is exactly the guide colour, and over a selection or a tinted row
     /// it shifts that surface the same way instead of cutting a page-coloured line through it.

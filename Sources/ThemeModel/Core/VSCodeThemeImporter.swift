@@ -72,6 +72,9 @@ public enum VSCodeThemeImporter {
             // VS Code's own order: the guide colour, its older name, then the whitespace colour it
             // defaults to. A theme that sets none leaves it to the palette.
             indentGuide: ui.firstHex("editorIndentGuide.background1", "editorIndentGuide.background", "editorWhitespace.foreground"),
+            // The active guide, newer name first; VS Code's next fallback is a whitespace colour that
+            // would match the plain guides, so a theme that sets neither leaves it to the palette.
+            activeIndentGuide: ui.firstHex("editorIndentGuide.activeBackground1", "editorIndentGuide.activeBackground"),
             // Git's colours mark lines AND name files (a tab, a tree row), so the theme's file-name colours
             // come first: they are made to be read as text, where many change bars are faint washes. A
             // theme that names no file in one of them gives its change bar; one that sets neither leaves

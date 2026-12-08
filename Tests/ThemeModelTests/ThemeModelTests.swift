@@ -736,6 +736,39 @@ final class ThemeModelTests: XCTestCase {
         XCTAssertEqual(again.indentGuide, "#404040")
     }
 
+    /// The active guide: a theme's own wins, through the encoder; else it is derived from the guide
+    /// colour toward the text, so it always stands out from the plain guides.
+    func testTheActiveGuideIsTheThemesOwnOrDerivedFromTheGuide() throws {
+        var palette = BuiltInThemes.oneDark
+        palette.indentGuide = "#000000"; palette.foreground = "#ffffff"; palette.activeIndentGuide = nil
+        XCTAssertEqual(palette.resolvedActiveIndentGuide, "#4D4D4D", "black 30% toward white")
+        palette.activeIndentGuide = "#123456"
+        XCTAssertEqual(palette.resolvedActiveIndentGuide, "#123456")
+        let again = try JSONDecoder().decode(ThemePalette.self, from: JSONEncoder().encode(palette))
+        XCTAssertEqual(again.activeIndentGuide, "#123456")
+        for theme in BuiltInThemes.all {
+            XCTAssertNotEqual(theme.resolvedActiveIndentGuide.uppercased(), theme.resolvedIndentGuide.uppercased(), theme.name)
+        }
+    }
+
+    /// The importer reads the active guide's newer name first, then its older one, and nothing else.
+    func testTheImporterReadsTheActiveGuide() throws {
+        func active(_ extra: [String: String]) throws -> String? {
+            var colors = ["editor.background": "#101010", "editor.foreground": "#F0F0F0"]
+            colors.merge(extra) { _, new in new }
+            let data = try JSONSerialization.data(withJSONObject: ["name": "G", "type": "dark", "colors": colors])
+            return try XCTUnwrap(VSCodeThemeImporter.palette(from: data, fallbackName: "x")).activeIndentGuide
+        }
+        let newer = "editorIndentGuide.activeBackground1", older = "editorIndentGuide.activeBackground"
+        XCTAssertEqual(try active([newer: "#aabbcc", older: "#111111"]), "#aabbcc")
+        XCTAssertEqual(try active([older: "#111111"]), "#111111")
+        XCTAssertNil(try active(["editorWhitespace.foreground": "#222222"]), "the whitespace colour is the plain guides'")
+        let fixture = try Data(
+            contentsOf: XCTUnwrap(Bundle.module.url(forResource: "onedark", withExtension: "json", subdirectory: "Fixtures")))
+        XCTAssertEqual(
+            try XCTUnwrap(VSCodeThemeImporter.palette(from: fixture, fallbackName: "x")).activeIndentGuide?.uppercased(), "#626772")
+    }
+
     /// The importer reads the guide colour in VS Code's own order (the guide colour, its older name,
     /// then the whitespace colour VS Code falls back to), lays an alpha over the page, and leaves a
     /// theme that sets none of them to the palette's derivation.
@@ -791,6 +824,52 @@ final class ThemeModelTests: XCTestCase {
         for theme in others {
             XCTAssertEqual(
                 theme.indentGuide, ThemePalette.blendHex(theme.background, toward: theme.foreground, fraction: 0.09), "\(theme.name)")
+        }
+    }
+
+    /// The colour each published theme's own VS Code file gives its active guide, as written there.
+    private var authorsActiveGuides: [(ThemePalette, String)] {
+        [
+            (BuiltInThemes.monokai, "#767771"), (BuiltInThemes.oneDark, "#c8c8c859"), (BuiltInThemes.githubDark, "#e6edf33d"),
+            (BuiltInThemes.solarizedDark, "#C3E1E180"), (BuiltInThemes.solarizedLight, "#081E2580"), (BuiltInThemes.dracula, "#FFFFFF45"),
+            (BuiltInThemes.nord, "#4c566a"), (BuiltInThemes.tokyoNight, "#363b54"), (BuiltInThemes.catppuccin, "#585b70"),
+            (BuiltInThemes.ayu, "#6c738080"), (BuiltInThemes.rosePine, "#6e6a86"), (BuiltInThemes.rosePineDawn, "#9893a5"),
+            (BuiltInThemes.everforestDark, "#9aa79d50"), (BuiltInThemes.everforestLight, "#87968650"), (BuiltInThemes.nightOwl, "#7E97AC"),
+            (BuiltInThemes.catppuccinLatte, "#acb0be"), (BuiltInThemes.githubLight, "#1f23283d"), (BuiltInThemes.vscodeDarkPlus, "#707070"),
+            (BuiltInThemes.vscodeLightPlus, "#939393"), (BuiltInThemes.poimandres, "#e3e4e229"), (BuiltInThemes.vitesseDark, "#ffffff30"),
+            (BuiltInThemes.vitesseLight, "#00000030"), (BuiltInThemes.tokyoNightLight, "#bdc1cf"), (BuiltInThemes.houston, "#858b98"),
+            (BuiltInThemes.aura, "#6d6d6d"),
+        ]
+    }
+
+    /// A published theme's active guide is its authors' colour, laid over its page.
+    func testThePublishedBuiltInsWearTheirAuthorsActiveGuide() {
+        XCTAssertEqual(authorsActiveGuides.count, 25)
+        for (theme, written) in authorsActiveGuides {
+            let laid = VSCodeThemeImporter.hex6(written, over: theme.background)?.uppercased()
+            XCTAssertEqual(theme.activeIndentGuide, laid, theme.name)
+        }
+    }
+
+    /// Every other built-in writes out the active guide a palette with none derives.
+    func testTheOtherBuiltInsWriteOutTheDerivedActiveGuide() {
+        let published = Set(authorsActiveGuides.map(\.0.name))
+        let others = BuiltInThemes.all.filter { !published.contains($0.name) }
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 25)
+        for theme in others {
+            XCTAssertEqual(
+                theme.activeIndentGuide, ThemePalette.blendHex(theme.resolvedIndentGuide, toward: theme.foreground, fraction: 0.3),
+                theme.name)
+        }
+    }
+
+    /// The active guide marks the caret's block: on every built-in it stands further off the page than
+    /// the plain guides do.
+    func testEveryBuiltInsActiveGuideStandsOutFromItsGuides() {
+        for theme in BuiltInThemes.all {
+            XCTAssertGreaterThan(
+                contrast(theme.resolvedActiveIndentGuide, theme.background), contrast(theme.resolvedIndentGuide, theme.background),
+                theme.name)
         }
     }
 
