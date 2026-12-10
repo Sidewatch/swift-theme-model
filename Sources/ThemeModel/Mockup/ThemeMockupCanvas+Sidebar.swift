@@ -18,7 +18,10 @@ extension ThemeMockupCanvas {
         let side = Layout.sidebar
         let rows = TreeRow.rows(selected: sample.fileName)
         fill(.sidebarBackground, "sidebar", side)
-        fill(.border, "sidebar edge", CGRect(x: side.maxX - 1, y: side.minY, width: 1, height: side.height))
+        // The divider between the sidebar and the editor is the split view's own, in the system's separator.
+        fixed(
+            "system-lines", "pane divider", CGRect(x: side.maxX - 1, y: side.minY, width: 1, height: side.height),
+            hex: systemSeparator.hex, opacity: systemSeparator.opacity)
         label(.comment, "sidebar heading", "FILTER-BANK", x: side.minX + 12, baseline: side.minY + 19, size: 9.5, weight: .semibold)
         for (index, row) in rows.enumerated() { drawTreeRow(row, top: side.minY + 28 + Double(index) * 20) }
         drawChanges(top: side.minY + 38 + Double(rows.count) * 20)

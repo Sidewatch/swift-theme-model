@@ -43,6 +43,50 @@ final class ThemeMockupTests: XCTestCase {
         XCTAssertTrue(syntax.isSubset(of: shown), "the samples after the first leave out \(syntax.subtracting(shown))")
     }
 
+    /// The window's bars and lines are the app's: what `border` paints and what it does not, the soft line between
+    /// tabs, and the one line no key paints.
+    func testBarsAndLinesWearWhatTheWindowGivesThem() throws {
+        let scene = ThemeMockup.scene(for: numbered())
+        func parts(_ name: String) -> [ThemeMockupElement] { scene.elements.filter { $0.part == name } }
+        XCTAssertEqual(parts("title bar").map(\.key), [.background], "the window's own background shows through the title bar")
+        XCTAssertEqual(parts("breadcrumb bar").map(\.key), [.tabBarBackground])
+        XCTAssertEqual(parts("status bar").map(\.key), [.statusBackground])
+        for gone in ["title bar edge", "status bar edge", "sidebar edge"] {
+            XCTAssertTrue(parts(gone).isEmpty, "the window draws no \(gone)")
+        }
+
+        // Everything the border colour paints in the window, and nothing else.
+        let border = scene.elements.filter { $0.group == ThemeColorKey.border.rawValue && $0.part != "swatch" }
+        XCTAssertEqual(Set(border.map(\.part)), ["tab strip edge", "breadcrumb edge", "section divider", "terminal edge", "minimap edge"])
+        let strip = try XCTUnwrap(parts("tab strip").first).frame
+        let edge = try XCTUnwrap(parts("tab strip edge").first)
+        XCTAssertEqual(parts("tab strip edge").count, 1)
+        XCTAssertEqual(edge.frame, CGRect(x: strip.minX, y: strip.maxY - 1, width: strip.width, height: 1), "under the active tab too")
+
+        // Between tabs: the foreground at a whisper, short of the strip's edges, and none beside the active tab.
+        let active = try XCTUnwrap(parts("active tab").first).frame
+        let dividers = parts("tab divider")
+        XCTAssertEqual(dividers.map(\.key), [.foreground])
+        XCTAssertEqual(dividers.first?.opacity, 0.10)
+        let divider = try XCTUnwrap(dividers.first).frame
+        XCTAssertGreaterThan(divider.minX, active.maxX, "not on the active tab's edge, nor on the edge of the tab before it")
+        XCTAssertEqual(divider.minY, strip.minY + 4)
+        XCTAssertEqual(divider.maxY, strip.maxY - 4)
+
+        // Between the sidebar and the editor: the system's separator, which no key sets.
+        let pane = try XCTUnwrap(parts("pane divider").first)
+        XCTAssertNil(pane.key)
+        XCTAssertEqual(pane.group, "system-lines")
+        XCTAssertEqual([pane.hex, "\(pane.opacity)"], ["#FFFFFF", "0.12"])
+        XCTAssertNil(scene.key(at: CGPoint(x: pane.frame.midX, y: ThemeMockupLayout.sidebar.maxY - 3)), "a pointer on it finds no key")
+        var light = numbered()
+        light.appearance = "light"
+        let lightScene = ThemeMockup.scene(for: light)
+        let lightPane = try XCTUnwrap(lightScene.elements.first { $0.part == "pane divider" })
+        XCTAssertEqual([lightPane.hex, "\(lightPane.opacity)"], ["#000000", "0.1"])
+        XCTAssertEqual(lightScene.elements.first { $0.part == "tab divider" }?.opacity, 0.08)
+    }
+
     func testGroupsStandTogetherInTheStatedOrder() {
         let scene = ThemeMockup.scene(for: BuiltInThemes.carbon)
         XCTAssertEqual(scene.groups, ThemeMockup.groupOrder)

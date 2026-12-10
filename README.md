@@ -104,6 +104,11 @@ ThemeColorKey.keyword.summary                  // what the key paints, in words
 
 ### The mockup
 
+The drawing's bars and lines are the ones Sidewatch's window draws, so a colour changed in it changes what it would
+in the app: `border` is the line under the tab strip and the breadcrumb, above the terminal and beside the minimap;
+the lines between tabs are the foreground at a tenth; and the divider between the sidebar and the editor is the
+system's separator, an element with no key in the group `system-lines`.
+
 ```swift
 import ThemePreview
 

@@ -27,7 +27,7 @@ public enum ThemeMockup {
             .gitAdded, .gitModified, .gitDeleted, .tabText, .tabActiveText, .sidebarText, .statusText, .buttonForeground,
             .secondaryButtonForeground,
         ].map(\.rawValue) + ThemeColorKey.ansi.dropFirst().map(\.rawValue)
-        + [ThemeColorKey.ansiBlack.rawValue, ThemeColorKey.cursor.rawValue, "window-buttons", "key-names"]
+        + [ThemeColorKey.ansiBlack.rawValue, ThemeColorKey.cursor.rawValue, "system-lines", "window-buttons", "key-names"]
 
     /// `palette` as a scene, its editor showing `sample`.
     public static func scene(for palette: ThemePalette, sample: ThemeMockupSample = ThemeMockupSamples.all[0]) -> ThemeMockupScene {

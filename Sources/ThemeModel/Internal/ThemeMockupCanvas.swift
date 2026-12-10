@@ -30,6 +30,10 @@ struct ThemeMockupCanvas {
     var inkHex: String { palette.isDark ? "#E8E8EA" : "#1D1D1F" }
     var quietHex: String { palette.isDark ? "#98989F" : "#6E6E76" }
 
+    /// The system's separator, which a split view's divider is drawn in whatever the theme: white or black at
+    /// a low opacity, by appearance. No key paints it.
+    var systemSeparator: (hex: String, opacity: Double) { palette.isDark ? ("#FFFFFF", 0.12) : ("#000000", 0.10) }
+
     /// The opacities the app lays the foreground at for its faint surfaces, by appearance.
     var bandOpacity: Double { palette.isDark ? 0.055 : 0.045 }
     var lensOpacity: Double { palette.isDark ? 0.20 : 0.14 }

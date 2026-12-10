@@ -32,8 +32,8 @@ extension ThemeColorKey {
     /// What the colour paints, in a few words.
     public var summary: String {
         switch self {
-        case .background: return "the editor and terminal page, and the active tab"
-        case .foreground: return "plain text and punctuation, terminal text; the faint bands derive from it"
+        case .background: return "the editor and terminal page, the active tab and the title bar"
+        case .foreground: return "plain text and punctuation, terminal text; faint bands and soft lines derive from it"
         case .cursor: return "the caret, and its line in the minimap"
         case .selection: return "selected text, and the selected row of a list"
         case .selectionText: return "text inside a selection"
@@ -55,8 +55,8 @@ extension ThemeColorKey {
         case .gitModified: return "modified: gutter bar, minimap mark, file name"
         case .gitDeleted: return "deleted: gutter mark, minimap mark, file name, a diff's removed lines"
         case .accent: return "the active tab's mark, the selected row's bar, the unsaved dot, switches"
-        case .border: return "dividers between panes"
-        case .tabBarBackground: return "tab strips and the title bar"
+        case .border: return "the edge of a bar or panel: under the tabs, above the terminal, around a field"
+        case .tabBarBackground: return "tab strips and the breadcrumb bar"
         case .tabText: return "inactive tab names and toolbar glyphs"
         case .tabActiveText: return "the active tab's name"
         case .sidebarBackground: return "the file tree and side panels"

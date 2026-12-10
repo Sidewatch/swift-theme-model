@@ -126,6 +126,7 @@ extension ThemeMockupCanvas {
         let map = Layout.minimap
         let pitch = 3.0
         func rowTop(_ row: Int) -> Double { map.minY + 5 + Double(row) * pitch }
+        fill(.border, "minimap edge", CGRect(x: map.minX, y: map.minY, width: 1, height: map.height))
         fill(
             .foreground, "minimap lens", CGRect(x: map.minX, y: map.minY, width: map.width, height: rowTop(stretches.count) + 4 - map.minY),
             opacity: lensOpacity)
