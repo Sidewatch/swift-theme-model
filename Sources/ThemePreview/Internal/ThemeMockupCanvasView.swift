@@ -72,6 +72,13 @@ final class ThemeMockupCanvasView: NSView {
             } else {
                 context.fill(element.frame)
             }
+        case .outline(let radius):
+            let line = element.frame.insetBy(dx: 0.5, dy: 0.5)
+            let corner = max(0, radius - 0.5)
+            context.setStrokeColor(colour(element.hex, opacity: element.opacity))
+            context.setLineWidth(1)
+            context.addPath(CGPath(roundedRect: line, cornerWidth: corner, cornerHeight: corner, transform: nil))
+            context.strokePath()
         case .ellipse:
             context.fillEllipse(in: element.frame)
         case .polygon(let points):

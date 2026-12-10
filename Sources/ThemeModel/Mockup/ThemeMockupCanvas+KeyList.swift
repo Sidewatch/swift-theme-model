@@ -28,13 +28,18 @@ extension ThemeMockupCanvas {
             248,
             [
                 ("Git", [.gitAdded, .gitModified, .gitDeleted]),
-                ("Chrome", [.accent, .border, .tabBarBackground, .tabText, .tabActiveText]),
-                ("Sidebar", [.sidebarBackground, .sidebarText]),
+                ("Chrome", [.accent, .border, .paneDivider, .tabBarBackground, .tabText, .tabActiveText]),
+                ("Sidebar", [.sidebarBackground, .sidebarText, .sidebarSelection, .sidebarSelectionText]),
                 ("Status bar", [.statusBackground, .statusText]),
+            ]
+        ),
+        (
+            224,
+            [
+                ("Terminal", ThemeColorKey.ansi),
                 ("Buttons", [.buttonBackground, .buttonForeground, .secondaryButtonBackground, .secondaryButtonForeground]),
             ]
         ),
-        (224, [("Terminal", ThemeColorKey.ansi)]),
     ]
 
     mutating func drawKeyList() {

@@ -44,7 +44,7 @@ final class ThemeMockupTests: XCTestCase {
     }
 
     /// The window's bars and lines are the app's: what `border` paints and what it does not, the soft line between
-    /// tabs, and the one line no key paints.
+    /// tabs, and the line between panes, a key of its own.
     func testBarsAndLinesWearWhatTheWindowGivesThem() throws {
         let scene = ThemeMockup.scene(for: numbered())
         func parts(_ name: String) -> [ThemeMockupElement] { scene.elements.filter { $0.part == name } }
@@ -57,7 +57,9 @@ final class ThemeMockupTests: XCTestCase {
 
         // Everything the border colour paints in the window, and nothing else.
         let border = scene.elements.filter { $0.group == ThemeColorKey.border.rawValue && $0.part != "swatch" }
-        XCTAssertEqual(Set(border.map(\.part)), ["tab strip edge", "breadcrumb edge", "section divider", "terminal edge", "minimap edge"])
+        XCTAssertEqual(
+            Set(border.map(\.part)),
+            ["tab strip edge", "breadcrumb edge", "section divider", "terminal edge", "minimap edge", "message field edge"])
         let strip = try XCTUnwrap(parts("tab strip").first).frame
         let edge = try XCTUnwrap(parts("tab strip edge").first)
         XCTAssertEqual(parts("tab strip edge").count, 1)
@@ -73,18 +75,96 @@ final class ThemeMockupTests: XCTestCase {
         XCTAssertEqual(divider.minY, strip.minY + 4)
         XCTAssertEqual(divider.maxY, strip.maxY - 4)
 
-        // Between the sidebar and the editor: the system's separator, which no key sets.
+        // Between the sidebar and the editor: the pane divider, down the sidebar's inner edge.
         let pane = try XCTUnwrap(parts("pane divider").first)
-        XCTAssertNil(pane.key)
-        XCTAssertEqual(pane.group, "system-lines")
-        XCTAssertEqual([pane.hex, "\(pane.opacity)"], ["#FFFFFF", "0.12"])
-        XCTAssertNil(scene.key(at: CGPoint(x: pane.frame.midX, y: ThemeMockupLayout.sidebar.maxY - 3)), "a pointer on it finds no key")
-        var light = numbered()
-        light.appearance = "light"
-        let lightScene = ThemeMockup.scene(for: light)
-        let lightPane = try XCTUnwrap(lightScene.elements.first { $0.part == "pane divider" })
-        XCTAssertEqual([lightPane.hex, "\(lightPane.opacity)"], ["#000000", "0.1"])
-        XCTAssertEqual(lightScene.elements.first { $0.part == "tab divider" }?.opacity, 0.08)
+        let side = ThemeMockupLayout.sidebar
+        XCTAssertEqual(parts("pane divider").count, 1)
+        XCTAssertEqual(pane.key, .paneDivider)
+        XCTAssertEqual(pane.group, ThemeColorKey.paneDivider.rawValue)
+        XCTAssertEqual(pane.frame, CGRect(x: side.maxX - 1, y: side.minY, width: 1, height: side.height))
+        XCTAssertEqual(pane.hex, numbered().paneDivider)
+        XCTAssertEqual(scene.key(at: CGPoint(x: pane.frame.midX, y: side.maxY - 3)), .paneDivider, "a pointer on it finds its key")
+
+        // A theme that names none gets the system's separator for its appearance; one with an alpha keeps it.
+        func paneLine(_ change: (inout ThemePalette) -> Void) throws -> ThemeMockupElement {
+            var palette = numbered()
+            change(&palette)
+            return try XCTUnwrap(ThemeMockup.scene(for: palette).elements.first { $0.part == "pane divider" })
+        }
+        let dark = try paneLine { $0.paneDivider = nil }
+        XCTAssertEqual(dark.hex, "#FFFFFF")
+        XCTAssertEqual(dark.opacity, 31.0 / 255, accuracy: 0.0001)
+        let light = try paneLine {
+            $0.paneDivider = nil; $0.appearance = "light"
+        }
+        XCTAssertEqual(light.hex, "#000000")
+        XCTAssertEqual(light.opacity, 26.0 / 255, accuracy: 0.0001)
+        let hidden = try paneLine { $0.paneDivider = "#12345600" }
+        XCTAssertEqual([hidden.hex, "\(hidden.opacity)"], ["#123456", "0.0"], "a theme may hide the line")
+        var lightPalette = numbered()
+        lightPalette.appearance = "light"
+        XCTAssertEqual(ThemeMockup.scene(for: lightPalette).elements.first { $0.part == "tab divider" }?.opacity, 0.08)
+    }
+
+    /// The sidebar's selected row is its own two colours, the switch's knob is whatever reads on the accent, and
+    /// the message field is the page colour inside a border, as the app draws each.
+    func testTheSidebarsSelectedRowKnobAndMessageFieldAreTheApps() throws {
+        let palette = numbered()
+        let scene = ThemeMockup.scene(for: palette)
+        func parts(_ name: String, in scene: ThemeMockupScene) -> [ThemeMockupElement] { scene.elements.filter { $0.part == name } }
+
+        // The selected row: its fill and everything written on it.
+        let row = try XCTUnwrap(parts("selected row", in: scene).first)
+        XCTAssertEqual(row.key, .sidebarSelection)
+        XCTAssertEqual(row.hex, palette.sidebarSelection)
+        let name = try XCTUnwrap(parts("selected file name", in: scene).first)
+        XCTAssertEqual(parts("selected file name", in: scene).count, 1)
+        XCTAssertEqual(name.key, .sidebarSelectionText)
+        XCTAssertEqual(name.hex, palette.sidebarSelectionText)
+        XCTAssertTrue(row.frame.contains(CGPoint(x: name.frame.minX + 1, y: name.frame.midY)), "the name stands on the row")
+        XCTAssertEqual(parts("selected file icon", in: scene).map(\.key), [.sidebarSelectionText])
+        let plainNames = scene.elements.filter { ["file name", "changed file name", "file icon"].contains($0.part) }
+        XCTAssertFalse(plainNames.contains { row.frame.intersects($0.frame) }, "nothing on the row keeps a plain row's colour")
+        XCTAssertFalse(
+            scene.elements.contains { $0.key == .selection && row.frame.intersects($0.frame) }, "the text selection is not on it")
+
+        // A theme that names neither: the row is the selection colour and its name the sidebar's text.
+        var bare = palette
+        bare.sidebarSelection = nil
+        bare.sidebarSelectionText = nil
+        let bareScene = ThemeMockup.scene(for: bare)
+        XCTAssertEqual(parts("selected row", in: bareScene).first?.hex, palette.selection)
+        XCTAssertEqual(parts("selected file name", in: bareScene).first?.hex, palette.sidebarText)
+
+        // The switch's knob: a soft black on a light accent, white on any other, and a pointer on it means the accent.
+        func knob(accent: String) throws -> ThemeMockupElement {
+            var changed = palette
+            changed.accent = accent
+            return try XCTUnwrap(ThemeMockup.scene(for: changed).elements.first { $0.part == "switch knob" })
+        }
+        let onLight = try knob(accent: "#CCFF00")
+        XCTAssertEqual([onLight.hex, "\(onLight.opacity)"], ["#000000", "0.85"])
+        let onDeep = try knob(accent: "#3B9EFF")
+        XCTAssertEqual([onDeep.hex, "\(onDeep.opacity)"], ["#FFFFFF", "1.0"])
+        XCTAssertEqual(onLight.key, .accent)
+
+        // The message field: the page colour and nothing washed over it, inside a border line.
+        let field = parts("message field", in: scene)
+        XCTAssertEqual(field.map(\.key), [.background])
+        XCTAssertEqual(field.first?.opacity, 1)
+        let edge = try XCTUnwrap(parts("message field edge", in: scene).first)
+        XCTAssertEqual(edge.key, .border)
+        XCTAssertEqual(edge.shape, .outline(cornerRadius: 4))
+        XCTAssertEqual(edge.frame, field.first?.frame)
+        XCTAssertEqual(scene.key(at: CGPoint(x: edge.frame.maxX - 12, y: edge.frame.maxY - 8)), .background, "inside the line is the field")
+        XCTAssertEqual(scene.key(at: CGPoint(x: edge.frame.minX + 0.5, y: edge.frame.maxY - 8)), .border, "on the line is the border")
+        // In the SVG the line is a stroke round nothing, half a unit inside the field's frame.
+        let svg = ThemeMockupSVG.svg(scene, title: "t")
+        let drawn = try XCTUnwrap(svg.split(separator: "\n").first { $0.contains("fill=\"none\"") })
+        XCTAssertTrue(drawn.contains("stroke=\"\(edge.hex)\" stroke-width=\"1\""), String(drawn))
+        XCTAssertTrue(drawn.contains("x=\"\(ThemeMockupSVG.number(edge.frame.minX + 0.5))\""), String(drawn))
+        XCTAssertTrue(drawn.contains("width=\"\(ThemeMockupSVG.number(edge.frame.width - 1))\""), String(drawn))
+        XCTAssertEqual(svg.components(separatedBy: "fill=\"none\"").count, 2, "and it is the only outline")
     }
 
     func testGroupsStandTogetherInTheStatedOrder() {
@@ -197,8 +277,12 @@ final class ThemeMockupTests: XCTestCase {
             let group = try XCTUnwrap(groups.first { $0.attribute(forName: "id")?.stringValue == key.rawValue })
             let children = (group.children ?? []).compactMap { $0 as? XMLElement }
             XCTAssertEqual(children.count, scene.elements.filter { $0.group == key.rawValue }.count, key.rawValue)
-            XCTAssertTrue(
-                children.allSatisfy { $0.attribute(forName: "fill")?.stringValue == String(format: "#00%02X00", index + 1) }, key.rawValue)
+            // A filled shape carries its colour as its fill, an outline as its stroke.
+            let paints = children.map { child -> String? in
+                let fill = child.attribute(forName: "fill")?.stringValue
+                return fill == "none" ? child.attribute(forName: "stroke")?.stringValue : fill
+            }
+            XCTAssertTrue(paints.allSatisfy { $0 == String(format: "#00%02X00", index + 1) }, key.rawValue)
         }
         for element in try document.nodes(forXPath: "//*[@id]").compactMap({ $0 as? XMLElement }) {
             XCTAssertTrue(ids.insert(element.attribute(forName: "id")?.stringValue ?? "").inserted)

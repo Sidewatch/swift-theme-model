@@ -15,6 +15,8 @@ import Foundation
 public enum ThemeMockupShape: Equatable, Sendable {
     /// The frame, filled, its corners rounded by the radius.
     case rect(cornerRadius: Double)
+    /// The frame's edge: a line one unit wide, drawn inside the frame, its corners rounded by the radius.
+    case outline(cornerRadius: Double)
     /// The ellipse the frame holds, filled.
     case ellipse
     /// The closed shape through these points, filled.

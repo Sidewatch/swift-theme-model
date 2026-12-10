@@ -139,19 +139,23 @@ final class ThemeFileTests: XCTestCase {
         for key in optional { bare.setHex(nil, for: key) }
         for compact in [false, true] {
             let file = try text(of: bare, compact: compact)
-            XCTAssertEqual(ThemeFile.missingKeys(in: file), optional)
+            // Every one of them is missing but the one that says something by being left out.
+            let missing = optional.filter { !$0.isOptIn }
+            XCTAssertEqual(optional.filter(\.isOptIn), [.sidebarSelectionText])
+            XCTAssertEqual(ThemeFile.missingKeys(in: file), missing)
             let before = ThemeFile.palette(from: file, over: BuiltInThemes.carbon)
             let edit = try XCTUnwrap(ThemeFile.addingMissing(from: before, to: file))
             let edited = (file as NSString).replacingCharacters(in: edit.range, with: edit.replacement)
             XCTAssertEqual(ThemeFile.missingKeys(in: edited), [], "every colour is in the file now")
             // Still a theme file a decoder reads, each colour written as it was derived: nothing changes on screen.
             let after = try JSONDecoder().decode(ThemePalette.self, from: Data(edited.utf8))
-            for key in ThemeColorKey.allCases {
+            for key in ThemeColorKey.allCases where !key.isOptIn {
                 XCTAssertEqual(after.hex(for: key), before.resolvedHex(for: key), key.rawValue)
             }
+            XCTAssertNil(after.sidebarSelectionText, "a selected row goes on keeping its own colours")
             // Once each, in the order of the keys, in the file's own style, and selected.
             let written = ThemeFile.entries(in: edited).map(\.key)
-            XCTAssertEqual(Array(written.suffix(optional.count)), optional.map(\.rawValue))
+            XCTAssertEqual(Array(written.suffix(missing.count)), missing.map(\.rawValue))
             XCTAssertEqual(written.count, Set(written).count)
             XCTAssertTrue(
                 edited.contains(compact ? ",\n\"selectionText\":\"" : ",\n  \"selectionText\" : \""), edited.suffix(120).description)

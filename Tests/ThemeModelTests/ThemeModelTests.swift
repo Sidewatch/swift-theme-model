@@ -699,7 +699,8 @@ final class ThemeModelTests: XCTestCase {
     }
 
     /// Nothing is left to a fallback: every built-in sets every colour the palette has, the optional
-    /// ones included (selection text, the identifier role, the indent guides and all 16 terminal colours), and its
+    /// ones included (selection text, the identifier role, the indent guides and all 16 terminal colours), but
+    /// the one that says something by being left out: no built-in repaints a selected sidebar row's text. Its
     /// terminal is its own, never the curated set a theme without one gets. A published theme's
     /// terminal colours are its authors' own (each theme's doc comment names the source).
     func testEveryBuiltInSetsEveryColour() {
@@ -708,7 +709,7 @@ final class ThemeModelTests: XCTestCase {
                 let value = Mirror(reflecting: child.value)
                 return value.displayStyle == .optional && value.children.isEmpty ? child.label : nil
             }
-            XCTAssertEqual(unset, [], "\(t.name) leaves colours unset")
+            XCTAssertEqual(unset, ThemeColorKey.allCases.filter(\.isOptIn).map(\.rawValue), "\(t.name) leaves colours unset")
             XCTAssertNotEqual(t.resolvedANSI, ANSIColors.curated(isDark: t.isDark), "\(t.name) wears the fallback terminal colours")
         }
     }

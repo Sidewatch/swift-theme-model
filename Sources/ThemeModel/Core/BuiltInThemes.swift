@@ -74,7 +74,8 @@ public enum BuiltInThemes {
         indentGuide: "#464741", activeIndentGuide: "#767771",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#75715E", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#555650", secondaryButtonForeground: "#F8F8F2"
+        secondaryButtonBackground: "#555650", secondaryButtonForeground: "#F8F8F2",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#49483C"
     )
 
     /// One Dark — Atom's default dark theme.
@@ -119,7 +120,8 @@ public enum BuiltInThemes {
         indentGuide: "#3B4048", activeIndentGuide: "#606268",
         gitAdded: "#3DB554", gitModified: "#61AFEF", gitDeleted: "#F24F4A",
         buttonBackground: "#61AFEF", buttonForeground: "#0F1A24",
-        secondaryButtonBackground: "#454953", secondaryButtonForeground: "#ABB2BF"
+        secondaryButtonBackground: "#454953", secondaryButtonForeground: "#ABB2BF",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3E4451"
     )
 
     /// GitHub Dark — GitHub's dark web/editor scheme.
@@ -164,7 +166,8 @@ public enum BuiltInThemes {
         indentGuide: "#272C32", activeIndentGuide: "#41464C",
         gitAdded: "#3FB950", gitModified: "#D29922", gitDeleted: "#F85149",
         buttonBackground: "#238636", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#363B42", secondaryButtonForeground: "#C9D1D9"
+        secondaryButtonBackground: "#363B42", secondaryButtonForeground: "#C9D1D9",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#163356"
     )
 
     /// Solarized Dark — Ethan Schoonover's low-contrast dark palette.
@@ -207,7 +210,8 @@ public enum BuiltInThemes {
         indentGuide: "#4A666C", activeIndentGuide: "#62868C",
         gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
         buttonBackground: "#197271", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#1D424B", secondaryButtonForeground: "#839496"
+        secondaryButtonBackground: "#1D424B", secondaryButtonForeground: "#839496",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#073642"
     )
 
     /// Solarized Light — the light counterpart to Solarized Dark.
@@ -250,7 +254,8 @@ public enum BuiltInThemes {
         indentGuide: "#AAB2AC", activeIndentGuide: "#828A84",
         gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
         buttonBackground: "#AC9D57", buttonForeground: "#1A180D",
-        secondaryButtonBackground: "#E5E2D4", secondaryButtonForeground: "#657B83"
+        secondaryButtonBackground: "#E5E2D4", secondaryButtonForeground: "#657B83",
+        paneDivider: "#0000001A", sidebarSelection: "#EEE8D5"
     )
 
     /// Neon — near-black with electric neon-green; hacker/terminal aesthetic.
@@ -290,7 +295,8 @@ public enum BuiltInThemes {
         indentGuide: "#1B1F1D", activeIndentGuide: "#4E5451",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#3DE86A", buttonForeground: "#092310",
-        secondaryButtonBackground: "#333936", secondaryButtonForeground: "#C6D0CB"
+        secondaryButtonBackground: "#333936", secondaryButtonForeground: "#C6D0CB",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#1C3A2A"
     )
 
     /// Dracula — the popular purple-tinted dark theme.
@@ -320,7 +326,8 @@ public enum BuiltInThemes {
         indentGuide: "#3E404A", activeIndentGuide: "#62646C",
         gitAdded: "#3C9259", gitModified: "#8BE9FD", gitDeleted: "#FF5555",
         buttonBackground: "#BD93F9", buttonForeground: "#1C1625",
-        secondaryButtonBackground: "#56575F", secondaryButtonForeground: "#F8F8F2"
+        secondaryButtonBackground: "#56575F", secondaryButtonForeground: "#F8F8F2",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#44475A"
     )
 
     /// Nord — the arctic blue-grey palette.
@@ -349,7 +356,8 @@ public enum BuiltInThemes {
         indentGuide: "#3D4555", activeIndentGuide: "#4C566A",
         gitAdded: "#A3BE8C", gitModified: "#EBCB8B", gitDeleted: "#BF616A",
         buttonBackground: "#82B7C6", buttonForeground: "#2E3440",
-        secondaryButtonBackground: "#535965", secondaryButtonForeground: "#D8DEE9"
+        secondaryButtonBackground: "#535965", secondaryButtonForeground: "#D8DEE9",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#434C5E"
     )
 
     /// Tokyo Night — deep indigo with pastel syntax colors.
@@ -379,7 +387,8 @@ public enum BuiltInThemes {
         indentGuide: "#232433", activeIndentGuide: "#363B54",
         gitAdded: "#449DAB", gitModified: "#6183BB", gitDeleted: "#DB4B4B",
         buttonBackground: "#385191", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#393C4D", secondaryButtonForeground: "#A9B1D6"
+        secondaryButtonBackground: "#393C4D", secondaryButtonForeground: "#A9B1D6",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#33467C"
     )
 
     /// Catppuccin Mocha — the soothing pastel dark variant.
@@ -406,7 +415,8 @@ public enum BuiltInThemes {
         indentGuide: "#45475A", activeIndentGuide: "#585B70",
         gitAdded: "#A6E3A1", gitModified: "#F9E2AF", gitDeleted: "#F38BA8",
         buttonBackground: "#CBA6F7", buttonForeground: "#11111B",
-        secondaryButtonBackground: "#585B70", secondaryButtonForeground: "#CDD6F4"
+        secondaryButtonBackground: "#585B70", secondaryButtonForeground: "#CDD6F4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#414458"
     )
 
     /// Gruvbox Dark — retro warm earth tones.
@@ -427,7 +437,8 @@ public enum BuiltInThemes {
         indentGuide: "#3A3834", activeIndentGuide: "#6F695A",
         gitAdded: "#3DB554", gitModified: "#FE8019", gitDeleted: "#F24F4A",
         buttonBackground: "#FE8019", buttonForeground: "#261304",
-        secondaryButtonBackground: "#534F46", secondaryButtonForeground: "#EBDBB2"
+        secondaryButtonBackground: "#534F46", secondaryButtonForeground: "#EBDBB2",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3C3836"
     )
 
     /// Gruvbox Light — the cream-paper companion to Gruvbox Dark (morhetz, MIT).
@@ -448,7 +459,8 @@ public enum BuiltInThemes {
         indentGuide: "#EAE0BA", activeIndentGuide: "#B6AE92",
         gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A",
         buttonBackground: "#AF3A03", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DCD3B0", secondaryButtonForeground: "#3C3836"
+        secondaryButtonBackground: "#DCD3B0", secondaryButtonForeground: "#3C3836",
+        paneDivider: "#0000001A", sidebarSelection: "#EBDBB2"
     )
 
     /// Ayu Dark — near-black with warm orange/gold accents.
@@ -476,7 +488,8 @@ public enum BuiltInThemes {
         indentGuide: "#1E222A", activeIndentGuide: "#3C414A",
         gitAdded: "#68B052", gitModified: "#5485B9", gitDeleted: "#AD515A",
         buttonBackground: "#E6B450", buttonForeground: "#0B0E14",
-        secondaryButtonBackground: "#333538", secondaryButtonForeground: "#BFBDB6"
+        secondaryButtonBackground: "#333538", secondaryButtonForeground: "#BFBDB6",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#1C2733"
     )
 
     // MARK: - Signature — Windshield
@@ -533,7 +546,8 @@ public enum BuiltInThemes {
         indentGuide: "#202124", activeIndentGuide: "#4F5154",
         gitAdded: "#3DB554", gitModified: "#9A8CFF", gitDeleted: "#F24F4A",
         buttonBackground: "#9A8CFF", buttonForeground: "#171526",
-        secondaryButtonBackground: "#36383B", secondaryButtonForeground: "#BDC1C5"
+        secondaryButtonBackground: "#36383B", secondaryButtonForeground: "#BDC1C5",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#252930"
     )
 
     /// Windshield Light — the daylight half of the signature pair, same thesis as
@@ -580,7 +594,8 @@ public enum BuiltInThemes {
         indentGuide: "#EBEBEC", activeIndentGuide: "#B6B7B9",
         gitAdded: "#3DB554", gitModified: "#4338CA", gitDeleted: "#F24F4A",
         buttonBackground: "#4338CA", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DDDEDF", secondaryButtonForeground: "#3B3E41"
+        secondaryButtonBackground: "#DDDEDF", secondaryButtonForeground: "#3B3E41",
+        paneDivider: "#0000001A", sidebarSelection: "#D8DCE2"
     )
 
     /// Claude — a warm-charcoal theme built around Anthropic's brand clay
@@ -630,7 +645,8 @@ public enum BuiltInThemes {
         indentGuide: "#2D2B29", activeIndentGuide: "#65625E",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#D97757", buttonForeground: "#21120D",
-        secondaryButtonBackground: "#484542", secondaryButtonForeground: "#E6E1DA"
+        secondaryButtonBackground: "#484542", secondaryButtonForeground: "#E6E1DA",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3A342E"
     )
 
     // MARK: - Modern
@@ -660,7 +676,8 @@ public enum BuiltInThemes {
         indentGuide: "#202021", activeIndentGuide: "#5D5D5F",
         gitAdded: "#3DB554", gitModified: "#3B9EFF", gitDeleted: "#F24F4A",
         buttonBackground: "#3B9EFF", buttonForeground: "#091826",
-        secondaryButtonBackground: "#3D3D3F", secondaryButtonForeground: "#ECECEE"
+        secondaryButtonBackground: "#3D3D3F", secondaryButtonForeground: "#ECECEE",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#26262A"
     )
 
     /// Synthwave — neon magenta + cyan on a deep indigo; the retro-modern glow.
@@ -682,7 +699,8 @@ public enum BuiltInThemes {
         indentGuide: "#2B243A", activeIndentGuide: "#635B71",
         gitAdded: "#3DB554", gitModified: "#FF6AD5", gitDeleted: "#F24F4A",
         buttonBackground: "#FF6AD5", buttonForeground: "#261020",
-        secondaryButtonBackground: "#463E54", secondaryButtonForeground: "#E5DBF0"
+        secondaryButtonBackground: "#463E54", secondaryButtonForeground: "#E5DBF0",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#38294F"
     )
 
     /// Frost — a cool, clean modern light theme: soft blue-white surfaces, crisp blue accent.
@@ -704,7 +722,8 @@ public enum BuiltInThemes {
         indentGuide: "#E8E9EC", activeIndentGuide: "#AFB1B6",
         gitAdded: "#3DB554", gitModified: "#3B82F6", gitDeleted: "#F24F4A",
         buttonBackground: "#3B82F6", buttonForeground: "#091425",
-        secondaryButtonBackground: "#DADBDE", secondaryButtonForeground: "#2A2E37"
+        secondaryButtonBackground: "#DADBDE", secondaryButtonForeground: "#2A2E37",
+        paneDivider: "#0000001A", sidebarSelection: "#DBE7FB"
     )
 
     // MARK: - Ports
@@ -745,7 +764,8 @@ public enum BuiltInThemes {
         indentGuide: "#3B384B", activeIndentGuide: "#6E6A86",
         gitAdded: "#9CCFD8", gitModified: "#EBBCBA", gitDeleted: "#908CAA",
         buttonBackground: "#EBBCBA", buttonForeground: "#191724",
-        secondaryButtonBackground: "#454352", secondaryButtonForeground: "#E0DEF4"
+        secondaryButtonBackground: "#454352", secondaryButtonForeground: "#E0DEF4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#403D52"
     )
 
     /// Rosé Pine Dawn — the light variant.
@@ -780,7 +800,8 @@ public enum BuiltInThemes {
         indentGuide: "#E5DFDE", activeIndentGuide: "#9893A5",
         gitAdded: "#56949F", gitModified: "#D7827E", gitDeleted: "#797593",
         buttonBackground: "#D7827E", buttonForeground: "#201413",
-        secondaryButtonBackground: "#E0DADA", secondaryButtonForeground: "#575279"
+        secondaryButtonBackground: "#E0DADA", secondaryButtonForeground: "#575279",
+        paneDivider: "#0000001A", sidebarSelection: "#DFDAD9"
     )
 
     /// Kanagawa Wave — inspired by Katsushika Hokusai's *The Great Wave*.
@@ -809,7 +830,8 @@ public enum BuiltInThemes {
         indentGuide: "#303035", activeIndentGuide: "#64625D",
         gitAdded: "#3DB554", gitModified: "#7E9CD8", gitDeleted: "#F24F4A",
         buttonBackground: "#7E9CD8", buttonForeground: "#131720",
-        secondaryButtonBackground: "#494748", secondaryButtonForeground: "#DCD7BA"
+        secondaryButtonBackground: "#494748", secondaryButtonForeground: "#DCD7BA",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#2D4F67"
     )
 
     /// Everforest Dark (medium) — a green-based, low-contrast forest palette.
@@ -844,7 +866,8 @@ public enum BuiltInThemes {
         indentGuide: "#3B4347", activeIndentGuide: "#4F595A",
         gitAdded: "#A7C080", gitModified: "#7FBBB3", gitDeleted: "#E67E80",
         buttonBackground: "#A7C080", buttonForeground: "#2D353B",
-        secondaryButtonBackground: "#525553", secondaryButtonForeground: "#D3C6AA"
+        secondaryButtonBackground: "#525553", secondaryButtonForeground: "#D3C6AA",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#543A48"
     )
 
     /// Everforest Light (medium) — the light counterpart to ``everforestDark``.
@@ -876,7 +899,8 @@ public enum BuiltInThemes {
         indentGuide: "#EEEAD7", activeIndentGuide: "#D8D8C6",
         gitAdded: "#8DA101", gitModified: "#3A94C5", gitDeleted: "#F85552",
         buttonBackground: "#93B259", buttonForeground: "#161B0D",
-        secondaryButtonBackground: "#E3E0D1", secondaryButtonForeground: "#5C6A72"
+        secondaryButtonBackground: "#E3E0D1", secondaryButtonForeground: "#5C6A72",
+        paneDivider: "#0000001A", sidebarSelection: "#EAEDC8"
     )
 
     /// Night Owl — Sarah Drasner's theme "for the night owls out there."
@@ -910,7 +934,8 @@ public enum BuiltInThemes {
         indentGuide: "#1F385D", activeIndentGuide: "#7E97AC",
         gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#EF5350",
         buttonBackground: "#654AA3", buttonForeground: "#E0DBED",
-        secondaryButtonBackground: "#304252", secondaryButtonForeground: "#D6DEEB"
+        secondaryButtonBackground: "#304252", secondaryButtonForeground: "#D6DEEB",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#1D3B53"
     )
 
     /// Catppuccin Latte — the light counterpart to ``catppuccin`` (Mocha). Palette from
@@ -943,7 +968,8 @@ public enum BuiltInThemes {
         indentGuide: "#BCC0CC", activeIndentGuide: "#ACB0BE",
         gitAdded: "#40A02B", gitModified: "#DF8E1D", gitDeleted: "#D20F39",
         buttonBackground: "#8839EF", buttonForeground: "#DCE0E8",
-        secondaryButtonBackground: "#ACB0BE", secondaryButtonForeground: "#4C4F69"
+        secondaryButtonBackground: "#ACB0BE", secondaryButtonForeground: "#4C4F69",
+        paneDivider: "#0000001A", sidebarSelection: "#CCD0DA"
     )
 
     /// GitHub Light — GitHub's light web/editor scheme, and the counterpart to
@@ -978,7 +1004,8 @@ public enum BuiltInThemes {
         indentGuide: "#E4E4E5", activeIndentGuide: "#C9CACC",
         gitAdded: "#1A7F37", gitModified: "#9A6700", gitDeleted: "#CF222E",
         buttonBackground: "#1F883D", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DBDCDD", secondaryButtonForeground: "#1F2328"
+        secondaryButtonBackground: "#DBDCDD", secondaryButtonForeground: "#1F2328",
+        paneDivider: "#0000001A", sidebarSelection: "#CEE1F8"
     )
 
     /// Notion — the warm off-white document look: white page, `#F7F6F3` sidebar,
@@ -1008,7 +1035,8 @@ public enum BuiltInThemes {
         indentGuide: "#EDEDEC", activeIndentGuide: "#B6B6B3",
         gitAdded: "#3DB554", gitModified: "#2383E2", gitDeleted: "#F24F4A",
         buttonBackground: "#2383E2", buttonForeground: "#051422",
-        secondaryButtonBackground: "#DFDFDE", secondaryButtonForeground: "#37352F"
+        secondaryButtonBackground: "#DFDFDE", secondaryButtonForeground: "#37352F",
+        paneDivider: "#0000001A", sidebarSelection: "#D3E5EF"
     )
 
     /// Sidewatch — the default, and the app's signature look: a `#191919` page with `#202020`
@@ -1035,7 +1063,8 @@ public enum BuiltInThemes {
         indentGuide: "#2A2A2A", activeIndentGuide: "#5D5D5D",
         gitAdded: "#3DB554", gitModified: "#4A9EE0", gitDeleted: "#F24F4A",
         buttonBackground: "#4A9EE0", buttonForeground: "#0B1822",
-        secondaryButtonBackground: "#424242", secondaryButtonForeground: "#D4D4D4"
+        secondaryButtonBackground: "#424242", secondaryButtonForeground: "#D4D4D4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#26394A"
     )
 
     /// Graphite — near-black neutral greys with a cool, restrained accent set. The
@@ -1061,7 +1090,8 @@ public enum BuiltInThemes {
         indentGuide: "#1E1E1E", activeIndentGuide: "#59595A",
         gitAdded: "#3DB554", gitModified: "#60A5FA", gitDeleted: "#F24F4A",
         buttonBackground: "#60A5FA", buttonForeground: "#0E1926",
-        secondaryButtonBackground: "#3A3A3B", secondaryButtonForeground: "#E4E4E7"
+        secondaryButtonBackground: "#3A3A3B", secondaryButtonForeground: "#E4E4E7",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#27272A"
     )
 
     /// Porcelain — the cool-neutral light counterpart to ``graphite``: white page,
@@ -1090,7 +1120,8 @@ public enum BuiltInThemes {
         indentGuide: "#EAEAEA", activeIndentGuide: "#ABABAC",
         gitAdded: "#3DB554", gitModified: "#2563EB", gitDeleted: "#F24F4A",
         buttonBackground: "#2563EB", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DADADB", secondaryButtonForeground: "#18181B"
+        secondaryButtonBackground: "#DADADB", secondaryButtonForeground: "#18181B",
+        paneDivider: "#0000001A", sidebarSelection: "#DBEAFE"
     )
 
     /// Every built-in palette, in theme-picker display order (not alphabetical):
@@ -1134,7 +1165,8 @@ public enum BuiltInThemes {
         indentGuide: "#211A1C", activeIndentGuide: "#60585A",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#F2E9EA", buttonForeground: "#242323",
-        secondaryButtonBackground: "#3F383A", secondaryButtonForeground: "#F2E9EA"
+        secondaryButtonBackground: "#3F383A", secondaryButtonForeground: "#F2E9EA",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3A0E18"
     )
 
     /// Blackout — OLED black with acid-lime signal. Near-total darkness for the
@@ -1175,7 +1207,8 @@ public enum BuiltInThemes {
         indentGuide: "#19191C", activeIndentGuide: "#57575A",
         gitAdded: "#3DB554", gitModified: "#C8FF00", gitDeleted: "#F24F4A",
         buttonBackground: "#C8FF00", buttonForeground: "#1E2600",
-        secondaryButtonBackground: "#373739", secondaryButtonForeground: "#E8E8EC"
+        secondaryButtonBackground: "#373739", secondaryButtonForeground: "#E8E8EC",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#22320A"
     )
 
     /// Ultraviolet — deep violet dusk with magenta neon. The edgy one.
@@ -1215,7 +1248,8 @@ public enum BuiltInThemes {
         indentGuide: "#211A2A", activeIndentGuide: "#5D5568",
         gitAdded: "#3DB554", gitModified: "#FF2EC8", gitDeleted: "#F24F4A",
         buttonBackground: "#FF2EC8", buttonForeground: "#26071E",
-        secondaryButtonBackground: "#3D3648", secondaryButtonForeground: "#E9E0F7"
+        secondaryButtonBackground: "#3D3648", secondaryButtonForeground: "#E9E0F7",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#2C1450"
     )
 
     /// Meridian — cool charcoal with a teal signal and pastel-electric syntax: the
@@ -1273,7 +1307,8 @@ public enum BuiltInThemes {
         indentGuide: "#22252B", activeIndentGuide: "#5D6067",
         gitAdded: "#3DB554", gitModified: "#2DD4BF", gitDeleted: "#F24F4A",
         buttonBackground: "#2DD4BF", buttonForeground: "#07201D",
-        secondaryButtonBackground: "#3E4147", secondaryButtonForeground: "#E6EAF2"
+        secondaryButtonBackground: "#3E4147", secondaryButtonForeground: "#E6EAF2",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#1B2A33"
     )
 
     /// Osaka Jade — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from the theme's
@@ -1297,7 +1332,8 @@ public enum BuiltInThemes {
         indentGuide: "#212B23", activeIndentGuide: "#515946",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#509475", buttonForeground: "#0C1612",
-        secondaryButtonBackground: "#384134", secondaryButtonForeground: "#C1C497"
+        secondaryButtonBackground: "#384134", secondaryButtonForeground: "#C1C497",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#284239"
     )
 
     /// Miasma — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from miasma.vim, the
@@ -1320,7 +1356,8 @@ public enum BuiltInThemes {
         indentGuide: "#30302F", activeIndentGuide: "#5C5C56",
         gitAdded: "#3DB554", gitModified: "#78824B", gitDeleted: "#F24F4A",
         buttonBackground: "#78824B", buttonForeground: "#12140B",
-        secondaryButtonBackground: "#454541", secondaryButtonForeground: "#C2C2B0"
+        secondaryButtonBackground: "#454541", secondaryButtonForeground: "#C2C2B0",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#414141"
     )
 
     /// Retro 82 — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
@@ -1343,7 +1380,8 @@ public enum BuiltInThemes {
         indentGuide: "#1B2A39", activeIndentGuide: "#5D5F5C",
         gitAdded: "#3DB554", gitModified: "#FAA968", gitDeleted: "#F24F4A",
         buttonBackground: "#FAA968", buttonForeground: "#261910",
-        secondaryButtonBackground: "#3A434A", secondaryButtonForeground: "#F6DCAC"
+        secondaryButtonBackground: "#3A434A", secondaryButtonForeground: "#F6DCAC",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#0B3565"
     )
 
     /// Hackerman — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
@@ -1366,7 +1404,8 @@ public enum BuiltInThemes {
         indentGuide: "#1E212B", activeIndentGuide: "#57616B",
         gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
         buttonBackground: "#82FB9C", buttonForeground: "#142617",
-        secondaryButtonBackground: "#394049", secondaryButtonForeground: "#DDF7FF"
+        secondaryButtonBackground: "#394049", secondaryButtonForeground: "#DDF7FF",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#1F223F"
     )
 
     /// Matte Black — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from
@@ -1389,7 +1428,8 @@ public enum BuiltInThemes {
         indentGuide: "#212121", activeIndentGuide: "#505050",
         gitAdded: "#3DB554", gitModified: "#E68E0D", gitDeleted: "#F24F4A",
         buttonBackground: "#E68E0D", buttonForeground: "#231502",
-        secondaryButtonBackground: "#383838", secondaryButtonForeground: "#BEBEBE"
+        secondaryButtonBackground: "#383838", secondaryButtonForeground: "#BEBEBE",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#313131"
     )
 
     /// Flexoki Light — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
@@ -1413,7 +1453,8 @@ public enum BuiltInThemes {
         indentGuide: "#DAD8CE", activeIndentGuide: "#9D9C95",
         gitAdded: "#66800B", gitModified: "#24837B", gitDeleted: "#AF3029",
         buttonBackground: "#24837B", buttonForeground: "#FFFCF0",
-        secondaryButtonBackground: "#D9D6CC", secondaryButtonForeground: "#100F0F"
+        secondaryButtonBackground: "#D9D6CC", secondaryButtonForeground: "#100F0F",
+        paneDivider: "#0000001A", sidebarSelection: "#FFF2BD"
     )
 
     /// Solitude — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from ashen.nvim, its
@@ -1436,7 +1477,8 @@ public enum BuiltInThemes {
         indentGuide: "#212425", activeIndentGuide: "#545657",
         gitAdded: "#3DB554", gitModified: "#798186", gitDeleted: "#F24F4A",
         buttonBackground: "#798186", buttonForeground: "#121314",
-        secondaryButtonBackground: "#393C3D", secondaryButtonForeground: "#CACCCC"
+        secondaryButtonBackground: "#393C3D", secondaryButtonForeground: "#CACCCC",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#2A3238"
     )
 
     /// Last Horizon — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from the theme's
@@ -1460,7 +1502,8 @@ public enum BuiltInThemes {
         indentGuide: "#212122", activeIndentGuide: "#626363",
         gitAdded: "#3DB554", gitModified: "#B59790", gitDeleted: "#F24F4A",
         buttonBackground: "#B59790", buttonForeground: "#1B1716",
-        secondaryButtonBackground: "#404041", secondaryButtonForeground: "#FAFCFB"
+        secondaryButtonBackground: "#404041", secondaryButtonForeground: "#FAFCFB",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#2C282C"
     )
 
     /// Ethereal — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
@@ -1481,7 +1524,8 @@ public enum BuiltInThemes {
         indentGuide: "#1C1D2B", activeIndentGuide: "#605252",
         gitAdded: "#3DB554", gitModified: "#7D82D9", gitDeleted: "#F24F4A",
         buttonBackground: "#7D82D9", buttonForeground: "#131421",
-        secondaryButtonBackground: "#3D363D", secondaryButtonForeground: "#FFCEAD"
+        secondaryButtonBackground: "#3D363D", secondaryButtonForeground: "#FFCEAD",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#FFCEAD"
     )
 
     /// Beacon — a Sidewatch original. Cool slate ground, one warm gold accent.
@@ -1509,7 +1553,8 @@ public enum BuiltInThemes {
         indentGuide: "#26292E", activeIndentGuide: "#5A5D63",
         gitAdded: "#3DB554", gitModified: "#DCBF4B", gitDeleted: "#F24F4A",
         buttonBackground: "#DCBF4B", buttonForeground: "#211D0B",
-        secondaryButtonBackground: "#3F4247", secondaryButtonForeground: "#D3D7DE"
+        secondaryButtonBackground: "#3F4247", secondaryButtonForeground: "#D3D7DE",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#2A3038"
     )
 
     /// VS Code Dark+ — Microsoft's classic default dark theme (MIT, microsoft/vscode,
@@ -1557,7 +1602,8 @@ public enum BuiltInThemes {
         indentGuide: "#3E3E3E", activeIndentGuide: "#707070",
         gitAdded: "#3DB554", gitModified: "#569CD6", gitDeleted: "#F24F4A",
         buttonBackground: "#569CD6", buttonForeground: "#0D1720",
-        secondaryButtonBackground: "#464646", secondaryButtonForeground: "#D4D4D4"
+        secondaryButtonBackground: "#464646", secondaryButtonForeground: "#D4D4D4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#264F78"
     )
 
     /// Foundry — orange keywords, blue functions, green strings, teal numbers and purple fields
@@ -1599,7 +1645,8 @@ public enum BuiltInThemes {
         indentGuide: "#2C2D31", activeIndentGuide: "#57595D",
         gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A",
         buttonBackground: "#3574F0", buttonForeground: "#081124",
-        secondaryButtonBackground: "#414246", secondaryButtonForeground: "#BCBEC4"
+        secondaryButtonBackground: "#414246", secondaryButtonForeground: "#BCBEC4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#214283"
     )
 
     /// Foundry Light — the light half of ``foundry``: blue keywords, green strings, teal functions
@@ -1640,7 +1687,8 @@ public enum BuiltInThemes {
         indentGuide: "#E9E9E9", activeIndentGuide: "#A6A6A6",
         gitAdded: "#3DB554", gitModified: "#3574F0", gitDeleted: "#F24F4A",
         buttonBackground: "#3574F0", buttonForeground: "#081124",
-        secondaryButtonBackground: "#D7D7D7", secondaryButtonForeground: "#080808"
+        secondaryButtonBackground: "#D7D7D7", secondaryButtonForeground: "#080808",
+        paneDivider: "#0000001A", sidebarSelection: "#A6D2FF"
     )
 
     /// VS Code Light+ — the light half of the same set, from `light_plus.json` merged onto
@@ -1686,7 +1734,8 @@ public enum BuiltInThemes {
         indentGuide: "#D6D6D6", activeIndentGuide: "#939393",
         gitAdded: "#3DB554", gitModified: "#0000FF", gitDeleted: "#F24F4A",
         buttonBackground: "#0000FF", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#D6D6D6", secondaryButtonForeground: "#000000"
+        secondaryButtonBackground: "#D6D6D6", secondaryButtonForeground: "#000000",
+        paneDivider: "#0000001A", sidebarSelection: "#ADD6FF"
     )
 
     // MARK: - Sidewatch originals — pastel pairs and a modern dark
@@ -1730,7 +1779,8 @@ public enum BuiltInThemes {
         indentGuide: "#362F3D", activeIndentGuide: "#6E6674",
         gitAdded: "#3DB554", gitModified: "#F2A7C3", gitDeleted: "#F24F4A",
         buttonBackground: "#F2A7C3", buttonForeground: "#24191D",
-        secondaryButtonBackground: "#514957", secondaryButtonForeground: "#EFE6F3"
+        secondaryButtonBackground: "#514957", secondaryButtonForeground: "#EFE6F3",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3A2E45"
     )
 
     /// Sakura — the warm pastel dark. Cocoa-rose ground, blossom-pink accent, and warm
@@ -1771,7 +1821,8 @@ public enum BuiltInThemes {
         indentGuide: "#3C3136", activeIndentGuide: "#73686C",
         gitAdded: "#3DB554", gitModified: "#FFAFC5", gitDeleted: "#F24F4A",
         buttonBackground: "#FFAFC5", buttonForeground: "#261A1E",
-        secondaryButtonBackground: "#564B50", secondaryButtonForeground: "#F3E8EA"
+        secondaryButtonBackground: "#564B50", secondaryButtonForeground: "#F3E8EA",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#43303A"
     )
 
     /// Peony — a pastel light. Blush-white ground, plum-grey text, rose accent. The pastel is
@@ -1812,7 +1863,8 @@ public enum BuiltInThemes {
         indentGuide: "#EDE5E8", activeIndentGuide: "#BCB2B8",
         gitAdded: "#3DB554", gitModified: "#2090D3", gitDeleted: "#F24F4A",
         buttonBackground: "#D9578A", buttonForeground: "#210D15",
-        secondaryButtonBackground: "#E0D8DC", secondaryButtonForeground: "#4A3B47"
+        secondaryButtonBackground: "#E0D8DC", secondaryButtonForeground: "#4A3B47",
+        paneDivider: "#0000001A", sidebarSelection: "#F6DDE6"
     )
 
     /// Lilac — the cool pastel light. Lavender-white ground, slate-violet text, violet accent,
@@ -1852,7 +1904,8 @@ public enum BuiltInThemes {
         indentGuide: "#E6E4ED", activeIndentGuide: "#B4B1BF",
         gitAdded: "#3DB554", gitModified: "#7C5CE6", gitDeleted: "#F24F4A",
         buttonBackground: "#7C5CE6", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DAD7E1", secondaryButtonForeground: "#3F3A55"
+        secondaryButtonBackground: "#DAD7E1", secondaryButtonForeground: "#3F3A55",
+        paneDivider: "#0000001A", sidebarSelection: "#E6E0F7"
     )
 
     /// Volt — a modern dark. Graphite-black ground with a cold cast, one electric ice-cyan
@@ -1894,7 +1947,8 @@ public enum BuiltInThemes {
         indentGuide: "#1E2024", activeIndentGuide: "#5C5E60",
         gitAdded: "#3DB554", gitModified: "#7DF9FF", gitDeleted: "#F24F4A",
         buttonBackground: "#7DF9FF", buttonForeground: "#132526",
-        secondaryButtonBackground: "#3C3E41", secondaryButtonForeground: "#EDEDED"
+        secondaryButtonBackground: "#3C3E41", secondaryButtonForeground: "#EDEDED",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#14202A"
     )
 
     /// Vesper — Rauno Freiberg's near-black theme: white names, grey keywords, one peach and one mint
@@ -1923,7 +1977,8 @@ public enum BuiltInThemes {
         indentGuide: "#262626", activeIndentGuide: "#676767",
         gitAdded: "#99FFE4", gitModified: "#FFC799", gitDeleted: "#FF8080",
         buttonBackground: "#FFC799", buttonForeground: "#000000",
-        secondaryButtonBackground: "#454545", secondaryButtonForeground: "#FFFFFF"
+        secondaryButtonBackground: "#454545", secondaryButtonForeground: "#FFFFFF",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#333333"
     )
 
     /// Poimandres — a cool slate theme in blues and one teal (MIT, drcmda/poimandres-theme,
@@ -1956,7 +2011,8 @@ public enum BuiltInThemes {
         indentGuide: "#303340", activeIndentGuide: "#3B3E46",
         gitAdded: "#5FB3A1", gitModified: "#ADD7FF", gitDeleted: "#D0679D",
         buttonBackground: "#5DE4C7", buttonForeground: "#0E221E",
-        secondaryButtonBackground: "#A6ACCD", secondaryButtonForeground: "#191A1F"
+        secondaryButtonBackground: "#A6ACCD", secondaryButtonForeground: "#191A1F",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#272C3C"
     )
 
     /// Vitesse Dark — Anthony Fu's soft, earthy dark theme (MIT, antfu/vscode-theme-vitesse,
@@ -1983,7 +2039,8 @@ public enum BuiltInThemes {
         indentGuide: "#262626", activeIndentGuide: "#3F3F3F",
         gitAdded: "#4D9375", gitModified: "#6394BF", gitDeleted: "#CB7676",
         buttonBackground: "#4D9375", buttonForeground: "#121212",
-        secondaryButtonBackground: "#3B3A38", secondaryButtonForeground: "#CECABE"
+        secondaryButtonBackground: "#3B3A38", secondaryButtonForeground: "#CECABE",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#272727"
     )
 
     /// Vitesse Light — the light variant, on white (MIT, antfu/vscode-theme-vitesse,
@@ -2010,7 +2067,8 @@ public enum BuiltInThemes {
         indentGuide: "#EAEAEA", activeIndentGuide: "#CFCFCF",
         gitAdded: "#1E754F", gitModified: "#296AA3", gitDeleted: "#AB5959",
         buttonBackground: "#1C6B48", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#DFDFDF", secondaryButtonForeground: "#393A34"
+        secondaryButtonBackground: "#DFDFDF", secondaryButtonForeground: "#393A34",
+        paneDivider: "#0000001A", sidebarSelection: "#EAEAEA"
     )
 
     /// Tokyo Night Light — the daylight variant of Tokyo Night (MIT, tokyo-night/tokyo-night-vscode-theme,
@@ -2044,7 +2102,8 @@ public enum BuiltInThemes {
         indentGuide: "#D0D4E3", activeIndentGuide: "#BDC1CF",
         gitAdded: "#166775", gitModified: "#2959AA", gitDeleted: "#914C54",
         buttonBackground: "#426CB3", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#707280", secondaryButtonForeground: "#FFFFFF"
+        secondaryButtonBackground: "#707280", secondaryButtonForeground: "#FFFFFF",
+        paneDivider: "#0000001A", sidebarSelection: "#D7D9E1"
     )
 
     /// Houston — Astro's theme: a charcoal page, mint variables, cyan calls and a blue status bar
@@ -2074,7 +2133,8 @@ public enum BuiltInThemes {
         indentGuide: "#343841", activeIndentGuide: "#858B98",
         gitAdded: "#4BF3C8", gitModified: "#FFD493", gitDeleted: "#F4587E",
         buttonBackground: "#4BF3C8", buttonForeground: "#17191E",
-        secondaryButtonBackground: "#545864", secondaryButtonForeground: "#EEF0F9"
+        secondaryButtonBackground: "#545864", secondaryButtonForeground: "#EEF0F9",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3F2B4C"
     )
 
     /// Aura — Dalton Menezes's violet-and-mint dark theme (MIT, daltonmenezes/aura-theme,
@@ -2103,7 +2163,8 @@ public enum BuiltInThemes {
         indentGuide: "#2D2D2D", activeIndentGuide: "#6D6D6D",
         gitAdded: "#61FFCA", gitModified: "#FFCA85", gitDeleted: "#FF6767",
         buttonBackground: "#61FFCA", buttonForeground: "#15141B",
-        secondaryButtonBackground: "#454449", secondaryButtonForeground: "#EDECEE"
+        secondaryButtonBackground: "#454449", secondaryButtonForeground: "#EDECEE",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#29253C"
     )
 
     /// Flexoki Dark — Steph Ango's inky scheme, the dark side of Flexoki Light above (MIT, kepano/flexoki,
@@ -2131,7 +2192,8 @@ public enum BuiltInThemes {
         indentGuide: "#343331", activeIndentGuide: "#62615D",
         gitAdded: "#879A39", gitModified: "#3AA99F", gitDeleted: "#D14D41",
         buttonBackground: "#3AA99F", buttonForeground: "#100F0F",
-        secondaryButtonBackground: "#3A3937", secondaryButtonForeground: "#CECDC3"
+        secondaryButtonBackground: "#3A3937", secondaryButtonForeground: "#CECDC3",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#363533"
     )
 
     /// Every built-in theme, for populating a picker.

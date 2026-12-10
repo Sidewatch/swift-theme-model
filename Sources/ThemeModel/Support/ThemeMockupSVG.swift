@@ -48,6 +48,14 @@ public enum ThemeMockupSVG {
             let box =
                 "x=\"\(number(frame.minX))\" y=\"\(number(frame.minY))\" width=\"\(number(frame.width))\" height=\"\(number(frame.height))\""
             return "<rect \(head) \(box)\(radius > 0 ? " rx=\"\(number(radius))\"" : "") \(paint)/>"
+        case .outline(let radius):
+            let line = frame.insetBy(dx: 0.5, dy: 0.5)
+            let box =
+                "x=\"\(number(line.minX))\" y=\"\(number(line.minY))\" width=\"\(number(line.width))\" height=\"\(number(line.height))\""
+            let stroke =
+                "fill=\"none\" stroke=\"\(element.hex)\" stroke-width=\"1\""
+                + (element.opacity < 1 ? " opacity=\"\(number(element.opacity))\"" : "")
+            return "<rect \(head) \(box)\(radius > 0 ? " rx=\"\(number(max(0, radius - 0.5)))\"" : "") \(stroke)/>"
         case .ellipse:
             let centre =
                 "cx=\"\(number(frame.midX))\" cy=\"\(number(frame.midY))\" rx=\"\(number(frame.width / 2))\" ry=\"\(number(frame.height / 2))\""

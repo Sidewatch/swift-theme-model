@@ -89,6 +89,19 @@ public struct ThemePalette: Codable, Equatable, Sendable {
     /// The text on those buttons. Optional; read it through ``resolvedSecondaryButtonForeground``.
     public var secondaryButtonForeground: String?
 
+    // Panes and lists
+
+    /// The line between two panes: the sidebar and the editor, two editors side by side, the editor and a
+    /// terminal beside it. Optional, and it may carry an alpha (`#RRGGBBAA`); read it through
+    /// ``resolvedPaneDivider``, which gives the system's own separator by appearance.
+    public var paneDivider: String?
+    /// The fill behind the selected row of a sidebar list (the file tree, Changes, Open Editors). Optional;
+    /// read it through ``resolvedSidebarSelection``, which gives ``selection``.
+    public var sidebarSelection: String?
+    /// The text and symbols of a selected sidebar row. Optional, and leaving it out says something: a
+    /// selected row then keeps the colours it had, a changed file's git colour among them.
+    public var sidebarSelectionText: String?
+
     // Accents / chrome
 
     /// The theme's accent color (buttons, highlights, active indicators).
@@ -208,7 +221,8 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         indentGuide: String? = nil, activeIndentGuide: String? = nil,
         gitAdded: String? = nil, gitModified: String? = nil, gitDeleted: String? = nil,
         buttonBackground: String? = nil, buttonForeground: String? = nil,
-        secondaryButtonBackground: String? = nil, secondaryButtonForeground: String? = nil
+        secondaryButtonBackground: String? = nil, secondaryButtonForeground: String? = nil,
+        paneDivider: String? = nil, sidebarSelection: String? = nil, sidebarSelectionText: String? = nil
     ) {
         self.name = name; self.appearance = appearance
         self.selectionText = selectionText
@@ -218,6 +232,7 @@ public struct ThemePalette: Codable, Equatable, Sendable {
         self.gitAdded = gitAdded; self.gitModified = gitModified; self.gitDeleted = gitDeleted
         self.buttonBackground = buttonBackground; self.buttonForeground = buttonForeground
         self.secondaryButtonBackground = secondaryButtonBackground; self.secondaryButtonForeground = secondaryButtonForeground
+        self.paneDivider = paneDivider; self.sidebarSelection = sidebarSelection; self.sidebarSelectionText = sidebarSelectionText
         self.background = background; self.foreground = foreground
         self.cursor = cursor; self.selection = selection
         self.comment = comment; self.string = string; self.keyword = keyword

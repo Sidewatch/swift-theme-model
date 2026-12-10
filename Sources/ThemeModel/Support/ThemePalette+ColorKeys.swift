@@ -39,6 +39,9 @@ extension ThemePalette {
         case .buttonForeground: return resolvedButtonForeground
         case .secondaryButtonBackground: return resolvedSecondaryButtonBackground
         case .secondaryButtonForeground: return resolvedSecondaryButtonForeground
+        case .paneDivider: return resolvedPaneDivider
+        case .sidebarSelection: return resolvedSidebarSelection
+        case .sidebarSelectionText: return resolvedSidebarSelectionText
         default:
             let index = ThemeColorKey.ansi.firstIndex(of: key) ?? 0
             return ANSIColors.curated(isDark: isDark).indexed[index]
@@ -88,6 +91,9 @@ extension ThemePalette {
         case .buttonForeground: return \.buttonForeground
         case .secondaryButtonBackground: return \.secondaryButtonBackground
         case .secondaryButtonForeground: return \.secondaryButtonForeground
+        case .paneDivider: return \.paneDivider
+        case .sidebarSelection: return \.sidebarSelection
+        case .sidebarSelectionText: return \.sidebarSelectionText
         case .ansiBlack: return \.ansiBlack
         case .ansiRed: return \.ansiRed
         case .ansiGreen: return \.ansiGreen

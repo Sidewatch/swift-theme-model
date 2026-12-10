@@ -12,9 +12,15 @@ import CoreGraphics
 import Foundation
 
 extension ThemeMockupScene {
-    /// The topmost element at `point`; a thin one (a guide, a caret) answers a point beside it.
+    /// The topmost element at `point`; a thin one (a guide, a caret) answers a point beside it, and an outline
+    /// only a point near its line, so what it surrounds still answers inside it.
     public func element(at point: CGPoint) -> ThemeMockupElement? {
-        elements.last { $0.frame.insetBy(dx: min(0, $0.frame.width - 4) / 2, dy: min(0, $0.frame.height - 4) / 2).contains(point) }
+        elements.last { element in
+            let frame = element.frame
+            guard frame.insetBy(dx: min(0, frame.width - 4) / 2, dy: min(0, frame.height - 4) / 2).contains(point) else { return false }
+            guard case .outline = element.shape else { return true }
+            return !frame.insetBy(dx: 2, dy: 2).contains(point)
+        }
     }
 
     /// The theme key painting the topmost element at `point`; nil over the page.

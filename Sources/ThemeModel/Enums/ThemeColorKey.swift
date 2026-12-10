@@ -15,8 +15,8 @@ public enum ThemeColorKey: String, CaseIterable, Sendable {
     case indentGuide, activeIndentGuide
     case gutterBackground, gutterText, gutterActiveText
     case gitAdded, gitModified, gitDeleted
-    case accent, border, tabBarBackground, tabText, tabActiveText
-    case sidebarBackground, sidebarText
+    case accent, border, paneDivider, tabBarBackground, tabText, tabActiveText
+    case sidebarBackground, sidebarText, sidebarSelection, sidebarSelectionText
     case statusBackground, statusText
     case buttonBackground, buttonForeground, secondaryButtonBackground, secondaryButtonForeground
     case ansiBlack, ansiRed, ansiGreen, ansiYellow, ansiBlue, ansiMagenta, ansiCyan, ansiWhite

@@ -18,10 +18,7 @@ extension ThemeMockupCanvas {
         let side = Layout.sidebar
         let rows = TreeRow.rows(selected: sample.fileName)
         fill(.sidebarBackground, "sidebar", side)
-        // The divider between the sidebar and the editor is the split view's own, in the system's separator.
-        fixed(
-            "system-lines", "pane divider", CGRect(x: side.maxX - 1, y: side.minY, width: 1, height: side.height),
-            hex: systemSeparator.hex, opacity: systemSeparator.opacity)
+        fill(.paneDivider, "pane divider", CGRect(x: side.maxX - 1, y: side.minY, width: 1, height: side.height))
         label(.comment, "sidebar heading", "FILTER-BANK", x: side.minX + 12, baseline: side.minY + 19, size: 9.5, weight: .semibold)
         for (index, row) in rows.enumerated() { drawTreeRow(row, top: side.minY + 28 + Double(index) * 20) }
         drawChanges(top: side.minY + 38 + Double(rows.count) * 20)
@@ -31,7 +28,7 @@ extension ThemeMockupCanvas {
         let side = Layout.sidebar
         let x = side.minX + 12 + Double(row.level) * 12
         if row.selected {
-            fill(.selection, "selected row", CGRect(x: side.minX, y: top, width: side.width - 1, height: 20))
+            fill(.sidebarSelection, "selected row", CGRect(x: side.minX, y: top, width: side.width - 1, height: 20))
             fill(.accent, "selected row bar", CGRect(x: side.minX, y: top, width: 3, height: 20), opacity: 0.8)
         }
         switch row.folder {
@@ -44,17 +41,24 @@ extension ThemeMockupCanvas {
                 .sidebarText, "disclosure",
                 [CGPoint(x: x + 2, y: top + 6), CGPoint(x: x + 7, y: top + 10), CGPoint(x: x + 2, y: top + 14)], opacity: 0.7)
         case nil:
-            fill(.sidebarText, "file icon", CGRect(x: x, y: top + 5, width: 8, height: 10), radius: 1.5, opacity: 0.45)
+            fill(
+                row.selected ? .sidebarSelectionText : .sidebarText, row.selected ? "selected file icon" : "file icon",
+                CGRect(x: x, y: top + 5, width: 8, height: 10), radius: 1.5, opacity: 0.45)
         }
-        label(
-            row.git ?? .sidebarText, row.git == nil ? "file name" : "changed file name", row.name, x: x + 14, baseline: top + 14, size: 11.5
-        )
+        // A selected row's text is the theme's selected-row text; where it names none the row keeps its own.
+        if row.selected {
+            label(.sidebarSelectionText, "selected file name", row.name, x: x + 14, baseline: top + 14, size: 11.5)
+        } else {
+            label(
+                row.git ?? .sidebarText, row.git == nil ? "file name" : "changed file name", row.name, x: x + 14, baseline: top + 14,
+                size: 11.5)
+        }
         if let git = row.git {
             label(git, "git letter", row.letter, x: side.maxX - 12, baseline: top + 14, size: 9.5, weight: .semibold, anchor: .end)
         }
     }
 
-    /// The Changes section: its switch, the message field raised off the panel, the main and a secondary
+    /// The Changes section: its switch, the message field (the page colour inside a border), the main and a secondary
     /// button, and the changed files with the lines between rows.
     private mutating func drawChanges(top: Double) {
         let side = Layout.sidebar
@@ -63,12 +67,13 @@ extension ThemeMockupCanvas {
         fill(.border, "section divider", CGRect(x: side.minX, y: top, width: side.width - 1, height: 1))
         label(.comment, "sidebar heading", "CHANGES", x: left, baseline: top + 19, size: 9.5, weight: .semibold)
         fill(.accent, "switch", CGRect(x: right - 22, y: top + 9, width: 22, height: 12), radius: 6)
+        // The knob is whatever reads on the accent, as the app's switch decides it.
         fixed(
-            "window-buttons", "switch knob", CGRect(x: right - 11, y: top + 10, width: 10, height: 10), hex: "#FFFFFF", key: .accent,
-            ellipse: true)
+            "window-buttons", "switch knob", CGRect(x: right - 11, y: top + 10, width: 10, height: 10), hex: palette.onAccent.hex,
+            opacity: palette.onAccent.opacity, key: .accent, ellipse: true)
         let field = CGRect(x: left, y: top + 30, width: right - left, height: 38)
-        fill(.background, "message field", field, radius: 5)
-        fill(.foreground, "message field", field, radius: 5, opacity: raisedOpacity)
+        fill(.background, "message field", field, radius: 4)
+        outline(.border, "message field edge", field, radius: 4)
         label(.comment, "placeholder", "Message", x: field.minX + 8, baseline: field.minY + 16, size: 11)
         drawButtons(top: field.maxY + 8, left: left, width: field.width)
         for (index, row) in TreeRow.rows(selected: "").filter({ $0.git != nil }).enumerated() {

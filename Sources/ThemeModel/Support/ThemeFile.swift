@@ -88,10 +88,12 @@ public enum ThemeFile {
             selection: NSRange(location: at + (prefix as NSString).length, length: (hex as NSString).length))
     }
 
-    /// The colours `text` leaves out: every key with no pair at its top level, in the order of the cases.
+    /// The colours `text` leaves out and writing in would not change: every key with no pair at its top level,
+    /// in the order of the cases, but for the ones that say something by being left out
+    /// (``ThemeColorKey/isOptIn``).
     public static func missingKeys(in text: String) -> [ThemeColorKey] {
         let present = Set(entries(in: text).map(\.key))
-        return ThemeColorKey.allCases.filter { !present.contains($0.rawValue) }
+        return ThemeColorKey.allCases.filter { !$0.isOptIn && !present.contains($0.rawValue) }
     }
 
     /// The edit that completes a theme file: every colour `text` leaves out is added after its last pair, written
