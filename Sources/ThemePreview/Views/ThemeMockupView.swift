@@ -33,10 +33,13 @@ public final class ThemeMockupView: NSView {
         get { canvas.onHover }
         set { canvas.onHover = newValue }
     }
-    /// Called with the key of the element clicked.
-    public var onPick: ((ThemeColorKey) -> Void)? {
-        get { canvas.onPick }
-        set { canvas.onPick = newValue }
+    /// Called with the key of the element clicked and where the click was, in this view's coordinates: where a
+    /// host shows something beside the part (a colour picker).
+    public var onPick: ((ThemeColorKey, CGPoint) -> Void)? {
+        didSet {
+            guard let onPick else { return canvas.onPick = nil }
+            canvas.onPick = { [weak self] key, inWindow in onPick(key, self?.convert(inWindow, from: nil) ?? inWindow) }
+        }
     }
     /// The menu a right-click on the drawing opens.
     public var contextMenu: NSMenu? {

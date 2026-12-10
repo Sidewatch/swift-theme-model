@@ -77,12 +77,18 @@ final class ThemeMockupViewTests: XCTestCase {
         for width in [520.0, 800, 2_000] {
             let (view, window) = hosted(width: width)
             var picked: [ThemeColorKey] = []
-            view.onPick = { picked.append($0) }
+            var places: [CGPoint] = []
+            var clicked: [CGPoint] = []
+            view.onPick = { key, place in
+                picked.append(key)
+                places.append(place)
+            }
             for (part, key) in [("main button", ThemeColorKey.buttonBackground), ("swatch", .ansiCyan), ("selected row bar", .accent)] {
                 var at = try centre(part, key, in: view)
                 if part == "main button" { at.y -= 8 }  // above its title
                 view.reveal(scenePoint: at)
                 let point = view.windowPoint(forScenePoint: at)
+                clicked.append(view.convert(point, from: nil))
                 let event = try XCTUnwrap(
                     NSEvent.mouseEvent(
                         with: .leftMouseUp, location: point, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber,
@@ -91,6 +97,10 @@ final class ThemeMockupViewTests: XCTestCase {
                 try XCTUnwrap(window.contentView?.hitTest(point), "\(part) at width \(width)").mouseUp(with: event)
             }
             XCTAssertEqual(picked, [.buttonBackground, .ansiCyan, .accent], "at width \(width)")
+            // Where the click was is reported in the VIEW's coordinates, whatever the drawing is scrolled to: the
+            // key list's swatch is far down the drawing and well inside the view.
+            XCTAssertEqual(places, clicked, "at width \(width)")
+            XCTAssertTrue(places.allSatisfy { view.bounds.contains($0) }, "\(places) at width \(width)")
         }
     }
 

@@ -107,7 +107,7 @@ let svg = ThemeMockupSVG.svg(scene, title: palette.name)
 let view = ThemeMockupView(frame: .zero)       // AppKit; scales the scene to its width
 view.scene = scene
 view.onHover = { element in /* the part under the pointer, or nil */ }
-view.onPick = { key in /* a part painted by `key` was clicked */ }
+view.onPick = { key, place in /* a part painted by `key` was clicked, at `place` of the view */ }
 ```
 
 A sample's `roles` are baked from a highlighter (this package has none): a host that has one checks them

@@ -25,7 +25,8 @@ final class ThemeMockupCanvasView: NSView {
     var scale = 1.0 { didSet { if scale != oldValue { needsDisplay = true } } }
     var inset = 0.0 { didSet { if inset != oldValue { needsDisplay = true } } }
     var onHover: ((ThemeMockupElement?) -> Void)?
-    var onPick: ((ThemeColorKey) -> Void)?
+    /// Called with the key of the element clicked and where the click was, in the window's coordinates.
+    var onPick: ((ThemeColorKey, CGPoint) -> Void)?
 
     private(set) var hovered: ThemeMockupElement? {
         didSet {
@@ -136,7 +137,7 @@ final class ThemeMockupCanvasView: NSView {
         let point = convert(event.locationInWindow, from: nil)
         hover(at: point)
         guard bounds.contains(point), let key = hovered?.key else { return }
-        onPick?(key)
+        onPick?(key, event.locationInWindow)
     }
 
     /// Makes the element at `point` of the view the hovered one.
