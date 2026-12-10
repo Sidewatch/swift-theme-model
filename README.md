@@ -19,7 +19,10 @@ A tiny, dependency-free editor **theme model** + a robust **VS Code theme import
 - **Buttons** — `ThemePalette.buttonBackground` and `buttonForeground` for a surface's main button, `secondaryButtonBackground` and `secondaryButtonForeground` for every other one, all optional. `resolvedButtonBackground` is the palette's own when it stands 20 or more (CIEDE2000) off the page, else its accent; `resolvedSecondaryButtonBackground` its own when it stands 15 or more off, else an opaque fill a step from the page toward the text colour (22% dark, 16% light). A label is the palette's own (or, for a secondary button, its text colour) when it reads at 3:1 on the fill, else whichever of white and black-at-85%-over-the-button reads better. The importer reads `button.background`, `button.secondaryBackground` (an alpha laid over the page) and their foregrounds (an alpha laid over the button)
 - **Git colours** — `ThemePalette.gitAdded`, `gitModified`, `gitDeleted`, optional, for git's marks on lines and names on files. `resolvedGitAdded` and `resolvedGitDeleted` are the palette's own or Sidewatch's green and red (`defaultGitAdded`, `defaultGitDeleted`); `resolvedGitModified` is the palette's own, else its accent unless the accent looks like the added or deleted colour (CIEDE2000 under 20), when VS Code's own modified blue for its appearance. The importer reads each from the theme's file-name colour (`gitDecoration.*ResourceForeground`, made to be read as text), else its change bar (`editorGutter.*Background`), an alpha laid over the page
 - **Windshield — a review-first signature theme** (dark + light). Every other theme is designed for *writing* code and spends its colour on the language. Windshield renders **syntax in greyscale** — an eight-tier silver ladder ~6.4 L\* apart, every tier ≥4.5:1 including comments — and spends its entire colour budget on **signal**: the diff tint, git status, and a fully-specified ANSI palette. Against greyscale code, a change is the only chroma on screen. Its accent sits at 247° indigo, the hue maximally distant (≈115°) from both the conventional diff green and diff red, so "modified" can never be mistaken for "added" or "deleted". The greyscale/colour split is enforced by tests, not just documented
-- **Zero dependencies** — Foundation only
+- **Theme files read as you type** — `ThemeFile` reads a theme's JSON as text, key by key (`ThemeColorKey`, one case per colour): `recognises` tells a theme file from other JSON by what it holds, `palette(from:over:)` answers for a file that is half typed or not valid JSON at this keystroke, `valueRange(of:in:)` finds a key's colour in the text and `adding(_:hex:to:)` writes in a key the file leaves out, in the file's own style
+- **A mockup of the window** — `ThemeMockup.scene(for:sample:)` draws an editor window in a palette's colours (file tree with git colours, tabs, code, selection, caret, indent guides, minimap, a terminal using all 16 ANSI colours, status bar, both buttons) over a list of every key, as plain values: rectangles, polygons and text, each tagged with the key that paints it. Eight code samples carry the roles a real highlighter gave them. `ThemeMockupSVG` writes the scene as an SVG with one layer group per key, for a design tool
+- **`ThemePreview`** (a second module, AppKit) — `ThemeMockupView` shows a scene scaled to its width, outlines the part under the pointer together with everything else its key paints, and reports the key of a part clicked
+- **Zero dependencies** — Foundation only (`ThemePreview` adds AppKit and is macOS-only)
 - **Cross-platform** — iOS, macOS, tvOS, watchOS, visionOS
 - **Validated against real themes** — fixture tests import actual VS Code built-in and community theme files (JSONC and strict), plus unit tests of hex parsing, scope priority, and the JSONC sanitizer
 
@@ -71,6 +74,44 @@ print(ansi.red, ansi.brightWhite)
 // Themes may specify none (every built-in does) — you still get a readable set.
 BuiltInThemes.solarizedLight.resolvedANSI == ANSIColors.light   // true
 ```
+
+### A theme file being edited
+
+```swift
+let text = editor.string                       // the buffer, saved or not, valid JSON or not
+guard ThemeFile.recognises(text) else { return }
+
+// Whatever the text does not say yet keeps the colour of `base`.
+let palette = ThemeFile.palette(from: text, over: BuiltInThemes.carbon)
+
+// Where a key's colour is in the text, to select it; nil when the file leaves the key out.
+if let range = ThemeFile.valueRange(of: .keyword, in: text) { editor.setSelectedRange(range) }
+
+// A key the file leaves out, written in after the last pair with the colour it was derived as.
+if let edit = ThemeFile.adding(.gitAdded, hex: palette.resolvedHex(for: .gitAdded), to: text) {
+    editor.insertText(edit.replacement, replacementRange: edit.range)
+}
+
+ThemeColorKey.keyword.summary                  // what the key paints, in words
+```
+
+### The mockup
+
+```swift
+import ThemePreview
+
+let scene = ThemeMockup.scene(for: palette, sample: ThemeMockupSamples.all[0])
+scene.key(at: point)                           // the key that paints the part at a point
+let svg = ThemeMockupSVG.svg(scene, title: palette.name)
+
+let view = ThemeMockupView(frame: .zero)       // AppKit; scales the scene to its width
+view.scene = scene
+view.onHover = { element in /* the part under the pointer, or nil */ }
+view.onPick = { key in /* a part painted by `key` was clicked */ }
+```
+
+A sample's `roles` are baked from a highlighter (this package has none): a host that has one checks them
+against `ThemeMockupSample.encode(_:roles:)` and replaces any entry that differs.
 
 ## For agents
 

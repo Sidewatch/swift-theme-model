@@ -2,7 +2,7 @@
 
 A tiny, dependency-free editor **theme model** + a robust **VS Code theme importer**. Import real-world `.json` color themes (including JSONC ones with comments) into a flat, `Codable` `ThemePalette`, or use the bundled built-in palettes. Pure Foundation, zero dependencies.
 
-- Module `ThemeModel` in `Sources/ThemeModel`; tests in `Tests`; `swift test` is the whole check.
+- Two modules: `ThemeModel` in `Sources/ThemeModel` (Foundation and CoreGraphics' geometry types, no views) and `ThemePreview` in `Sources/ThemePreview` (AppKit: the mockup as a view). Tests in `Tests/<Module>Tests`; `swift test` is the whole check.
 - Swift 6 language mode, tools 6.2, macOS 14+, no dependencies unless the README says so.
 - Part of the Sidewatch package family; every package follows the same layout and PR rules.
 
@@ -10,7 +10,11 @@ A tiny, dependency-free editor **theme model** + a robust **VS Code theme import
 
 - `Support/` — VSCodeTokenRules (scope → foreground, last rule wins), VSCodeUIColors (the colors map; `firstHex` reads the first key a theme sets), ThemePalette+Identifier (the colour of plain names, explicit or derived; `blendHex`), ThemePalette+IndentGuide (the guide colour and the active guide's, each explicit or derived, and each as an overlay), ThemePalette+GitColors (added, modified and deleted, explicit or derived; a derived modified never looks like added or deleted), ColorDifference (CIEDE2000, checked against Sharma's published pairs), ThemePalette+Button (the main and secondary buttons' fills and text: a theme's own only where it stands off the page and its label reads, else derived), ContrastRatio (WCAG 2)
 - `Core/` — the engine: BuiltInThemes, VSCodeThemeImporter
-- `Models/` — value types — the shape of a thing, nothing else: ANSIColors, ThemePalette, ThemeOverlay (a colour and the opacity to lay it at)
+- `Enums/` — ThemeColorKey (the 51 colours a palette sets, each case's raw value its JSON key), ThemeMockupWeight, ThemeMockupAnchor
+- Theme files, in `Support/`: ThemeColorKey+Roles (the 16 terminal keys in order, the 24 a theme must set, `summary`: what each key paints, in words), ThemePalette+ColorKeys (`hex(for:)`, `setHex(_:for:)`, `resolvedHex(for:)`: a palette read and written by key, a derived colour answered as the palette derives it), ThemeFile (a theme file read as TEXT, so a file that is not valid JSON at this keystroke still answers: `recognises` (16 of the 24 required keys at the top level, 64 KB at most), `entries`, `palette(from:over:)` (a whole colour replaces the base's, a half-typed one keeps it, an optional key left out is derived again), `valueRange(of:in:)` (the last duplicate wins, as a JSON decoder reads it), `key(at:in:)`, `adding(_:hex:to:)` (after the last pair, in the file's own indent and spacing)); `Internal/` ThemeFileScanner (the top-level string pairs, comments and nested values passed over)
+- The mockup, `Mockup/`: ThemeMockup (`scene(for:sample:)`: a window drawn in a palette's colours, every key painting at least one part, with a list of every key below it; `groupOrder` is the paint order) and ThemeMockupCanvas+Chrome / +Editor / +Terminal / +Sidebar / +KeyList (one part of the window each); `Internal/` ThemeMockupLayout (all the geometry), ThemeMockupCanvas (the drawing calls; code placed by column at 0.6 em, a selection's columns in `selectionText`); `Support/` ThemeMockupScene+HitTest (`element(at:)`, the part on top; a thin part answers a point beside it), ThemeMockupSample+Lines (the role letters, `lines`, `encode`), ThemeMockupSamples (eight samples, their roles BAKED from a highlighter), ThemeMockupSVG (the scene as an SVG, one `<g>` per key)
+- `ThemePreview` module — `Views/` ThemeMockupView (the scene in a scroll view, scaled to the width within `scaleRange`; `onHover`, `onPick`, `contextMenu`, `image(scale:)`; laid out by frames, never constraints); `Internal/` ThemeMockupCanvasView (draws the elements, outlines the part under the pointer and every other part of its key), ThemeMockupTextCache (`CTLine`s kept by string and font, coloured at draw time; the system monospaced font kerned to 0.6 em so columns land where the scene placed them)
+- `Models/` — value types — the shape of a thing, nothing else: ANSIColors, ThemePalette, ThemeOverlay (a colour and the opacity to lay it at), ThemeFileEntry, ThemeFileEdit, ThemeMockupScene, ThemeMockupElement, ThemeMockupShape, ThemeMockupText, ThemeMockupToken, ThemeMockupSample
 
 ## Rules
 
@@ -23,5 +27,11 @@ Read `CONTRIBUTING.md` for the folder layout and the pull-request rules.
   importer leaves it nil unless the theme says, and `testEveryBuiltInSetsEveryColour` fails a built-in that leaves it
   to the derivation. A published theme's value comes from its authors' own file, named in its doc comment, and a test
   holds each one as written there.
+
+- **A new palette colour also joins `ThemeColorKey`** (its case, its `summary`, its key path in `ThemePalette+ColorKeys`) **and paints a part of the mockup**: `testTheKeysAreExactlyTheColoursAPaletteWrites` fails a key the enum lacks, `testEveryKeyPaintsInTheWindowInItsOwnColourAndGroup` one the drawing does not use.
+
+- **A sample's roles are baked, not computed:** this package has no highlighter. They are what swift-code-kit's highlighter paints the sample's text (its `HighlightRoles` tool wrote them), one letter and a length per run. A host that has the highlighter checks them (Sidewatch's `--selftest-theme-preview` paints each sample and compares, printing the corrected entry through `ThemeMockupSample.encode`). Change a sample's text and its roles together.
+
+- **A test never puts a window on screen.** `ThemeMockupViewTests` hosts the view in a window that is never ordered front and delivers a click to what the window's hit test finds.
 
 - **Auditing? Read `AUDIT.md` first** — what the last full audit checked and fixed, and the known non-issues to skip; extend it, do not redo it.
