@@ -79,7 +79,9 @@ final class GitColorsTests: XCTestCase {
 
     /// The colours each published theme's own VS Code file gives, as written there (an alpha included): its
     /// file-name colour, else its change bar. Monokai, Solarized and VS Code Dark+ and Light+ set neither; One Dark
-    /// keeps its blue over One Dark Pro's khaki-gold.
+    /// keeps its blue over One Dark Pro's khaki-gold. Four are the authors' colour with the file-name alpha dropped
+    /// or, for Tokyo Night's deleted, their diff red: a diff's whole lines wear these, and the file-name colour read
+    /// under 3 to 1 as a line (both Everforests' three at a0, Night Owl's deleted at 90, Tokyo Night's #914c54).
     private var authorsColours: [(ThemePalette, String, String, String)] {
         [
             (BuiltInThemes.aura, "#61ffca", "#ffca85", "#ff6767"),
@@ -87,19 +89,19 @@ final class GitColorsTests: XCTestCase {
             (BuiltInThemes.catppuccin, "#a6e3a1", "#f9e2af", "#f38ba8"),
             (BuiltInThemes.catppuccinLatte, "#40a02b", "#df8e1d", "#d20f39"),
             (BuiltInThemes.dracula, "#50FA7B80", "#8BE9FD", "#FF5555"),
-            (BuiltInThemes.everforestDark, "#a7c080a0", "#7fbbb3a0", "#e67e80a0"),
-            (BuiltInThemes.everforestLight, "#8da101a0", "#3a94c5a0", "#f85552a0"),
+            (BuiltInThemes.everforestDark, "#a7c080", "#7fbbb3", "#e67e80"),
+            (BuiltInThemes.everforestLight, "#8da101", "#3a94c5", "#f85552"),
             (BuiltInThemes.flexokiDark, "#879A39", "#3AA99F", "#D14D41"),
             (BuiltInThemes.flexokiLight, "#66800B", "#24837B", "#AF3029"),
             (BuiltInThemes.githubDark, "#3fb950", "#d29922", "#f85149"),
             (BuiltInThemes.githubLight, "#1a7f37", "#9a6700", "#cf222e"),
             (BuiltInThemes.houston, "#4bf3c8", "#ffd493", "#f4587e"),
-            (BuiltInThemes.nightOwl, "#9CCC65", "#a2bffc", "#EF535090"),
+            (BuiltInThemes.nightOwl, "#9CCC65", "#a2bffc", "#EF5350"),
             (BuiltInThemes.nord, "#a3be8c", "#ebcb8b", "#bf616a"),
             (BuiltInThemes.poimandres, "#5fb3a1", "#ADD7FF", "#d0679d"),
             (BuiltInThemes.rosePine, "#9ccfd8", "#ebbcba", "#908caa"),
             (BuiltInThemes.rosePineDawn, "#56949f", "#d7827e", "#797593"),
-            (BuiltInThemes.tokyoNight, "#449dab", "#6183bb", "#914c54"),
+            (BuiltInThemes.tokyoNight, "#449dab", "#6183bb", "#db4b4b"),
             (BuiltInThemes.tokyoNightLight, "#166775", "#2959aa", "#914c54"),
             (BuiltInThemes.vesper, "#99FFE4", "#FFC799", "#FF8080"),
             (BuiltInThemes.vitesseDark, "#4d9375", "#6394bf", "#cb7676"),
@@ -135,7 +137,7 @@ final class GitColorsTests: XCTestCase {
     }
 
     /// On every built-in the three colours stay apart: never one that reads as another at a glance.
-    /// The closest pair is an author's own choice (Everforest Dark's added and modified, about 14.7).
+    /// The closest pair is an author's own choice (Nord's added and modified, about 18.8).
     func testEveryBuiltInKeepsItsThreeGitColoursApart() {
         for theme in BuiltInThemes.all {
             let colours = [theme.resolvedGitAdded, theme.resolvedGitModified, theme.resolvedGitDeleted]

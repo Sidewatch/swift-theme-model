@@ -67,8 +67,10 @@ final class DiffColorsTests: XCTestCase {
     }
 
     func testADimColourMovesTheFewestStepsAwayFromThePage() throws {
-        // A light page, a pale green: darker, and no darker than it must be.
-        let light = try named("Everforest Light")
+        // A light page, a pale green (a theme's file-name green at 63% over its cream): darker, and no darker
+        // than it must be.
+        var light = try named("Everforest Light")
+        light.gitAdded = "#B7C155"
         let green = light.resolvedGitAdded
         let text = light.diffAddedText
         XCTAssertNotEqual(text, green)
@@ -81,8 +83,9 @@ final class DiffColorsTests: XCTestCase {
         XCTAssertLessThan(
             try XCTUnwrap(ContrastRatio.between(oneLess, behind)), ThemePalette.minimumDiffTextContrast, "one step fewer does not read")
 
-        // A dark page, a dim red: lighter.
-        let dark = try named("Night Owl")
+        // A dark page, a dim red (a file-name red at 56% over a near-black page): lighter.
+        var dark = try named("Night Owl")
+        dark.gitDeleted = "#87383E"
         let red = dark.resolvedGitDeleted
         XCTAssertNotEqual(dark.diffRemovedText, red)
         for (from, to) in zip(try XCTUnwrap(ThemePalette.channels(red)), try XCTUnwrap(ThemePalette.channels(dark.diffRemovedText))) {

@@ -356,7 +356,8 @@ public enum BuiltInThemes {
     /// Terminal colours: Tokyo Night's (enkia/tokyo-night-vscode-theme, which sets brights 8-14 equal to normals by design).
     /// Indent guides: Tokyo Night's (`editorIndentGuide.background1`).
     /// Git colours: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-color-theme.json` (its `gitDecoration`
-    /// file-name colours).
+    /// file-name colours for added and modified; deleted is its diff and error red, `diffEditor.removedTextBackground` and
+    /// `editorError.foreground`, #DB4B4B: its file-name maroon, #914C54, reads at 2.5 to 1 as a diff's whole line).
     /// Button: tokyo-night/tokyo-night-vscode-theme at 7c0f11e, `themes/tokyo-night-color-theme.json` (`button.background`,
     /// `button.foreground`, laid over the page).
     /// Secondary buttons: derived; its authors' `button.secondaryBackground` (#3B3E52) stands under 15 (CIEDE2000) off the page, a
@@ -376,7 +377,7 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#E0AF68", ansiBrightBlue: "#7AA2F7", ansiBrightMagenta: "#BB9AF7", ansiBrightCyan: "#7DCFFF",
         ansiBrightWhite: "#ACB0D0", selectionText: "#A9B1D6", identifier: "#C0CAF5",
         indentGuide: "#232433", activeIndentGuide: "#363B54",
-        gitAdded: "#449DAB", gitModified: "#6183BB", gitDeleted: "#914C54",
+        gitAdded: "#449DAB", gitModified: "#6183BB", gitDeleted: "#DB4B4B",
         buttonBackground: "#385191", buttonForeground: "#FFFFFF",
         secondaryButtonBackground: "#393C4D", secondaryButtonForeground: "#A9B1D6"
     )
@@ -817,8 +818,8 @@ public enum BuiltInThemes {
     /// rather than the vim colorscheme: the two disagree on black/white, and
     /// only the port gives brights a distinct bright-black/bright-white.
     /// Indent guides: the VS Code port's (sainnhe/everforest-vscode, `editorIndentGuide.background`, laid over the page).
-    /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-dark.json` (its `gitDecoration` file-name colours, laid
-    /// over the page).
+    /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-dark.json` (its `gitDecoration` file-name colours at
+    /// full strength: the file writes them at 63%, a0, which reads at 2.4 to 3 to 1 as a diff's whole line).
     /// Button: sainnhe/everforest-vscode at b17f8af, `themes/everforest-dark.json` (`button.background`, `button.foreground`).
     /// Secondary buttons: derived; its authors' `button.secondaryBackground` (#3D484D) stands under 15 (CIEDE2000) off the page, a
     /// shade that vanishes on a raised card.
@@ -841,15 +842,15 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#83C092", ansiBrightWhite: "#D3C6AA",
         selectionText: "#D3C6AA", identifier: "#B7C2AD",
         indentGuide: "#3B4347", activeIndentGuide: "#4F595A",
-        gitAdded: "#7A8C66", gitModified: "#608986", gitDeleted: "#A16366",
+        gitAdded: "#A7C080", gitModified: "#7FBBB3", gitDeleted: "#E67E80",
         buttonBackground: "#A7C080", buttonForeground: "#2D353B",
         secondaryButtonBackground: "#525553", secondaryButtonForeground: "#D3C6AA"
     )
 
     /// Everforest Light (medium) — the light counterpart to ``everforestDark``.
     /// Indent guides: the VS Code port's (sainnhe/everforest-vscode, `editorIndentGuide.background`, laid over the page).
-    /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (its `gitDecoration` file-name colours, laid
-    /// over the page).
+    /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (its `gitDecoration` file-name colours at
+    /// full strength: the file writes them at 63%, a0, which reads at 1.7 to 1.9 to 1 as a diff's whole line).
     /// Button: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (`button.background`; its `button.foreground`,
     /// #FDF6E3, reads under 3:1 on it, so the text is derived).
     /// Secondary buttons: derived; its authors' `button.secondaryBackground` (#EFEBD4) stands under 15 (CIEDE2000) off the page, a
@@ -873,7 +874,7 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#35A77C", ansiBrightWhite: "#F4F0D9",
         selectionText: "#5C6A72", identifier: "#51788E",
         indentGuide: "#EEEAD7", activeIndentGuide: "#D8D8C6",
-        gitAdded: "#B7C155", gitModified: "#83B9D0", gitDeleted: "#FA9188",
+        gitAdded: "#8DA101", gitModified: "#3A94C5", gitDeleted: "#F85552",
         buttonBackground: "#93B259", buttonForeground: "#161B0D",
         secondaryButtonBackground: "#E3E0D1", secondaryButtonForeground: "#5C6A72"
     )
@@ -884,7 +885,8 @@ public enum BuiltInThemes {
     /// `nightowl` test fixture), including its own `terminal.ansi*` set.
     /// Indent guides: the theme's own `editorIndentGuide.background`, laid over the page.
     /// Git colours: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (its `gitDecoration` file-name
-    /// colours, added from `editorGutter` as it names no added file, laid over the page).
+    /// colours, added from `editorGutter` as it names no added file, laid over the page; deleted at full strength, #EF5350,
+    /// its `editorGutter` and error red: at the file-name colour's 56% it reads at 2.2 to 1 as a diff's whole line).
     /// Button: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (`button.background`, `button.foreground`,
     /// laid over the page).
     /// Active indent guide: its authors' (sdras/night-owl-vscode-theme cc291eb, `themes/Night Owl-color-theme.json`, `editorIndentGuide.activeBackground`).
@@ -906,7 +908,7 @@ public enum BuiltInThemes {
         ansiBrightCyan: "#7FDBCA", ansiBrightWhite: "#FFFFFF",
         selectionText: "#D6DEEB", identifier: "#C5E478",
         indentGuide: "#1F385D", activeIndentGuide: "#7E97AC",
-        gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#87383E",
+        gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#EF5350",
         buttonBackground: "#654AA3", buttonForeground: "#E0DBED",
         secondaryButtonBackground: "#304252", secondaryButtonForeground: "#D6DEEB"
     )
