@@ -87,4 +87,25 @@ public enum ThemeFile {
             range: NSRange(location: at, length: 0), replacement: prefix + hex + "\"",
             selection: NSRange(location: at + (prefix as NSString).length, length: (hex as NSString).length))
     }
+
+    /// The colours `text` leaves out: every key with no pair at its top level, in the order of the cases.
+    public static func missingKeys(in text: String) -> [ThemeColorKey] {
+        let present = Set(entries(in: text).map(\.key))
+        return ThemeColorKey.allCases.filter { !present.contains($0.rawValue) }
+    }
+
+    /// The edit that completes a theme file: every colour `text` leaves out is added after its last pair, written
+    /// the way that pair is, with the colour `palette` resolves it to. Read `palette` from the same text and the
+    /// theme looks exactly as it did, each derived colour now written down. The selection is everything added.
+    /// Nil when the text leaves nothing out or has no pair to follow.
+    public static func addingMissing(from palette: ThemePalette, to text: String) -> ThemeFileEdit? {
+        let additions = missingKeys(in: text).compactMap { adding($0, hex: palette.resolvedHex(for: $0), to: text) }
+        guard let first = additions.first else { return nil }
+        let replacement = additions.map(\.replacement).joined()
+        // Each addition opens with the comma and line break that follow the pair before it.
+        let lead = (",\n" as NSString).length
+        return ThemeFileEdit(
+            range: first.range, replacement: replacement,
+            selection: NSRange(location: first.range.location + lead, length: (replacement as NSString).length - lead))
+    }
 }

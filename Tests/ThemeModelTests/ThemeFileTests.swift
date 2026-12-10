@@ -131,4 +131,43 @@ final class ThemeFileTests: XCTestCase {
         }
         XCTAssertNil(ThemeFile.adding(.indentGuide, hex: "#ABCDEF", to: "{}"))
     }
+
+    func testAddingTheMissingColoursCompletesTheFileAndChangesNoColour() throws {
+        // A theme with only what a theme must set: every other colour is derived.
+        var bare = BuiltInThemes.oneDark
+        let optional = ThemeColorKey.allCases.filter { !$0.isRequired }
+        for key in optional { bare.setHex(nil, for: key) }
+        for compact in [false, true] {
+            let file = try text(of: bare, compact: compact)
+            XCTAssertEqual(ThemeFile.missingKeys(in: file), optional)
+            let before = ThemeFile.palette(from: file, over: BuiltInThemes.carbon)
+            let edit = try XCTUnwrap(ThemeFile.addingMissing(from: before, to: file))
+            let edited = (file as NSString).replacingCharacters(in: edit.range, with: edit.replacement)
+            XCTAssertEqual(ThemeFile.missingKeys(in: edited), [], "every colour is in the file now")
+            // Still a theme file a decoder reads, each colour written as it was derived: nothing changes on screen.
+            let after = try JSONDecoder().decode(ThemePalette.self, from: Data(edited.utf8))
+            for key in ThemeColorKey.allCases {
+                XCTAssertEqual(after.hex(for: key), before.resolvedHex(for: key), key.rawValue)
+            }
+            // Once each, in the order of the keys, in the file's own style, and selected.
+            let written = ThemeFile.entries(in: edited).map(\.key)
+            XCTAssertEqual(Array(written.suffix(optional.count)), optional.map(\.rawValue))
+            XCTAssertEqual(written.count, Set(written).count)
+            XCTAssertTrue(
+                edited.contains(compact ? ",\n\"selectionText\":\"" : ",\n  \"selectionText\" : \""), edited.suffix(120).description)
+            let selected = (edited as NSString).substring(with: edit.selection)
+            XCTAssertTrue(selected.hasPrefix(compact ? "\"selectionText\"" : "  \"selectionText\""), selected.prefix(40).description)
+            XCTAssertTrue(selected.hasSuffix("\""))
+            XCTAssertNil(ThemeFile.addingMissing(from: after, to: edited), "nothing left to add")
+        }
+        // A colour every theme must set, left out: written with the colour the palette on show has for it.
+        let whole = try text(of: BuiltInThemes.oneDark)
+        let cut = whole.split(separator: "\n").filter { !$0.contains("\"string\"") }.joined(separator: "\n")
+        XCTAssertEqual(ThemeFile.missingKeys(in: cut), [.string])
+        let shown = ThemeFile.palette(from: cut, over: BuiltInThemes.carbon)
+        let edit = try XCTUnwrap(ThemeFile.addingMissing(from: shown, to: cut))
+        let edited = (cut as NSString).replacingCharacters(in: edit.range, with: edit.replacement)
+        XCTAssertEqual(try JSONDecoder().decode(ThemePalette.self, from: Data(edited.utf8)).string, BuiltInThemes.carbon.string)
+        XCTAssertNil(ThemeFile.addingMissing(from: BuiltInThemes.oneDark, to: "{}"), "no pair to follow")
+    }
 }
