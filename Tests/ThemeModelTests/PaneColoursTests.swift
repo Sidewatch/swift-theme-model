@@ -53,7 +53,12 @@ final class PaneColoursTests: XCTestCase {
     func testNoBuiltInChangesForTheNewColours() {
         for theme in BuiltInThemes.all {
             XCTAssertEqual(theme.paneDivider, bare(theme).resolvedPaneDivider, theme.name)
-            XCTAssertEqual(theme.sidebarSelection?.uppercased(), theme.selection.uppercased(), theme.name)
+            // Gelato's selection is its lime, under black text; a sidebar's grey names need a dark row of that lime.
+            if theme.name == "Gelato" {
+                XCTAssertEqual(theme.sidebarSelection, "#2E3A00")
+            } else {
+                XCTAssertEqual(theme.sidebarSelection?.uppercased(), theme.selection.uppercased(), theme.name)
+            }
             XCTAssertNil(theme.sidebarSelectionText, theme.name)
         }
     }
@@ -128,7 +133,9 @@ final class PaneColoursTests: XCTestCase {
                 XCTAssertGreaterThanOrEqual(white, 2, palette.name)
             }
         }
-        XCTAssertEqual(dark.sorted(), ["Beacon", "Blackout", "Houston", "Meridian", "Neon", "Orchid", "Poimandres", "Sakura"])
+        XCTAssertEqual(
+            dark.sorted(),
+            ["Beacon", "Blackout", "Cyberware", "Gelato", "Houston", "Meridian", "Neon", "Orchid", "Poimandres", "Sakura", "Sonar"])
         XCTAssertEqual(BuiltInThemes.all.first { $0.name == "One Dark" }?.switchKnob.hex, "#FFFFFF")
     }
 }

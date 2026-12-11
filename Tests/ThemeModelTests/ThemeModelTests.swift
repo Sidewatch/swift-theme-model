@@ -621,10 +621,10 @@ final class ThemeModelTests: XCTestCase {
         // distinct (near-duplicates under ~12 mean CIE76 ΔE are hard to tell apart in use and are
         // not kept). Omarchy themes already covered here under their own names keep ours;
         // Ristretto is left out because the name belongs to a commercial Monokai Pro variant.
-        XCTAssertEqual(BuiltInThemes.all.count, 47)
+        XCTAssertEqual(BuiltInThemes.all.count, 53)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 35)  // Claudius in; eleven taken out for harsh or weak contrast, or as look-alikes
+        XCTAssertEqual(dark.count, 41)  // Claudius in; eleven taken out for harsh or weak contrast, or as look-alikes
         // The point of the light additions: daylight work needs real options.
         XCTAssertEqual(light.count, 12)  // five taken out on the same grounds
         XCTAssertEqual(

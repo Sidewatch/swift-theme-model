@@ -1,6 +1,6 @@
 # Third-party colour schemes
 
-`BuiltInThemes` holds 47 palettes: 19 were designed for this package, and the other 28 follow colour schemes
+`BuiltInThemes` holds 53 palettes: 25 were designed for this package, and the other 28 follow colour schemes
 other people published. This file credits each of those from its upstream's own licence file, read on
 11 December 2026. A licence is never written here from memory: a row is added with the repository open.
 
@@ -53,13 +53,14 @@ has a repository of its own, that repository's licence is given too.
 
 ## Designed for this package
 
-Beacon, Blackout, Carbon, Clay, Claudius, Foundry, Foundry Light, Frost, Lilac, Meridian, Neon, Orchid, Peony,
-Porcelain, Sakura, Sidewatch, Synthwave, Windshield Dark, Windshield Light.
+Beacon, Blackout, Cardinal, Carbon, Clay, Claudius, Cyberware, Foundry, Foundry Light, Frost, Gelato, Infrared, Lilac,
+Meridian, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Sonar, Synthwave, Windshield Dark, Windshield Light.
 
 These are original palettes under this package's own licence. Three start from a company's colours: Clay is built
 around the clay of Anthropic's mark, Claudius follows the dark appearance of Anthropic's Claude desktop app, its
-colours sampled from the app on 11 December 2026 and its syntax colours designed here, and Sidewatch starts
-from the text colours Notion publishes.
+colours, its code blocks' syntax colours among them, sampled from the app on 11 and 12 December 2026, and Sidewatch starts
+from the text colours Notion publishes. Cardinal, Cyberware, Gelato, Infrared, Navy and Sonar were
+designed for Sidewatch by a friend of the project, who gave them to it under this licence.
 
 ## Names
 
