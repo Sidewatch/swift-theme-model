@@ -53,11 +53,11 @@ has a repository of its own, that repository's licence is given too.
 
 ## Designed for this package
 
-Beacon, Blackout, Carbon, Claude, Claudius, Foundry, Foundry Light, Frost, Lilac, Meridian, Neon, Orchid, Peony,
+Beacon, Blackout, Carbon, Clay, Claudius, Foundry, Foundry Light, Frost, Lilac, Meridian, Neon, Orchid, Peony,
 Porcelain, Sakura, Sidewatch, Synthwave, Windshield Dark, Windshield Light.
 
-These are original palettes under this package's own licence. Three start from a company's colours: Claude is
-built around Anthropic's clay, Claudius follows the dark appearance of Anthropic's Claude desktop app, its
+These are original palettes under this package's own licence. Three start from a company's colours: Clay is built
+around the clay of Anthropic's mark, Claudius follows the dark appearance of Anthropic's Claude desktop app, its
 colours sampled from the app on 11 December 2026 and its syntax colours designed here, and Sidewatch starts
 from the text colours Notion publishes.
 

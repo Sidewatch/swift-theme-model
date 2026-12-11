@@ -510,13 +510,13 @@ public enum BuiltInThemes {
         paneDivider: "#0000001A", sidebarSelection: "#D8DCE2"
     )
 
-    /// Claude — a warm-charcoal theme built around Anthropic's brand clay
-    /// (`#D97757`) as the accent and caret. Its rule: no syntax hue strays near the diff signal —
+    /// Clay — a warm-charcoal theme built around a clay (`#D97757`, the colour of Anthropic's mark)
+    /// as the accent and caret. Its rule: no syntax hue strays near the diff signal —
     /// warm clay→amber for strings/keywords/numbers, one dusty blue for types, NOTHING green or
     /// fire-red, so add-green and delete-red own those hues. Every syntax role and ANSI slot
     /// clears 4.5:1; ANSI red/green are pinned to the app's diff constants.
-    public static let claude = ThemePalette(
-        name: "Claude",
+    public static let clay = ThemePalette(
+        name: "Clay",
         appearance: "dark",
         background: "#1B1917",
         foreground: "#E6E1DA",
@@ -1706,7 +1706,7 @@ public enum BuiltInThemes {
         miasma, matteBlack, solitude, lastHorizon,
         blackout,
         meridian,
-        windshieldDark, windshieldLight, claude, claudius,
+        windshieldDark, windshieldLight, clay, claudius,
         sidewatch, porcelain,
         carbon, synthwave,
         oneDark, dracula, tokyoNight, catppuccin, rosePine, kanagawa, everforestDark, nord, gruvbox, ayu,

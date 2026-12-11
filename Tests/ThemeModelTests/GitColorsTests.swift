@@ -45,7 +45,7 @@ final class GitColorsTests: XCTestCase {
         XCTAssertEqual(bare(accent: "#61AFEF").resolvedGitModified, "#61AFEF", "One Dark's blue")
         XCTAssertEqual(bare(accent: "#3DE86A").resolvedGitModified, "#1B81A8", "Neon's green reads as added")
         XCTAssertEqual(bare(accent: "#FF3B5C").resolvedGitModified, "#1B81A8", "a red accent reads as deleted")
-        XCTAssertEqual(bare(accent: "#D97757").resolvedGitModified, "#1B81A8", "Claude's coral reads as deleted")
+        XCTAssertEqual(bare(accent: "#D97757").resolvedGitModified, "#1B81A8", "Clay's coral reads as deleted")
         XCTAssertEqual(bare(accent: "#FF3B5C", appearance: "light").resolvedGitModified, "#2090D3", "a light palette's blue")
         XCTAssertEqual(bare(accent: "#FE8019").resolvedGitModified, "#FE8019", "Gruvbox's orange stands far enough from the red")
         var own = bare(accent: "#3DE86A"); own.gitModified = "#E2C08D"
