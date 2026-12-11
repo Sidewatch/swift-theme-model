@@ -562,7 +562,8 @@ public enum BuiltInThemes {
     )
 
     /// Claudius — the neutral dark of Anthropic's Claude desktop app, sampled from the app and brought to sRGB:
-    /// its page, its lighter sidebar, the grey of its selected rows and the blue of its switches as the accent.
+    /// its page, its lighter sidebar, the grey of its selected rows, and the clay of its send button as the accent
+    /// (folders, switches, the active tab); a modified file is amber, so no blue sits in the chrome.
     /// Its main button is the app's near-white one, not the accent. The app shows no highlighted code, so the
     /// syntax colours are designed here from the accents it does show: the clay of its mark for keywords, its
     /// link cyan for types, its amber for strings, its switch blue for functions.
@@ -572,7 +573,7 @@ public enum BuiltInThemes {
         name: "Claudius", appearance: "dark",
         background: "#191919", foreground: "#F4F4F4", cursor: "#F4F4F4", selection: "#3A3A3C",
         comment: "#909090", string: "#E9C46A", keyword: "#E8825F", type: "#45B9D6", number: "#E27FA9",
-        function: "#6EAEF7", variable: "#F4F4F4", property: "#9DBBD6", accent: "#2082F0",
+        function: "#6EAEF7", variable: "#F4F4F4", property: "#9DBBD6", accent: "#D97757",
         sidebarBackground: "#242426", sidebarText: "#D7D7D8", tabBarBackground: "#141414",
         tabText: "#909090", tabActiveText: "#FFFFFF", border: "#2A2A2A",
         gutterBackground: "#191919", gutterText: "#666666", gutterActiveText: "#D7D7D7",
@@ -582,7 +583,7 @@ public enum BuiltInThemes {
         ansiBrightYellow: "#FFD550", ansiBrightBlue: "#5AA5F7", ansiBrightMagenta: "#EB8DBB", ansiBrightCyan: "#45C4DE",
         ansiBrightWhite: "#FFFFFF", selectionText: "#F4F4F4", identifier: "#E4E6EA",
         indentGuide: "#2D2D2D", activeIndentGuide: "#696969",
-        gitAdded: "#3DB554", gitModified: "#2082F0", gitDeleted: "#F24F4A",
+        gitAdded: "#3DB554", gitModified: "#D9A54A", gitDeleted: "#F24F4A",
         buttonBackground: "#EFEFEF", buttonForeground: "#242424",
         secondaryButtonBackground: "#494949", secondaryButtonForeground: "#F4F4F4",
         paneDivider: "#FFFFFF1F", sidebarSelection: "#3A3A3C"

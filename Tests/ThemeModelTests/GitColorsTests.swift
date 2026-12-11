@@ -114,11 +114,18 @@ final class GitColorsTests: XCTestCase {
     }
 
     /// Every other built-in writes out what a palette with none derives, so its colours are what the app
-    /// draws for a saved palette without them.
+    /// draws for a saved palette without them; but Claudius, whose clay accent is too near the delete red to
+    /// mark a modified file, and whose derived fallback is a blue its chrome deliberately leaves out: its
+    /// modified files are amber, chosen for it.
     func testTheOtherBuiltInsWriteOutTheDerivedGitColours() {
         let published = Set(authorsColours.map(\.0.name))
-        let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 17)
+        let chosen: Set<String> = ["Claudius"]
+        let others = BuiltInThemes.all.filter { !published.contains($0.name) && !chosen.contains($0.name) }
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 17 - chosen.count)
+        XCTAssertEqual(
+            [BuiltInThemes.claudius.gitAdded, BuiltInThemes.claudius.gitModified, BuiltInThemes.claudius.gitDeleted],
+            [BuiltInThemes.claudius.resolvedGitAdded, "#D9A54A", BuiltInThemes.claudius.resolvedGitDeleted])
+        XCTAssertNotEqual(BuiltInThemes.claudius.derivedGitModified, BuiltInThemes.claudius.accent, "the clay is not the modified colour")
         for theme in others {
             var bare = theme
             bare.gitAdded = nil; bare.gitModified = nil; bare.gitDeleted = nil
