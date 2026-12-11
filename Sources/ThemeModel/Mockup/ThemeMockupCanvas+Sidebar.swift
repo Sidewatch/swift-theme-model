@@ -67,10 +67,10 @@ extension ThemeMockupCanvas {
         fill(.border, "section divider", CGRect(x: side.minX, y: top, width: side.width - 1, height: 1))
         label(.comment, "sidebar heading", "CHANGES", x: left, baseline: top + 19, size: 9.5, weight: .semibold)
         fill(.accent, "switch", CGRect(x: right - 22, y: top + 9, width: 22, height: 12), radius: 6)
-        // The knob is whatever reads on the accent, as the app's switch decides it.
+        // The knob is white unless white is lost on the accent, as the app's switch decides it.
         fixed(
-            "window-buttons", "switch knob", CGRect(x: right - 11, y: top + 10, width: 10, height: 10), hex: palette.onAccent.hex,
-            opacity: palette.onAccent.opacity, key: .accent, ellipse: true)
+            "window-buttons", "switch knob", CGRect(x: right - 11, y: top + 10, width: 10, height: 10), hex: palette.switchKnob.hex,
+            opacity: palette.switchKnob.opacity, key: .accent, ellipse: true)
         let field = CGRect(x: left, y: top + 30, width: right - left, height: 38)
         fill(.background, "message field", field, radius: 4)
         outline(.border, "message field edge", field, radius: 4)

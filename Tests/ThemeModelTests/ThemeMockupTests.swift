@@ -136,7 +136,8 @@ final class ThemeMockupTests: XCTestCase {
         XCTAssertEqual(parts("selected row", in: bareScene).first?.hex, palette.selection)
         XCTAssertEqual(parts("selected file name", in: bareScene).first?.hex, palette.sidebarText)
 
-        // The switch's knob: a soft black on a light accent, white on any other, and a pointer on it means the accent.
+        // The switch's knob: a soft black where white is lost on the accent, white on any other (a mid blue
+        // among them), and a pointer on it means the accent.
         func knob(accent: String) throws -> ThemeMockupElement {
             var changed = palette
             changed.accent = accent
@@ -146,6 +147,8 @@ final class ThemeMockupTests: XCTestCase {
         XCTAssertEqual([onLight.hex, "\(onLight.opacity)"], ["#000000", "0.85"])
         let onDeep = try knob(accent: "#3B9EFF")
         XCTAssertEqual([onDeep.hex, "\(onDeep.opacity)"], ["#FFFFFF", "1.0"])
+        let onMid = try knob(accent: "#61AFEF")
+        XCTAssertEqual([onMid.hex, "\(onMid.opacity)"], ["#FFFFFF", "1.0"])
         XCTAssertEqual(onLight.key, .accent)
 
         // The message field: the page colour and nothing washed over it, inside a border line.

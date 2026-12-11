@@ -30,19 +30,15 @@ extension ThemePalette {
     /// out, a selected row keeps every colour it had, and no one colour stands for those.
     public var resolvedSidebarSelectionText: String { sidebarSelectionText ?? sidebarText }
 
-    /// What is drawn ON the accent (a switch's knob, a selected segment's title): a soft black over a light
-    /// accent, white over any other. The app's controls decide the same way, by the accent's luma.
-    public var onAccent: (hex: String, opacity: Double) {
-        guard let luma = Self.luma(accent), luma > Self.lightAccentLuma else { return ("#FFFFFF", 1) }
+    /// A switch's knob over the accent: white, as a switch's knob is, unless white reads under
+    /// ``knobContrastFloor`` there (a lime, a mint, a pale pink), where it is a soft black. A knob is a shape
+    /// and reads at far less contrast than text, so a mid blue keeps a white one. The app's switch decides
+    /// the same way.
+    public var switchKnob: (hex: String, opacity: Double) {
+        guard let ratio = ContrastRatio.between("#FFFFFF", accent), ratio < Self.knobContrastFloor else { return ("#FFFFFF", 1) }
         return ("#000000", 0.85)
     }
 
-    /// The luma past which an accent counts as light.
-    static let lightAccentLuma = 0.6
-
-    /// The luma of a `#RRGGBB` colour, on its channels as written; nil for anything else.
-    static func luma(_ hex: String) -> Double? {
-        guard let rgb = channels(hex) else { return nil }
-        return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255
-    }
+    /// The least a white knob may read against the accent, as a WCAG contrast ratio.
+    static let knobContrastFloor = 2.0
 }

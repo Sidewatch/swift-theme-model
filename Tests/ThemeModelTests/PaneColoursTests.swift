@@ -95,19 +95,40 @@ final class PaneColoursTests: XCTestCase {
         XCTAssertNotNil(ThemeFile.adding(.sidebarSelectionText, hex: bare().resolvedSidebarSelectionText, to: file))
     }
 
-    /// What is drawn on the accent: a soft black past a luma of 0.6, white up to it and for anything unreadable.
-    func testWhatReadsOnTheAccent() {
-        func onAccent(_ accent: String) -> String {
+    /// A switch's knob over the accent: white down to 2 to 1 against it, a soft black under that, and white for
+    /// anything unreadable.
+    func testTheSwitchKnobIsWhiteUnlessWhiteIsLostOnTheAccent() {
+        func knob(_ accent: String) -> String {
             var palette = bare()
             palette.accent = accent
-            return "\(palette.onAccent.hex) \(palette.onAccent.opacity)"
+            return "\(palette.switchKnob.hex) \(palette.switchKnob.opacity)"
         }
-        XCTAssertEqual(onAccent("#CCFF00"), "#000000 0.85")
-        XCTAssertEqual(onAccent("#3B9EFF"), "#FFFFFF 1.0")
-        XCTAssertEqual(onAccent("#999999"), "#FFFFFF 1.0", "a luma of exactly 0.6 is not past it")
-        XCTAssertEqual(onAccent("#9A9A9A"), "#000000 0.85")
-        XCTAssertEqual(onAccent("#0000FF"), "#FFFFFF 1.0", "blue weighs little")
-        XCTAssertEqual(onAccent("#00FF00"), "#000000 0.85", "green weighs most")
-        XCTAssertEqual(onAccent("nonsense"), "#FFFFFF 1.0")
+        XCTAssertEqual(knob("#CCFF00"), "#000000 0.85", "a lime: white reads at 1.2 to 1")
+        XCTAssertEqual(knob("#FFAFC5"), "#000000 0.85", "a pale pink: 1.7 to 1")
+        XCTAssertEqual(knob("#3B9EFF"), "#FFFFFF 1.0")
+        XCTAssertEqual(knob("#61AFEF"), "#FFFFFF 1.0", "a mid blue keeps the white knob a switch has: 2.4 to 1")
+        XCTAssertEqual(knob("#B7B7B7"), "#FFFFFF 1.0", "2.01 to 1 is not under the floor")
+        XCTAssertEqual(knob("#B8B8B8"), "#000000 0.85", "1.98 to 1 is")
+        XCTAssertEqual(knob("#0000FF"), "#FFFFFF 1.0")
+        XCTAssertEqual(knob("#FFFFFF"), "#000000 0.85")
+        XCTAssertEqual(knob("nonsense"), "#FFFFFF 1.0")
+    }
+
+    /// Over the built-ins: a white knob reads at 2 to 1 or better on its accent, and the dark ones are the
+    /// themes whose accent is a lime, a mint, a gold or a pale pink. A new accent that moves a theme across
+    /// the floor shows here.
+    func testEveryBuiltInsKnobReadsOnItsAccent() throws {
+        var dark: [String] = []
+        for palette in BuiltInThemes.all {
+            let white = try XCTUnwrap(ContrastRatio.between("#FFFFFF", palette.accent), palette.name)
+            if palette.switchKnob.hex == "#000000" {
+                dark.append(palette.name)
+                XCTAssertLessThan(white, 2, palette.name)
+            } else {
+                XCTAssertGreaterThanOrEqual(white, 2, palette.name)
+            }
+        }
+        XCTAssertEqual(dark.sorted(), ["Beacon", "Blackout", "Houston", "Meridian", "Neon", "Orchid", "Poimandres", "Sakura"])
+        XCTAssertEqual(BuiltInThemes.all.first { $0.name == "One Dark" }?.switchKnob.hex, "#FFFFFF")
     }
 }
