@@ -38,9 +38,9 @@ final class ThemeMockupCanvasView: NSView {
     private let text = ThemeMockupTextCache()
     private var colours: [String: CGColor] = [:]
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
-    override var isOpaque: Bool { true }
+    nonisolated override var isOpaque: Bool { true }
 
     /// A point of the view as a point of the scene, and back.
     func scenePoint(_ point: CGPoint) -> CGPoint { CGPoint(x: (point.x - inset) / scale, y: point.y / scale) }

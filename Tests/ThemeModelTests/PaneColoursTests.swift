@@ -135,7 +135,7 @@ final class PaneColoursTests: XCTestCase {
         }
         XCTAssertEqual(
             dark.sorted(),
-            ["Beacon", "Blackout", "Cyberware", "Gelato", "Houston", "Meridian", "Neon", "Orchid", "Poimandres", "Sakura", "Sonar"])
+            ["Beacon", "Blackout", "Gelato", "Houston", "Meridian", "Neon", "Orchid", "Poimandres", "Sakura"])
         XCTAssertEqual(BuiltInThemes.all.first { $0.name == "One Dark" }?.switchKnob.hex, "#FFFFFF")
     }
 }
