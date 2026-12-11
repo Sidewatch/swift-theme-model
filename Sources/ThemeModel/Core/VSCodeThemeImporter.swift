@@ -32,6 +32,8 @@ public enum VSCodeThemeImporter {
         let tokens = VSCodeTokenRules(tokenColors: json["tokenColors"] as? [[String: Any]] ?? [], background: bg)
         let fg = ui.hex("editor.foreground", "#D4D4D4")
         let keyword = tokens.color(for: ["keyword", "storage"], fallback: "#C586C0")
+        let sidebarBg = ui.hex("sideBar.background", bg)
+        let listRow = listSelection(ui, sidebar: sidebarBg)
         return ThemePalette(
             name: (json["name"] as? String) ?? fallbackName,
             appearance: appearance(declared: json["type"] as? String, background: bg),
@@ -50,7 +52,7 @@ public enum VSCodeThemeImporter {
                 for: ["variable.other.property", "support.variable", "meta.object-literal.key"],
                 fallback: tokens.color(for: ["variable"], fallback: fg)),
             accent: keyword,
-            sidebarBackground: ui.hex("sideBar.background", bg),
+            sidebarBackground: sidebarBg,
             sidebarText: ui.hex("sideBar.foreground", fg),
             tabBarBackground: ui.hex("editorGroupHeader.tabsBackground", bg),
             tabText: ui.hex("tab.inactiveForeground", fg),
@@ -86,7 +88,25 @@ public enum VSCodeThemeImporter {
             buttonBackground: ui.firstHex("button.background"),
             buttonForeground: ui.hex("button.foreground", over: ui.firstHex("button.background") ?? bg),
             secondaryButtonBackground: ui.firstHex("button.secondaryBackground"),
-            secondaryButtonForeground: ui.hex("button.secondaryForeground", over: ui.firstHex("button.secondaryBackground") ?? bg))
+            secondaryButtonForeground: ui.hex("button.secondaryForeground", over: ui.firstHex("button.secondaryBackground") ?? bg),
+            // The lines VS Code draws between its panes, the sidebar's edge toward the editor first. A theme
+            // that names none leaves the line to the palette.
+            paneDivider: ui.firstHex("sideBar.border", "editorGroup.border", "panel.border"),
+            sidebarSelection: listRow?.fill,
+            sidebarSelectionText: listRow?.text)
+    }
+
+    /// VS Code's own default for `list.activeSelectionForeground`, in its dark and its light themes alike.
+    static let listSelectionTextDefault = "#FFFFFF"
+
+    /// A selected row of the sidebar as VS Code draws one in a list that has the keyboard: its fill
+    /// (`list.activeSelectionBackground`, an alpha laid over the sidebar) and the text on it
+    /// (`list.activeSelectionForeground`, an alpha laid over that fill; white where the theme names the fill
+    /// and no text, since that is what VS Code then draws). The two travel together: a theme that names no
+    /// fill gives neither, a text colour chosen for a row this palette does not paint being no use on another.
+    static func listSelection(_ ui: VSCodeUIColors, sidebar: String) -> (fill: String, text: String)? {
+        guard let fill = ui.hex("list.activeSelectionBackground", over: sidebar) else { return nil }
+        return (fill, ui.hex("list.activeSelectionForeground", over: fill) ?? listSelectionTextDefault)
     }
 
     /// "light" or "dark". Many theme JSONs omit `type` (it lives in the extension manifest), so
