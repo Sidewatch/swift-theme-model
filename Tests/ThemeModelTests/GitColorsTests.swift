@@ -44,7 +44,7 @@ final class GitColorsTests: XCTestCase {
     func testTheDerivedModifiedColourStaysApartFromAddedAndDeleted() {
         XCTAssertEqual(bare(accent: "#61AFEF").resolvedGitModified, "#61AFEF", "One Dark's blue")
         XCTAssertEqual(bare(accent: "#3DE86A").resolvedGitModified, "#1B81A8", "Neon's green reads as added")
-        XCTAssertEqual(bare(accent: "#FF3B5C").resolvedGitModified, "#1B81A8", "Redline's red reads as deleted")
+        XCTAssertEqual(bare(accent: "#FF3B5C").resolvedGitModified, "#1B81A8", "a red accent reads as deleted")
         XCTAssertEqual(bare(accent: "#D97757").resolvedGitModified, "#1B81A8", "Claude's coral reads as deleted")
         XCTAssertEqual(bare(accent: "#FF3B5C", appearance: "light").resolvedGitModified, "#2090D3", "a light palette's blue")
         XCTAssertEqual(bare(accent: "#FE8019").resolvedGitModified, "#FE8019", "Gruvbox's orange stands far enough from the red")
@@ -78,10 +78,10 @@ final class GitColorsTests: XCTestCase {
     }
 
     /// The colours each published theme's own VS Code file gives, as written there (an alpha included): its
-    /// file-name colour, else its change bar. Monokai, Solarized and VS Code Dark+ and Light+ set neither; One Dark
-    /// keeps its blue over One Dark Pro's khaki-gold. Four are the authors' colour with the file-name alpha dropped
+    /// file-name colour, else its change bar. Monokai and VS Code Dark+ and Light+ set neither; One Dark
+    /// keeps its blue over One Dark Pro's khaki-gold. Two are the authors' colour with the file-name alpha dropped
     /// or, for Tokyo Night's deleted, their diff red: a diff's whole lines wear these, and the file-name colour read
-    /// under 3 to 1 as a line (both Everforests' three at a0, Night Owl's deleted at 90, Tokyo Night's #914c54).
+    /// under 3 to 1 as a line (Everforest Dark's three at a0, Tokyo Night's #914c54).
     private var authorsColours: [(ThemePalette, String, String, String)] {
         [
             (BuiltInThemes.aura, "#61ffca", "#ffca85", "#ff6767"),
@@ -90,20 +90,15 @@ final class GitColorsTests: XCTestCase {
             (BuiltInThemes.catppuccinLatte, "#40a02b", "#df8e1d", "#d20f39"),
             (BuiltInThemes.dracula, "#50FA7B80", "#8BE9FD", "#FF5555"),
             (BuiltInThemes.everforestDark, "#a7c080", "#7fbbb3", "#e67e80"),
-            (BuiltInThemes.everforestLight, "#8da101", "#3a94c5", "#f85552"),
             (BuiltInThemes.flexokiDark, "#879A39", "#3AA99F", "#D14D41"),
-            (BuiltInThemes.flexokiLight, "#66800B", "#24837B", "#AF3029"),
             (BuiltInThemes.githubDark, "#3fb950", "#d29922", "#f85149"),
             (BuiltInThemes.githubLight, "#1a7f37", "#9a6700", "#cf222e"),
             (BuiltInThemes.houston, "#4bf3c8", "#ffd493", "#f4587e"),
-            (BuiltInThemes.nightOwl, "#9CCC65", "#a2bffc", "#EF5350"),
             (BuiltInThemes.nord, "#a3be8c", "#ebcb8b", "#bf616a"),
             (BuiltInThemes.poimandres, "#5fb3a1", "#ADD7FF", "#d0679d"),
             (BuiltInThemes.rosePine, "#9ccfd8", "#ebbcba", "#908caa"),
-            (BuiltInThemes.rosePineDawn, "#56949f", "#d7827e", "#797593"),
             (BuiltInThemes.tokyoNight, "#449dab", "#6183bb", "#db4b4b"),
             (BuiltInThemes.tokyoNightLight, "#166775", "#2959aa", "#914c54"),
-            (BuiltInThemes.vesper, "#99FFE4", "#FFC799", "#FF8080"),
             (BuiltInThemes.vitesseDark, "#4d9375", "#6394bf", "#cb7676"),
             (BuiltInThemes.vitesseLight, "#1e754f", "#296aa3", "#ab5959"),
         ]
@@ -111,7 +106,7 @@ final class GitColorsTests: XCTestCase {
 
     /// A published theme wears its authors' git colours, laid over its own page.
     func testPublishedBuiltInsWearTheirAuthorsGitColours() {
-        XCTAssertEqual(authorsColours.count, 22)
+        XCTAssertEqual(authorsColours.count, 17)
         for (theme, added, modified, deleted) in authorsColours {
             let laid = [added, modified, deleted].map { VSCodeThemeImporter.hex6($0, over: theme.background)?.uppercased() }
             XCTAssertEqual([theme.gitAdded, theme.gitModified, theme.gitDeleted], laid, theme.name)
@@ -123,7 +118,7 @@ final class GitColorsTests: XCTestCase {
     func testTheOtherBuiltInsWriteOutTheDerivedGitColours() {
         let published = Set(authorsColours.map(\.0.name))
         let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 22)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 17)
         for theme in others {
             var bare = theme
             bare.gitAdded = nil; bare.gitModified = nil; bare.gitDeleted = nil
@@ -132,8 +127,6 @@ final class GitColorsTests: XCTestCase {
                 [bare.resolvedGitAdded, bare.resolvedGitModified, bare.resolvedGitDeleted], theme.name)
         }
         XCTAssertEqual(BuiltInThemes.oneDark.gitModified, "#61AFEF", "One Dark keeps its blue")
-        let redline = BuiltInThemes.all.first { $0.name == "Redline" }
-        XCTAssertEqual(redline?.gitModified, "#1B81A8", "Redline's red accent read as deleted")
     }
 
     /// On every built-in the three colours stay apart: never one that reads as another at a glance.

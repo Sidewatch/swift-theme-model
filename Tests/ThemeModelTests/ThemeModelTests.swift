@@ -141,11 +141,10 @@ final class ThemeModelTests: XCTestCase {
     }
 
     /// The Omarchy ports carry a real 16-colour terminal palette, as Omarchy's own terminals do, not
-    /// one colour sixteen times (Osaka Jade's red is FF5345, its bright white F7E8B2).
+    /// one colour sixteen times (Miasma's red is 685742, its bright white C2C2B0).
     func testOmarchyPortsHaveRealTerminalColours() {
         let ports = [
-            BuiltInThemes.osakaJade, BuiltInThemes.miasma, BuiltInThemes.retro82, BuiltInThemes.hackerman,
-            BuiltInThemes.matteBlack, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
+            BuiltInThemes.miasma, BuiltInThemes.matteBlack, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
         ]
         for p in ports {
             let ansi = [
@@ -157,8 +156,8 @@ final class ThemeModelTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(Set(ansi).count, 5, "\(p.name) has a one-colour terminal")
             XCTAssertEqual(ansi.first, p.background.uppercased(), "\(p.name): ANSI black is the page, as Omarchy maps it")
         }
-        XCTAssertEqual(BuiltInThemes.osakaJade.ansiRed?.uppercased(), "#FF5345")
-        XCTAssertEqual(BuiltInThemes.osakaJade.ansiBrightWhite?.uppercased(), "#F7E8B2")
+        XCTAssertEqual(BuiltInThemes.miasma.ansiRed?.uppercased(), "#685742")
+        XCTAssertEqual(BuiltInThemes.miasma.ansiBrightWhite?.uppercased(), "#C2C2B0")
     }
 
     func testAppearanceDetection() throws {
@@ -434,7 +433,7 @@ final class ThemeModelTests: XCTestCase {
 
     /// A stored theme that DOES carry ANSI fields round-trips them.
     func testPaletteANSIRoundTrips() throws {
-        var p = withoutOptionalColours(BuiltInThemes.solarizedLight)
+        var p = withoutOptionalColours(BuiltInThemes.githubLight)
         p.ansiRed = "#DC322F"
         let decoded = try JSONDecoder().decode(
             ThemePalette.self, from: try JSONEncoder().encode(p))
@@ -449,7 +448,7 @@ final class ThemeModelTests: XCTestCase {
         XCTAssertEqual(BuiltInThemes.monokai.name, "Monokai")
         XCTAssertTrue(BuiltInThemes.monokai.isDark)
         XCTAssertTrue(isHex(BuiltInThemes.monokai.background))
-        XCTAssertFalse(BuiltInThemes.solarizedLight.isDark)
+        XCTAssertFalse(BuiltInThemes.githubLight.isDark)
     }
 
     // MARK: - Colour math helpers (WCAG 2.1 + an achromaticity proxy)
@@ -552,8 +551,8 @@ final class ThemeModelTests: XCTestCase {
         print("closest built-in pair: \(closest.a) vs \(closest.b) ΔE \(String(format: "%.1f", closest.d))")
     }
 
-    /// Every built-in paints code in more than one colour. Four Omarchy ports (Miasma, Retro 82,
-    /// Hackerman, Matte Black) shipped with all eight syntax roles equal to the foreground —
+    /// Every built-in paints code in more than one colour. Two Omarchy ports (Miasma, Matte Black)
+    /// shipped with all eight syntax roles equal to the foreground —
     /// their ANSI sets are one colour and "syntax derived from the ANSI set" made every token
     /// the foreground — so a Swift file under them read as plain text and the app's
     /// colour-trusting paths (comment folds, the minimap fill) had nothing to go on. The rule:
@@ -566,12 +565,29 @@ final class ThemeModelTests: XCTestCase {
         }
     }
 
-    /// The five neutral Omarchy ports carry their source's syntax hues (not a ramp in one key), and
-    /// every role reads on the page: 4.5:1 for code, 3:1 for comments. Retro 82 and Hackerman are
-    /// CRT looks and keep their one-key ramps on purpose.
+    /// Selected text reads on its selection, in the editor and on a selected row of the sidebar: 3:1 or more.
+    /// A palette whose selection text is the selection's own colour shows a selection as a blank bar.
+    func testSelectedTextReadsOnItsSelectionInEveryBuiltIn() {
+        for t in BuiltInThemes.all {
+            XCTAssertGreaterThanOrEqual(contrast(t.selectionText ?? t.foreground, t.selection), 3, "\(t.name): selected text")
+            XCTAssertGreaterThanOrEqual(contrast(t.sidebarText, t.sidebarSelection ?? t.selection), 3, "\(t.name): a selected sidebar row")
+        }
+    }
+
+    /// Every built-in's terminal has colours to tell apart: eight or more among its sixteen, never one colour
+    /// sixteen times.
+    func testEveryBuiltInHasATerminalPaletteOfMoreThanOneColour() {
+        for t in BuiltInThemes.all {
+            let colours = Set(t.resolvedANSI.indexed.map { $0.uppercased() })
+            XCTAssertGreaterThanOrEqual(colours.count, 8, "\(t.name) has \(colours.count) terminal colour(s)")
+        }
+    }
+
+    /// The four neutral Omarchy ports carry their source's syntax hues (not a ramp in one key), and
+    /// every role reads on the page: 4.5:1 for code, 3:1 for comments.
     func testNeutralOmarchyPortsPaintSyntaxInTheirSourceHues() {
         let themes = [
-            BuiltInThemes.matteBlack, BuiltInThemes.osakaJade, BuiltInThemes.miasma, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
+            BuiltInThemes.matteBlack, BuiltInThemes.miasma, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
         ]
         for t in themes {
             let roles = [t.string, t.keyword, t.type, t.number, t.function, t.variable, t.property]
@@ -605,29 +621,25 @@ final class ThemeModelTests: XCTestCase {
         // distinct (near-duplicates under ~12 mean CIE76 ΔE are hard to tell apart in use and are
         // not kept). Omarchy themes already covered here under their own names keep ours;
         // Ristretto is left out because the name belongs to a commercial Monokai Pro variant.
-        XCTAssertEqual(BuiltInThemes.all.count, 62)
+        XCTAssertEqual(BuiltInThemes.all.count, 47)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 45)  // … + six published themes; Claude Code removed (Claude stays)
+        XCTAssertEqual(dark.count, 35)  // Claudius in; eleven taken out for harsh or weak contrast, or as look-alikes
         // The point of the light additions: daylight work needs real options.
-        XCTAssertEqual(light.count, 17)  // … + Vitesse Light, + Tokyo Night Light
+        XCTAssertEqual(light.count, 12)  // five taken out on the same grounds
         XCTAssertEqual(
             light.map(\.name).sorted(),
             [
-                "Catppuccin Latte", "Everforest Light", "Flexoki Light", "Foundry Light", "Frost",
-                "GitHub Light", "Gruvbox Light", "Lilac", "Notion", "Peony", "Porcelain",
-                "Rosé Pine Dawn", "Solarized Light", "Tokyo Night Light", "VS Code Light+", "Vitesse Light", "Windshield Light",
+                "Catppuccin Latte", "Foundry Light", "Frost", "GitHub Light", "Gruvbox Light", "Lilac", "Peony", "Porcelain",
+                "Tokyo Night Light", "VS Code Light+", "Vitesse Light", "Windshield Light",
             ])
     }
 
-    /// The four modern additions are held to the Windshield contrast floors, since
+    /// The two modern additions are held to the Windshield contrast floors, since
     /// unlike the ports they are ours to design: no upstream to be faithful to, so
     /// there is no excuse for a tier that fails to clear 4.5:1.
     func testModernThemeContrastFloors() {
-        let moderns = [
-            BuiltInThemes.notion, BuiltInThemes.sidewatch,
-            BuiltInThemes.graphite, BuiltInThemes.porcelain,
-        ]
+        let moderns = [BuiltInThemes.sidewatch, BuiltInThemes.porcelain]
         for t in moderns {
             for (role, hex) in syntaxRoles(t) {
                 XCTAssertGreaterThanOrEqual(
@@ -656,7 +668,7 @@ final class ThemeModelTests: XCTestCase {
     /// On a light background "bright" must mean *more contrast*, not more luminance —
     /// the same trap ``testWindshieldLightBrightsAreDarkerThanTheirNormals`` guards.
     func testModernLightBrightsAreDarkerThanTheirNormals() {
-        for t in [BuiltInThemes.notion, BuiltInThemes.porcelain] {
+        for t in [BuiltInThemes.porcelain] {
             let a = t.resolvedANSI
             for (normal, bright, slot) in [
                 (a.red, a.brightRed, "red"), (a.green, a.brightGreen, "green"),
@@ -794,22 +806,20 @@ final class ThemeModelTests: XCTestCase {
     private var authorsGuides: [(ThemePalette, String)] {
         [
             (BuiltInThemes.monokai, "#464741"), (BuiltInThemes.oneDark, "#3b4048"), (BuiltInThemes.githubDark, "#e6edf31f"),
-            (BuiltInThemes.githubLight, "#1f23281f"), (BuiltInThemes.solarizedDark, "#93A1A180"),
-            (BuiltInThemes.solarizedLight, "#586E7580"), (BuiltInThemes.dracula, "#FFFFFF1A"), (BuiltInThemes.nord, "#434c5eb3"),
+            (BuiltInThemes.githubLight, "#1f23281f"),
+            (BuiltInThemes.dracula, "#FFFFFF1A"), (BuiltInThemes.nord, "#434c5eb3"),
             (BuiltInThemes.tokyoNight, "#232433"), (BuiltInThemes.tokyoNightLight, "#d0d4e3"), (BuiltInThemes.catppuccin, "#45475a"),
             (BuiltInThemes.catppuccinLatte, "#bcc0cc"), (BuiltInThemes.ayu, "#6c738033"), (BuiltInThemes.rosePine, "#6e6a8666"),
-            (BuiltInThemes.rosePineDawn, "#6e6a8626"), (BuiltInThemes.everforestDark, "#9aa79d20"),
-            (BuiltInThemes.everforestLight, "#87968620"), (BuiltInThemes.nightOwl, "#5e81ce52"),
+            (BuiltInThemes.everforestDark, "#9aa79d20"),
             (BuiltInThemes.vscodeDarkPlus, "#e3e4e229"), (BuiltInThemes.vscodeLightPlus, "#33333333"),
             (BuiltInThemes.poimandres, "#303340"), (BuiltInThemes.vitesseDark, "#ffffff15"), (BuiltInThemes.vitesseLight, "#00000015"),
             (BuiltInThemes.houston, "#343841"), (BuiltInThemes.aura, "#2d2d2d"), (BuiltInThemes.flexokiDark, "#343331"),
-            (BuiltInThemes.flexokiLight, "#DAD8CE"),
         ]
     }
 
     /// A published theme wears its authors' guide colour, laid over its own page.
     func testPublishedBuiltInsWearTheirAuthorsGuideColour() {
-        XCTAssertEqual(authorsGuides.count, 27)
+        XCTAssertEqual(authorsGuides.count, 21)
         for (theme, written) in authorsGuides {
             let laid = VSCodeThemeImporter.hex6(written, over: theme.background)?.uppercased()
             XCTAssertEqual(theme.indentGuide, laid, theme.name)
@@ -821,7 +831,7 @@ final class ThemeModelTests: XCTestCase {
     func testTheOtherBuiltInsWriteOutTheDerivedGuide() {
         let published = Set(authorsGuides.map(\.0.name))
         let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 27)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 21)
         for theme in others {
             XCTAssertEqual(
                 theme.indentGuide, ThemePalette.blendHex(theme.background, toward: theme.foreground, fraction: 0.09), "\(theme.name)")
@@ -832,10 +842,10 @@ final class ThemeModelTests: XCTestCase {
     private var authorsActiveGuides: [(ThemePalette, String)] {
         [
             (BuiltInThemes.monokai, "#767771"), (BuiltInThemes.oneDark, "#c8c8c859"), (BuiltInThemes.githubDark, "#e6edf33d"),
-            (BuiltInThemes.solarizedDark, "#C3E1E180"), (BuiltInThemes.solarizedLight, "#081E2580"), (BuiltInThemes.dracula, "#FFFFFF45"),
+            (BuiltInThemes.dracula, "#FFFFFF45"),
             (BuiltInThemes.nord, "#4c566a"), (BuiltInThemes.tokyoNight, "#363b54"), (BuiltInThemes.catppuccin, "#585b70"),
-            (BuiltInThemes.ayu, "#6c738080"), (BuiltInThemes.rosePine, "#6e6a86"), (BuiltInThemes.rosePineDawn, "#9893a5"),
-            (BuiltInThemes.everforestDark, "#9aa79d50"), (BuiltInThemes.everforestLight, "#87968650"), (BuiltInThemes.nightOwl, "#7E97AC"),
+            (BuiltInThemes.ayu, "#6c738080"), (BuiltInThemes.rosePine, "#6e6a86"),
+            (BuiltInThemes.everforestDark, "#9aa79d50"),
             (BuiltInThemes.catppuccinLatte, "#acb0be"), (BuiltInThemes.githubLight, "#1f23283d"), (BuiltInThemes.vscodeDarkPlus, "#707070"),
             (BuiltInThemes.vscodeLightPlus, "#939393"), (BuiltInThemes.poimandres, "#e3e4e229"), (BuiltInThemes.vitesseDark, "#ffffff30"),
             (BuiltInThemes.vitesseLight, "#00000030"), (BuiltInThemes.tokyoNightLight, "#bdc1cf"), (BuiltInThemes.houston, "#858b98"),
@@ -845,7 +855,7 @@ final class ThemeModelTests: XCTestCase {
 
     /// A published theme's active guide is its authors' colour, laid over its page.
     func testThePublishedBuiltInsWearTheirAuthorsActiveGuide() {
-        XCTAssertEqual(authorsActiveGuides.count, 25)
+        XCTAssertEqual(authorsActiveGuides.count, 20)
         for (theme, written) in authorsActiveGuides {
             let laid = VSCodeThemeImporter.hex6(written, over: theme.background)?.uppercased()
             XCTAssertEqual(theme.activeIndentGuide, laid, theme.name)
@@ -856,7 +866,7 @@ final class ThemeModelTests: XCTestCase {
     func testTheOtherBuiltInsWriteOutTheDerivedActiveGuide() {
         let published = Set(authorsActiveGuides.map(\.0.name))
         let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 25)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 20)
         for theme in others {
             XCTAssertEqual(
                 theme.activeIndentGuide, ThemePalette.blendHex(theme.resolvedIndentGuide, toward: theme.foreground, fraction: 0.3),
@@ -912,7 +922,9 @@ final class ThemeModelTests: XCTestCase {
     /// coloured slot, normal and bright, reads at 4.5:1 or more on the theme's background, and no two
     /// of the six normal hues are the same colour.
     func testDesignedTerminalColoursAreLegibleAndDistinct() {
-        let designed = ["Blackout", "Redline", "Ultraviolet", "Carbon", "Synthwave", "Neon", "Foundry", "Frost", "Foundry Light"]
+        let designed = [
+            "Blackout", "Carbon", "Synthwave", "Neon", "Foundry", "Frost", "Foundry Light", "Claudius",
+        ]
         for name in designed {
             let t = try! XCTUnwrap(BuiltInThemes.all.first { $0.name == name })
             let a = t.resolvedANSI.indexed

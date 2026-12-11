@@ -72,23 +72,16 @@ final class ButtonColorsTests: XCTestCase {
             (BuiltInThemes.catppuccinLatte, "#8839ef", "#dce0e8"),
             (BuiltInThemes.dracula, "#44475A", "#F8F8F2"),
             (BuiltInThemes.everforestDark, "#a7c080", "#2d353b"),
-            (BuiltInThemes.everforestLight, "#93b259", "#fdf6e3"),
             (BuiltInThemes.flexokiDark, "#3AA99F", "#100F0F"),
-            (BuiltInThemes.flexokiLight, "#24837B", "#FFFCF0"),
             (BuiltInThemes.githubDark, "#238636", "#ffffff"),
             (BuiltInThemes.githubLight, "#1f883d", "#ffffff"),
             (BuiltInThemes.houston, "#4bf3c8", "#17191e"),
             (BuiltInThemes.monokai, "#75715E", nil),
-            (BuiltInThemes.nightOwl, "#7e57c2cc", "#ffffffcc"),
             (BuiltInThemes.nord, "#88c0d0ee", "#2e3440"),
             (BuiltInThemes.poimandres, "#303340", "#ffffff"),
             (BuiltInThemes.rosePine, "#ebbcba", "#191724"),
-            (BuiltInThemes.rosePineDawn, "#d7827e", "#faf4ed"),
-            (BuiltInThemes.solarizedDark, "#2AA19899", nil),
-            (BuiltInThemes.solarizedLight, "#AC9D57", nil),
             (BuiltInThemes.tokyoNight, "#3d59a1dd", "#ffffff"),
             (BuiltInThemes.tokyoNightLight, "#2959aadd", "#ffffff"),
-            (BuiltInThemes.vesper, "#FFC799", "#000"),
             (BuiltInThemes.vitesseDark, "#4d9375", "#121212"),
             (BuiltInThemes.vitesseLight, "#1c6b48", "#ffffff"),
         ]
@@ -98,7 +91,7 @@ final class ButtonColorsTests: XCTestCase {
     /// (Dracula's and Poimandres' greys), when it is the accent; its text is theirs, laid over the button,
     /// unless they set none or one that reads under 3:1 there, when it is derived.
     func testPublishedBuiltInsWearTheirAuthorsButton() throws {
-        XCTAssertEqual(authorsButtons.count, 25)
+        XCTAssertEqual(authorsButtons.count, 18)
         for (theme, background, foreground) in authorsButtons {
             let theirs = try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased())
             let standsOff = (ColorDifference.ciede2000(theirs, theme.background) ?? 0) >= 20
@@ -113,14 +106,14 @@ final class ButtonColorsTests: XCTestCase {
         }
     }
 
-    /// Every other built-in writes out the accent with the derived text, but Redline, whose red accent would
-    /// read as delete, and One Dark keeps its blue.
+    /// Every other built-in writes out the accent with the derived text, but Claudius, whose main button is the
+    /// near-white one of the app it follows; One Dark keeps its blue.
     func testTheOtherBuiltInsWriteOutTheDerivedButton() {
         let published = Set(authorsButtons.map(\.0.name))
         for theme in BuiltInThemes.all where !published.contains(theme.name) {
-            if theme.name == "Redline" {
-                XCTAssertEqual(theme.buttonBackground, "#F2E9EA")
-                XCTAssertNotEqual(theme.buttonBackground, theme.accent, "not its red")
+            if theme.name == "Claudius" {
+                XCTAssertEqual(theme.buttonBackground, "#EFEFEF")
+                XCTAssertNotEqual(theme.buttonBackground, theme.accent, "not its blue")
             } else {
                 XCTAssertEqual(theme.buttonBackground, theme.accent, theme.name)
             }

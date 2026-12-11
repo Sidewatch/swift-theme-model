@@ -27,9 +27,9 @@ import Foundation
 ///
 /// And its main button: a published theme's own `button.background` and `button.foreground` where its file
 /// sets them (One Dark excepted: its button is a grey, and it keeps its blue), its text derived where the file
-/// sets none or sets one that reads under 3:1; the rest the accent with the derived text (Redline excepted:
-/// a red button there reads as delete; Dracula and Poimandres too, whose authors' grey buttons stand under 20
-/// from the page). Every other button: the theme's `button.secondaryBackground` and `button.secondaryForeground`
+/// sets none or sets one that reads under 3:1; the rest the accent with the derived text (Claudius excepted:
+/// its button is the near-white one of the app it follows; Dracula and Poimandres too, whose authors' grey
+/// buttons stand under 20 from the page). Every other button: the theme's `button.secondaryBackground` and `button.secondaryForeground`
 /// where its file sets a fill standing 15 or more off the page (five do; the rest shade theirs a hair off it, for
 /// a sidebar, and it vanishes on a raised card), else an opaque fill a step off the page with the text colour.
 public enum BuiltInThemes {
@@ -168,94 +168,6 @@ public enum BuiltInThemes {
         buttonBackground: "#238636", buttonForeground: "#FFFFFF",
         secondaryButtonBackground: "#363B42", secondaryButtonForeground: "#C9D1D9",
         paneDivider: "#FFFFFF1F", sidebarSelection: "#163356"
-    )
-
-    /// Solarized Dark — Ethan Schoonover's low-contrast dark palette.
-    /// Terminal colours: Solarized's official 16-colour table (ethanschoonover.com/solarized; the same for both modes).
-    /// Indent guides: VS Code's built-in Solarized Dark's (`editorIndentGuide.background`, half-transparent, laid over the page).
-    /// Button: microsoft/vscode at 0e2a1a6, `extensions/theme-solarized-dark/themes/solarized-dark-color-theme.json`
-    /// (`button.background`, laid over the page; the text derived).
-    /// Active indent guide: its authors' (microsoft/vscode 0e2a1a6, `extensions/theme-solarized-dark/themes/solarized-dark-color-theme.json`, `editorIndentGuide.activeBackground`, laid over the page).
-    public static let solarizedDark = ThemePalette(
-        name: "Solarized Dark",
-        appearance: "dark",
-        background: "#002B36",
-        foreground: "#839496",
-        cursor: "#93A1A1",
-        selection: "#073642",
-        comment: "#586E75",
-        string: "#2AA198",
-        keyword: "#859900",
-        type: "#B58900",
-        number: "#D33682",
-        function: "#268BD2",
-        variable: "#CB4B16",
-        property: "#6C71C4",
-        accent: "#268BD2",
-        sidebarBackground: "#00212B",
-        sidebarText: "#839496",
-        tabBarBackground: "#00212B",
-        tabText: "#586E75",
-        tabActiveText: "#93A1A1",
-        border: "#073642",
-        gutterBackground: "#002B36",
-        gutterText: "#586E75",
-        gutterActiveText: "#93A1A1",
-        statusBackground: "#001B22",
-        statusText: "#586E75",
-        ansiBlack: "#073642", ansiRed: "#DC322F", ansiGreen: "#859900", ansiYellow: "#B58900", ansiBlue: "#268BD2", ansiMagenta: "#D33682",
-        ansiCyan: "#2AA198", ansiWhite: "#EEE8D5", ansiBrightBlack: "#002B36", ansiBrightRed: "#CB4B16", ansiBrightGreen: "#586E75",
-        ansiBrightYellow: "#657B83", ansiBrightBlue: "#839496", ansiBrightMagenta: "#6C71C4", ansiBrightCyan: "#93A1A1",
-        ansiBrightWhite: "#FDF6E3", selectionText: "#839496", identifier: "#CB4B16",
-        indentGuide: "#4A666C", activeIndentGuide: "#62868C",
-        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
-        buttonBackground: "#197271", buttonForeground: "#FFFFFF",
-        secondaryButtonBackground: "#1D424B", secondaryButtonForeground: "#839496",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#073642"
-    )
-
-    /// Solarized Light — the light counterpart to Solarized Dark.
-    /// Terminal colours: Solarized's official 16-colour table (ethanschoonover.com/solarized; the same for both modes).
-    /// Indent guides: VS Code's built-in Solarized Light's (`editorIndentGuide.background`, half-transparent, laid over the page).
-    /// Button: microsoft/vscode at 0e2a1a6, `extensions/theme-solarized-light/themes/solarized-light-color-theme.json`
-    /// (`button.background`; the text derived).
-    /// Active indent guide: its authors' (microsoft/vscode 0e2a1a6, `extensions/theme-solarized-light/themes/solarized-light-color-theme.json`, `editorIndentGuide.activeBackground`, laid over the page).
-    public static let solarizedLight = ThemePalette(
-        name: "Solarized Light",
-        appearance: "light",
-        background: "#FDF6E3",
-        foreground: "#657B83",
-        cursor: "#586E75",
-        selection: "#EEE8D5",
-        comment: "#93A1A1",
-        string: "#2AA198",
-        keyword: "#859900",
-        type: "#B58900",
-        number: "#D33682",
-        function: "#268BD2",
-        variable: "#CB4B16",
-        property: "#6C71C4",
-        accent: "#268BD2",
-        sidebarBackground: "#EEE8D5",
-        sidebarText: "#657B83",
-        tabBarBackground: "#EEE8D5",
-        tabText: "#93A1A1",
-        tabActiveText: "#586E75",
-        border: "#DDD6C1",
-        gutterBackground: "#FDF6E3",
-        gutterText: "#B0A999",
-        gutterActiveText: "#586E75",
-        statusBackground: "#EEE8D5",
-        statusText: "#657B83",
-        ansiBlack: "#073642", ansiRed: "#DC322F", ansiGreen: "#859900", ansiYellow: "#B58900", ansiBlue: "#268BD2", ansiMagenta: "#D33682",
-        ansiCyan: "#2AA198", ansiWhite: "#EEE8D5", ansiBrightBlack: "#002B36", ansiBrightRed: "#CB4B16", ansiBrightGreen: "#586E75",
-        ansiBrightYellow: "#657B83", ansiBrightBlue: "#839496", ansiBrightMagenta: "#6C71C4", ansiBrightCyan: "#93A1A1",
-        ansiBrightWhite: "#FDF6E3", selectionText: "#657B83", identifier: "#CB4B16",
-        indentGuide: "#AAB2AC", activeIndentGuide: "#828A84",
-        gitAdded: "#3DB554", gitModified: "#268BD2", gitDeleted: "#F24F4A",
-        buttonBackground: "#AC9D57", buttonForeground: "#1A180D",
-        secondaryButtonBackground: "#E5E2D4", secondaryButtonForeground: "#657B83",
-        paneDivider: "#0000001A", sidebarSelection: "#EEE8D5"
     )
 
     /// Neon — near-black with electric neon-green; hacker/terminal aesthetic.
@@ -649,6 +561,33 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#3A342E"
     )
 
+    /// Claudius — the neutral dark of Anthropic's Claude desktop app, sampled from the app and brought to sRGB:
+    /// its page, its lighter sidebar, the grey of its selected rows and the blue of its switches as the accent.
+    /// Its main button is the app's near-white one, not the accent. The app shows no highlighted code, so the
+    /// syntax colours are designed here from the accents it does show: the clay of its mark for keywords, its
+    /// link cyan for types, its amber for strings, its switch blue for functions.
+    /// Terminal colours: designed for this theme from the app's own red, green, amber, blue and cyan, every
+    /// colour at least 4.5:1 on its background.
+    public static let claudius = ThemePalette(
+        name: "Claudius", appearance: "dark",
+        background: "#191919", foreground: "#F4F4F4", cursor: "#F4F4F4", selection: "#3A3A3C",
+        comment: "#909090", string: "#E9C46A", keyword: "#E8825F", type: "#45B9D6", number: "#E27FA9",
+        function: "#6EAEF7", variable: "#F4F4F4", property: "#9DBBD6", accent: "#2082F0",
+        sidebarBackground: "#242426", sidebarText: "#D7D7D8", tabBarBackground: "#141414",
+        tabText: "#909090", tabActiveText: "#FFFFFF", border: "#2A2A2A",
+        gutterBackground: "#191919", gutterText: "#666666", gutterActiveText: "#D7D7D7",
+        statusBackground: "#141414", statusText: "#A0A0A0",
+        ansiBlack: "#303030", ansiRed: "#E8494D", ansiGreen: "#46A757", ansiYellow: "#FFC409", ansiBlue: "#2082F0", ansiMagenta: "#E0629F",
+        ansiCyan: "#00A8C8", ansiWhite: "#D7D7D7", ansiBrightBlack: "#909090", ansiBrightRed: "#F27478", ansiBrightGreen: "#6CC47B",
+        ansiBrightYellow: "#FFD550", ansiBrightBlue: "#5AA5F7", ansiBrightMagenta: "#EB8DBB", ansiBrightCyan: "#45C4DE",
+        ansiBrightWhite: "#FFFFFF", selectionText: "#F4F4F4", identifier: "#E4E6EA",
+        indentGuide: "#2D2D2D", activeIndentGuide: "#696969",
+        gitAdded: "#3DB554", gitModified: "#2082F0", gitDeleted: "#F24F4A",
+        buttonBackground: "#EFEFEF", buttonForeground: "#242424",
+        secondaryButtonBackground: "#494949", secondaryButtonForeground: "#F4F4F4",
+        paneDivider: "#FFFFFF1F", sidebarSelection: "#3A3A3C"
+    )
+
     // MARK: - Modern
     //
     // Designed for this app, not ported — clean "app-modern" palettes (deep neutral or
@@ -768,42 +707,6 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#403D52"
     )
 
-    /// Rosé Pine Dawn — the light variant.
-    ///
-    /// `text` is `#575279`, per the palette's `dist/` export and all six shipped
-    /// VS Code theme JSONs (the repo's `palette.json` disagrees with `#464261`,
-    /// but nothing consumes that file and it predates the built output).
-    /// Indent guides: the Rosé Pine VS Code theme's (`editorIndentGuide.background1`, laid over the page).
-    /// Git colours: rose-pine/vscode at d8f5ebe, `themes/rose-pine-dawn-color-theme.json` (its `gitDecoration` file-name colours).
-    /// Button: rose-pine/vscode at d8f5ebe, `themes/rose-pine-dawn-color-theme.json` (`button.background`; its `button.foreground`,
-    /// #FAF4ED, reads under 3:1 on it, so the text is derived).
-    /// Secondary buttons: derived; its authors' `button.secondaryBackground` (#FFFAF3) stands under 15 (CIEDE2000) off the page, a
-    /// shade that vanishes on a raised card.
-    /// Active indent guide: its authors' (rose-pine/vscode d8f5ebe, `themes/rose-pine-dawn-color-theme.json`, `editorIndentGuide.activeBackground1`).
-    public static let rosePineDawn = ThemePalette(
-        name: "Rosé Pine Dawn", appearance: "light",
-        background: "#FAF4ED", foreground: "#575279", cursor: "#575279", selection: "#DFDAD9",
-        comment: "#9893A5", string: "#EA9D34", keyword: "#286983", type: "#56949F", number: "#D7827E",
-        function: "#D7827E", variable: "#575279", property: "#56949F", accent: "#907AA9",
-        sidebarBackground: "#FFFAF3", sidebarText: "#797593", tabBarBackground: "#FFFAF3",
-        tabText: "#9893A5", tabActiveText: "#575279", border: "#F2E9E1",
-        gutterBackground: "#FAF4ED", gutterText: "#9893A5", gutterActiveText: "#575279",
-        statusBackground: "#FFFAF3", statusText: "#797593",
-        ansiBlack: "#F2E9E1", ansiRed: "#B4637A", ansiGreen: "#286983",
-        ansiYellow: "#EA9D34", ansiBlue: "#56949F", ansiMagenta: "#907AA9",
-        ansiCyan: "#D7827E", ansiWhite: "#575279",
-        ansiBrightBlack: "#797593", ansiBrightRed: "#B4637A",
-        ansiBrightGreen: "#286983", ansiBrightYellow: "#EA9D34",
-        ansiBrightBlue: "#56949F", ansiBrightMagenta: "#907AA9",
-        ansiBrightCyan: "#D7827E", ansiBrightWhite: "#575279",
-        selectionText: "#575279", identifier: "#576886",
-        indentGuide: "#E5DFDE", activeIndentGuide: "#9893A5",
-        gitAdded: "#56949F", gitModified: "#D7827E", gitDeleted: "#797593",
-        buttonBackground: "#D7827E", buttonForeground: "#201413",
-        secondaryButtonBackground: "#E0DADA", secondaryButtonForeground: "#575279",
-        paneDivider: "#0000001A", sidebarSelection: "#DFDAD9"
-    )
-
     /// Kanagawa Wave — inspired by Katsushika Hokusai's *The Great Wave*.
     ///
     /// Palette and the 16 terminal colors from `kanagawa.nvim` (`colors.lua` and
@@ -868,74 +771,6 @@ public enum BuiltInThemes {
         buttonBackground: "#A7C080", buttonForeground: "#2D353B",
         secondaryButtonBackground: "#525553", secondaryButtonForeground: "#D3C6AA",
         paneDivider: "#FFFFFF1F", sidebarSelection: "#543A48"
-    )
-
-    /// Everforest Light (medium) — the light counterpart to ``everforestDark``.
-    /// Indent guides: the VS Code port's (sainnhe/everforest-vscode, `editorIndentGuide.background`, laid over the page).
-    /// Git colours: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (its `gitDecoration` file-name colours at
-    /// full strength: the file writes them at 63%, a0, which reads at 1.7 to 1.9 to 1 as a diff's whole line).
-    /// Button: sainnhe/everforest-vscode at b17f8af, `themes/everforest-light.json` (`button.background`; its `button.foreground`,
-    /// #FDF6E3, reads under 3:1 on it, so the text is derived).
-    /// Secondary buttons: derived; its authors' `button.secondaryBackground` (#EFEBD4) stands under 15 (CIEDE2000) off the page, a
-    /// shade that vanishes on a raised card.
-    /// Active indent guide: its authors' (sainnhe/everforest-vscode b17f8af, `themes/everforest-light.json`, `editorIndentGuide.activeBackground`, laid over the page).
-    public static let everforestLight = ThemePalette(
-        name: "Everforest Light", appearance: "light",
-        background: "#FDF6E3", foreground: "#5C6A72", cursor: "#5C6A72", selection: "#EAEDC8",
-        comment: "#939F91", string: "#8DA101", keyword: "#F85552", type: "#DFA000", number: "#DF69BA",
-        function: "#8DA101", variable: "#5C6A72", property: "#3A94C5", accent: "#3A94C5",
-        sidebarBackground: "#F4F0D9", sidebarText: "#5C6A72", tabBarBackground: "#EFEBD4",
-        tabText: "#939F91", tabActiveText: "#5C6A72", border: "#E6E2CC",
-        gutterBackground: "#FDF6E3", gutterText: "#A6B0A0", gutterActiveText: "#5C6A72",
-        statusBackground: "#EFEBD4", statusText: "#5C6A72",
-        ansiBlack: "#5C6A72", ansiRed: "#F85552", ansiGreen: "#8DA101",
-        ansiYellow: "#DFA000", ansiBlue: "#3A94C5", ansiMagenta: "#DF69BA",
-        ansiCyan: "#35A77C", ansiWhite: "#939F91",
-        ansiBrightBlack: "#5C6A72", ansiBrightRed: "#F85552",
-        ansiBrightGreen: "#8DA101", ansiBrightYellow: "#DFA000",
-        ansiBrightBlue: "#3A94C5", ansiBrightMagenta: "#DF69BA",
-        ansiBrightCyan: "#35A77C", ansiBrightWhite: "#F4F0D9",
-        selectionText: "#5C6A72", identifier: "#51788E",
-        indentGuide: "#EEEAD7", activeIndentGuide: "#D8D8C6",
-        gitAdded: "#8DA101", gitModified: "#3A94C5", gitDeleted: "#F85552",
-        buttonBackground: "#93B259", buttonForeground: "#161B0D",
-        secondaryButtonBackground: "#E3E0D1", secondaryButtonForeground: "#5C6A72",
-        paneDivider: "#0000001A", sidebarSelection: "#EAEDC8"
-    )
-
-    /// Night Owl — Sarah Drasner's theme "for the night owls out there."
-    ///
-    /// Imported from the published VS Code theme (also this package's
-    /// `nightowl` test fixture), including its own `terminal.ansi*` set.
-    /// Indent guides: the theme's own `editorIndentGuide.background`, laid over the page.
-    /// Git colours: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (its `gitDecoration` file-name
-    /// colours, added from `editorGutter` as it names no added file, laid over the page; deleted at full strength, #EF5350,
-    /// its `editorGutter` and error red: at the file-name colour's 56% it reads at 2.2 to 1 as a diff's whole line).
-    /// Button: sdras/night-owl-vscode-theme at cc291eb, `themes/Night Owl-color-theme.json` (`button.background`, `button.foreground`,
-    /// laid over the page).
-    /// Active indent guide: its authors' (sdras/night-owl-vscode-theme cc291eb, `themes/Night Owl-color-theme.json`, `editorIndentGuide.activeBackground`).
-    public static let nightOwl = ThemePalette(
-        name: "Night Owl", appearance: "dark",
-        background: "#011627", foreground: "#D6DEEB", cursor: "#80A4C2", selection: "#1D3B53",
-        comment: "#637777", string: "#ECC48D", keyword: "#C792EA", type: "#FFCB8B", number: "#F78C6C",
-        function: "#82AAFF", variable: "#C5E478", property: "#BAEBE2", accent: "#82AAFF",
-        sidebarBackground: "#011627", sidebarText: "#89A4BB", tabBarBackground: "#011627",
-        tabText: "#5F7E97", tabActiveText: "#D2DEE7", border: "#122D42",
-        gutterBackground: "#011627", gutterText: "#4B6479", gutterActiveText: "#C5E4FD",
-        statusBackground: "#011627", statusText: "#5F7E97",
-        ansiBlack: "#011627", ansiRed: "#EF5350", ansiGreen: "#22DA6E",
-        ansiYellow: "#C5E478", ansiBlue: "#82AAFF", ansiMagenta: "#C792EA",
-        ansiCyan: "#21C7A8", ansiWhite: "#FFFFFF",
-        ansiBrightBlack: "#575656", ansiBrightRed: "#EF5350",
-        ansiBrightGreen: "#22DA6E", ansiBrightYellow: "#FFEB95",
-        ansiBrightBlue: "#82AAFF", ansiBrightMagenta: "#C792EA",
-        ansiBrightCyan: "#7FDBCA", ansiBrightWhite: "#FFFFFF",
-        selectionText: "#D6DEEB", identifier: "#C5E478",
-        indentGuide: "#1F385D", activeIndentGuide: "#7E97AC",
-        gitAdded: "#9CCC65", gitModified: "#A2BFFC", gitDeleted: "#EF5350",
-        buttonBackground: "#654AA3", buttonForeground: "#E0DBED",
-        secondaryButtonBackground: "#304252", secondaryButtonForeground: "#D6DEEB",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#1D3B53"
     )
 
     /// Catppuccin Latte — the light counterpart to ``catppuccin`` (Mocha). Palette from
@@ -1008,41 +843,9 @@ public enum BuiltInThemes {
         paneDivider: "#0000001A", sidebarSelection: "#CEE1F8"
     )
 
-    /// Notion — the warm off-white document look: white page, `#F7F6F3` sidebar,
-    /// `#37352F` ink.
-    ///
-    /// Syntax is Notion's own published text palette, darkened a step. Notion designs
-    /// its text colours to sit *at* 4.5:1 on white and most land a hair under
-    /// (`gray` 4.48, `blue` 4.47, `purple` 4.49) — fine for a word or two of prose,
-    /// not for a screen of code, so each is taken down until it clears the floor.
-    public static let notion = ThemePalette(
-        name: "Notion", appearance: "light",
-        background: "#FFFFFF", foreground: "#37352F", cursor: "#37352F", selection: "#D3E5EF",
-        comment: "#6B6A66", string: "#3D7355", keyword: "#8253A8", type: "#2E6F92", number: "#96634B",
-        function: "#B0447C", variable: "#37352F", property: "#2E6F92", accent: "#2383E2",
-        sidebarBackground: "#F7F6F3", sidebarText: "#37352F", tabBarBackground: "#F7F6F3",
-        tabText: "#787774", tabActiveText: "#37352F", border: "#E9E9E7",
-        gutterBackground: "#FFFFFF", gutterText: "#8F8E8A", gutterActiveText: "#37352F",
-        statusBackground: "#F7F6F3", statusText: "#787774",
-        ansiBlack: "#37352F", ansiRed: "#C0392F", ansiGreen: "#3D7355",
-        ansiYellow: "#8A6116", ansiBlue: "#2E6F92", ansiMagenta: "#8253A8",
-        ansiCyan: "#2C7A73", ansiWhite: "#6B6A66",
-        ansiBrightBlack: "#5F5E5A", ansiBrightRed: "#A32F27",
-        ansiBrightGreen: "#2F5C43", ansiBrightYellow: "#6E4D11",
-        ansiBrightBlue: "#245973", ansiBrightMagenta: "#6A428A",
-        ansiBrightCyan: "#22615C", ansiBrightWhite: "#37352F",
-        selectionText: "#37352F", identifier: "#344850",
-        indentGuide: "#EDEDEC", activeIndentGuide: "#B6B6B3",
-        gitAdded: "#3DB554", gitModified: "#2383E2", gitDeleted: "#F24F4A",
-        buttonBackground: "#2383E2", buttonForeground: "#051422",
-        secondaryButtonBackground: "#DFDFDE", secondaryButtonForeground: "#37352F",
-        paneDivider: "#0000001A", sidebarSelection: "#D3E5EF"
-    )
-
     /// Sidewatch — the default, and the app's signature look: a `#191919` page with `#202020`
     /// chrome, warm enough not to read as pure black and quiet enough that syntax colour is the
-    /// only thing competing for attention. Derived from Notion's dark-mode text palette
-    /// (``notion`` is its light counterpart).
+    /// only thing competing for attention. Derived from Notion's dark-mode text palette.
     public static let sidewatch = ThemePalette(
         name: "Sidewatch", appearance: "dark",
         background: "#191919", foreground: "#D4D4D4", cursor: "#D4D4D4", selection: "#26394A",
@@ -1067,34 +870,7 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#26394A"
     )
 
-    /// Graphite — near-black neutral greys with a cool, restrained accent set. The
-    /// chrome is pure `#000000` against a `#0A0A0A` page, so the panes read as one
-    /// surface with the edges implied rather than drawn.
-    public static let graphite = ThemePalette(
-        name: "Graphite", appearance: "dark",
-        background: "#0A0A0A", foreground: "#E4E4E7", cursor: "#60A5FA", selection: "#27272A",
-        comment: "#7C7C87", string: "#7DD3A0", keyword: "#A78BFA", type: "#7DD3FC", number: "#FBBF24",
-        function: "#60A5FA", variable: "#E4E4E7", property: "#5EEAD4", accent: "#60A5FA",
-        sidebarBackground: "#000000", sidebarText: "#D4D4D8", tabBarBackground: "#000000",
-        tabText: "#71717A", tabActiveText: "#FAFAFA", border: "#27272A",
-        gutterBackground: "#0A0A0A", gutterText: "#6B6B76", gutterActiveText: "#D4D4D8",
-        statusBackground: "#000000", statusText: "#A1A1AA",
-        ansiBlack: "#27272A", ansiRed: "#F87171", ansiGreen: "#7DD3A0",
-        ansiYellow: "#FBBF24", ansiBlue: "#60A5FA", ansiMagenta: "#A78BFA",
-        ansiCyan: "#5EEAD4", ansiWhite: "#D4D4D8",
-        ansiBrightBlack: "#7B7B86", ansiBrightRed: "#FCA5A5",
-        ansiBrightGreen: "#A7E8C1", ansiBrightYellow: "#FCD34D",
-        ansiBrightBlue: "#93C5FD", ansiBrightMagenta: "#C4B5FD",
-        ansiBrightCyan: "#99F6E4", ansiBrightWhite: "#FAFAFA",
-        selectionText: "#E4E4E7", identifier: "#B7E6E1",
-        indentGuide: "#1E1E1E", activeIndentGuide: "#59595A",
-        gitAdded: "#3DB554", gitModified: "#60A5FA", gitDeleted: "#F24F4A",
-        buttonBackground: "#60A5FA", buttonForeground: "#0E1926",
-        secondaryButtonBackground: "#3A3A3B", secondaryButtonForeground: "#E4E4E7",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#27272A"
-    )
-
-    /// Porcelain — the cool-neutral light counterpart to ``graphite``: white page,
+    /// Porcelain — a cool-neutral light theme: white page,
     /// `#FAFAFA` chrome, and saturated-but-dark syntax that holds up in daylight.
     ///
     /// The caret is a step darker than the accent (`#1D4ED8` against `#2563EB`)
@@ -1122,51 +898,6 @@ public enum BuiltInThemes {
         buttonBackground: "#2563EB", buttonForeground: "#FFFFFF",
         secondaryButtonBackground: "#DADADB", secondaryButtonForeground: "#18181B",
         paneDivider: "#0000001A", sidebarSelection: "#DBEAFE"
-    )
-
-    /// Every built-in palette, in theme-picker display order (not alphabetical):
-    /// the signature pair, then darks, then lights.
-
-    /// Redline — danger-red neon on warm black. Full send.
-    /// Terminal colours: designed for this theme, from its own syntax hues where it has one near each ANSI hue
-    /// (red within 15 degrees, the rest within 25, each colour used once), every colour at least 4.5:1 on its background.
-    /// Button: its own text colour with dark text, as a red button here would read as delete.
-    public static let redline = ThemePalette(
-        name: "Redline",
-        appearance: "dark",
-        background: "#0C0608",
-        foreground: "#F2E9EA",
-        cursor: "#FF3B5C",
-        selection: "#3A0E18",
-        comment: "#6B4A52",
-        string: "#FFAE6B",
-        keyword: "#FF3B5C",
-        type: "#5FD8D0",
-        number: "#FFC24D",
-        function: "#FF8A5C",
-        variable: "#F2E9EA",
-        property: "#FF7AA8",
-        accent: "#FF3B5C",
-        sidebarBackground: "#0A0507",
-        sidebarText: "#B08A94",
-        tabBarBackground: "#0A0507",
-        tabText: "#6B4A52",
-        tabActiveText: "#FBF2F3",
-        border: "#050203",
-        gutterBackground: "#0C0608",
-        gutterText: "#4A2E36",
-        gutterActiveText: "#A87886",
-        statusBackground: "#0A0507",
-        statusText: "#B08A94",
-        ansiBlack: "#3A0E18", ansiRed: "#FF3B5C", ansiGreen: "#60E360", ansiYellow: "#FFC24D", ansiBlue: "#608CE3", ansiMagenta: "#E360E3",
-        ansiCyan: "#5FD8D0", ansiWhite: "#B08A94", ansiBrightBlack: "#77525B", ansiBrightRed: "#FF6E86", ansiBrightGreen: "#88EE88",
-        ansiBrightYellow: "#FFD380", ansiBrightBlue: "#88AAEE", ansiBrightMagenta: "#EE88EE", ansiBrightCyan: "#84E6DF",
-        ansiBrightWhite: "#FBF2F3", selectionText: "#F2E9EA", identifier: "#F6C4D4",
-        indentGuide: "#211A1C", activeIndentGuide: "#60585A",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
-        buttonBackground: "#F2E9EA", buttonForeground: "#242323",
-        secondaryButtonBackground: "#3F383A", secondaryButtonForeground: "#F2E9EA",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#3A0E18"
     )
 
     /// Blackout — OLED black with acid-lime signal. Near-total darkness for the
@@ -1211,52 +942,11 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#22320A"
     )
 
-    /// Ultraviolet — deep violet dusk with magenta neon. The edgy one.
-    /// Terminal colours: designed for this theme, from its own syntax hues where it has one near each ANSI hue
-    /// (red within 15 degrees, the rest within 25, each colour used once), every colour at least 4.5:1 on its background.
-    public static let ultraviolet = ThemePalette(
-        name: "Ultraviolet",
-        appearance: "dark",
-        background: "#0D0616",
-        foreground: "#E9E0F7",
-        cursor: "#FF2EC8",
-        selection: "#2C1450",
-        comment: "#5E4B80",
-        string: "#FF8AD8",
-        keyword: "#C77BFF",
-        type: "#64E8E0",
-        number: "#FFCA7A",
-        function: "#8F86FF",
-        variable: "#E9E0F7",
-        property: "#61C8FF",
-        accent: "#FF2EC8",
-        sidebarBackground: "#0A0412",
-        sidebarText: "#A390C2",
-        tabBarBackground: "#0A0412",
-        tabText: "#5E4B80",
-        tabActiveText: "#F5EEFC",
-        border: "#05020A",
-        gutterBackground: "#0D0616",
-        gutterText: "#443364",
-        gutterActiveText: "#8F7BB0",
-        statusBackground: "#0A0412",
-        statusText: "#A390C2",
-        ansiBlack: "#2C1450", ansiRed: "#E98383", ansiGreen: "#83E983", ansiYellow: "#FFCA7A", ansiBlue: "#61C8FF", ansiMagenta: "#FF2EC8",
-        ansiCyan: "#64E8E0", ansiWhite: "#A390C2", ansiBrightBlack: "#67538D", ansiBrightRed: "#F3ACAC", ansiBrightGreen: "#ACF3AC",
-        ansiBrightYellow: "#FFDEAD", ansiBrightBlue: "#94DAFF", ansiBrightMagenta: "#FF61D5", ansiBrightCyan: "#8DF2EC",
-        ansiBrightWhite: "#F5EEFC", selectionText: "#E9E0F7", identifier: "#BCD8FA",
-        indentGuide: "#211A2A", activeIndentGuide: "#5D5568",
-        gitAdded: "#3DB554", gitModified: "#FF2EC8", gitDeleted: "#F24F4A",
-        buttonBackground: "#FF2EC8", buttonForeground: "#26071E",
-        secondaryButtonBackground: "#3D3648", secondaryButtonForeground: "#E9E0F7",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#2C1450"
-    )
-
     /// Meridian — cool charcoal with a teal signal and pastel-electric syntax: the
     /// modern-dashboard look (Linear, Vercel, Supabase) rather than a classic editor
     /// scheme. Deliberately distinct from every other built-in: the near-blacks here
-    /// (Blackout, Carbon, Graphite, Windshield) signal in lime, blue or violet, the
-    /// blue-blacks (Ayu, Night Owl, Tokyo Night) are bluer and busier, and nothing
+    /// (Blackout, Carbon, Windshield) signal in lime, blue or violet, the
+    /// blue-blacks (Ayu, Tokyo Night) are bluer and busier, and nothing
     /// else uses teal as the accent. Chrome one step darker than the page, `border`
     /// darker still (the recessed-seam rule), and a matching ANSI set so the
     /// terminal wears the same hues.
@@ -1311,31 +1001,6 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#1B2A33"
     )
 
-    /// Osaka Jade — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from the theme's
-    /// own palette (Omarchy's colors.toml) in the roles bamboo.nvim, its paired editor theme, gives them:
-    /// green strings, magenta keywords, jade functions, yellow types, orange numbers. Hues kept, lifted
-    /// to 4.5:1 on the page (comments 3:1).
-    public static let osakaJade = ThemePalette(
-        name: "Osaka Jade", appearance: "dark",
-        background: "#111C18", foreground: "#C1C497", cursor: "#C1C497", selection: "#284239",
-        comment: "#556B5D", string: "#549E6A", keyword: "#D2689C", type: "#E5C736", number: "#A9784E",
-        function: "#509475", variable: "#C1C497", property: "#2DD5B7", accent: "#509475",
-        sidebarBackground: "#0D1512", sidebarText: "#9A9F7B", tabBarBackground: "#0A100E",
-        tabText: "#6D735A", tabActiveText: "#CDCFAB", border: "#070C0A",
-        gutterBackground: "#111C18", gutterText: "#545C48", gutterActiveText: "#909573",
-        statusBackground: "#0A100E", statusText: "#959A77",
-        ansiBlack: "#111C18", ansiRed: "#FF5345", ansiGreen: "#549E6A", ansiYellow: "#459451",
-        ansiBlue: "#509475", ansiMagenta: "#D2689C", ansiCyan: "#2DD5B7", ansiWhite: "#C1C497",
-        ansiBrightBlack: "#53685B", ansiBrightRed: "#DB9F9C", ansiBrightGreen: "#63B07A", ansiBrightYellow: "#E5C736",
-        ansiBrightBlue: "#ACD4CF", ansiBrightMagenta: "#75BBB3", ansiBrightCyan: "#8CD3CB", ansiBrightWhite: "#F7E8B2",
-        selectionText: "#C1C497", identifier: "#90CAA2",
-        indentGuide: "#212B23", activeIndentGuide: "#515946",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
-        buttonBackground: "#509475", buttonForeground: "#0C1612",
-        secondaryButtonBackground: "#384134", secondaryButtonForeground: "#C1C497",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#284239"
-    )
-
     /// Miasma — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from miasma.vim, the
     /// theme's origin: olive functions and types, moss keywords, bark strings, straw names. Hues kept,
     /// lifted to 4.5:1 on the page (comments 3:1).
@@ -1360,54 +1025,6 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#414141"
     )
 
-    /// Retro 82 — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
-    /// own terminal template. The syntax stays a ramp in the theme's single key (the accent for
-    /// keywords, the foreground for names, steps toward the page for the rest): it is a CRT look.
-    public static let retro82 = ThemePalette(
-        name: "Retro 82", appearance: "dark",
-        background: "#05182E", foreground: "#F6DCAC", cursor: "#F6DCAC", selection: "#0B3565",
-        comment: "#717067", string: "#B3A589", keyword: "#FAA968", type: "#F7CD98", number: "#C8A67F",
-        function: "#F8C087", variable: "#F6DCAC", property: "#D9C49D", accent: "#FAA968",
-        sidebarBackground: "#041324", sidebarText: "#C1B190", tabBarBackground: "#030F1D",
-        tabText: "#827E70", tabActiveText: "#F9E8C8", border: "#030C17",
-        gutterBackground: "#05182E", gutterText: "#61625E", gutterActiveText: "#B3A589",
-        statusBackground: "#030F1D", statusText: "#BAAB8C",
-        ansiBlack: "#05182E", ansiRed: "#F85525", ansiGreen: "#028391", ansiYellow: "#E97B3C",
-        ansiBlue: "#3F8F8A", ansiMagenta: "#3F8F8A", ansiCyan: "#8CBFB8", ansiWhite: "#F6DCAC",
-        ansiBrightBlack: "#2A6B78", ansiBrightRed: "#F85525", ansiBrightGreen: "#028391", ansiBrightYellow: "#E97B3C",
-        ansiBrightBlue: "#FAA968", ansiBrightMagenta: "#3F8F8A", ansiBrightCyan: "#8CBFB8", ansiBrightWhite: "#F6DCAC",
-        selectionText: "#F6DCAC", identifier: "#ECD4A7",
-        indentGuide: "#1B2A39", activeIndentGuide: "#5D5F5C",
-        gitAdded: "#3DB554", gitModified: "#FAA968", gitDeleted: "#F24F4A",
-        buttonBackground: "#FAA968", buttonForeground: "#261910",
-        secondaryButtonBackground: "#3A434A", secondaryButtonForeground: "#F6DCAC",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#0B3565"
-    )
-
-    /// Hackerman — ported from Omarchy (MIT); the terminal's 16 colours are its colors.toml through Omarchy's
-    /// own terminal template. The syntax stays a ramp in the theme's single key (the accent for
-    /// keywords, the foreground for names, steps toward the page for the rest): it is a CRT look.
-    public static let hackerman = ThemePalette(
-        name: "Hackerman", appearance: "dark",
-        background: "#0B0C16", foreground: "#DDF7FF", cursor: "#DDF7FF", selection: "#1F223F",
-        comment: "#69767F", string: "#A2B5BE", keyword: "#82FB9C", type: "#C2F8E1", number: "#98CAB4",
-        function: "#ABF9C9", variable: "#DDF7FF", property: "#C4DBE3", accent: "#82FB9C",
-        sidebarBackground: "#07080F", sidebarText: "#AFC3CC", tabBarBackground: "#050509",
-        tabText: "#78868F", tabActiveText: "#FCFEFF", border: "#020305",
-        gutterBackground: "#0B0C16", gutterText: "#5B656F", gutterActiveText: "#A2B5BE",
-        statusBackground: "#050509", statusText: "#A8BCC5",
-        ansiBlack: "#0B0C16", ansiRed: "#50F872", ansiGreen: "#4FE88F", ansiYellow: "#50F7D4",
-        ansiBlue: "#829DD4", ansiMagenta: "#86A7DF", ansiCyan: "#7CF8F7", ansiWhite: "#DDF7FF",
-        ansiBrightBlack: "#2D3450", ansiBrightRed: "#85FF9D", ansiBrightGreen: "#9CF7C2", ansiBrightYellow: "#A4FFEC",
-        ansiBrightBlue: "#C4D2ED", ansiBrightMagenta: "#CDDBF4", ansiBrightCyan: "#D1FFFE", ansiBrightWhite: "#DDF7FF",
-        selectionText: "#DDF7FF", identifier: "#D5EEF6",
-        indentGuide: "#1E212B", activeIndentGuide: "#57616B",
-        gitAdded: "#3DB554", gitModified: "#1B81A8", gitDeleted: "#F24F4A",
-        buttonBackground: "#82FB9C", buttonForeground: "#142617",
-        secondaryButtonBackground: "#394049", secondaryButtonForeground: "#DDF7FF",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#1F223F"
-    )
-
     /// Matte Black — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from
     /// matteblack.nvim, by the theme's author: green keywords, crimson functions, amber names, gold types
     /// and numbers, near-white strings. Hues kept, lifted to 4.5:1 on the page.
@@ -1430,31 +1047,6 @@ public enum BuiltInThemes {
         buttonBackground: "#E68E0D", buttonForeground: "#231502",
         secondaryButtonBackground: "#383838", secondaryButtonForeground: "#BEBEBE",
         paneDivider: "#FFFFFF1F", sidebarSelection: "#313131"
-    )
-
-    /// Flexoki Light — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
-    /// Indent guides: Flexoki's own VS Code file's (kepano/flexoki, `vscode/Flexoki-Light-color-theme.json`, `editorIndentGuide.background1`).
-    /// Git colours: kepano/flexoki at 8d723ba, `vscode/Flexoki-Light-color-theme.json` (its `editorGutter` change-bar colours).
-    /// Button: kepano/flexoki at 8d723ba, `vscode/Flexoki-Light-color-theme.json` (`button.background`, `button.foreground`).
-    public static let flexokiLight = ThemePalette(
-        name: "Flexoki Light", appearance: "light",
-        background: "#FFFCF0", foreground: "#100F0F", cursor: "#100F0F", selection: "#FFF2BD",
-        comment: "#7C7A74", string: "#53514E", keyword: "#205EA6", type: "#15273C", number: "#445568",
-        function: "#193A62", variable: "#100F0F", property: "#2D2B2A", accent: "#205EA6",
-        sidebarBackground: "#FFFEFB", sidebarText: "#454340", tabBarBackground: "#FFFFFF",
-        tabText: "#83817B", tabActiveText: "#000000", border: "#FFFFFF",
-        gutterBackground: "#FFFCF0", gutterText: "#A4A29A", gutterActiveText: "#53514E",
-        statusBackground: "#FFFFFF", statusText: "#4C4A47",
-        ansiBlack: "#100F0F", ansiRed: "#100F0F", ansiGreen: "#100F0F", ansiYellow: "#100F0F",
-        ansiBlue: "#100F0F", ansiMagenta: "#100F0F", ansiCyan: "#100F0F", ansiWhite: "#100F0F",
-        ansiBrightBlack: "#100F0F", ansiBrightRed: "#100F0F", ansiBrightGreen: "#100F0F", ansiBrightYellow: "#100F0F",
-        ansiBrightBlue: "#100F0F", ansiBrightMagenta: "#100F0F", ansiBrightCyan: "#100F0F", ansiBrightWhite: "#100F0F",
-        selectionText: "#100F0F", identifier: "#1A1818",
-        indentGuide: "#DAD8CE", activeIndentGuide: "#9D9C95",
-        gitAdded: "#66800B", gitModified: "#24837B", gitDeleted: "#AF3029",
-        buttonBackground: "#24837B", buttonForeground: "#FFFCF0",
-        secondaryButtonBackground: "#D9D6CC", secondaryButtonForeground: "#100F0F",
-        paneDivider: "#0000001A", sidebarSelection: "#FFF2BD"
     )
 
     /// Solitude — ported from Omarchy (MIT), chrome derived from its ANSI set. Syntax from ashen.nvim, its
@@ -1504,28 +1096,6 @@ public enum BuiltInThemes {
         buttonBackground: "#B59790", buttonForeground: "#1B1716",
         secondaryButtonBackground: "#404041", secondaryButtonForeground: "#FAFCFB",
         paneDivider: "#FFFFFF1F", sidebarSelection: "#2C282C"
-    )
-
-    /// Ethereal — ported from Omarchy (MIT), syntax and chrome derived from its ANSI set.
-    public static let ethereal = ThemePalette(
-        name: "Ethereal", appearance: "dark",
-        background: "#060B1E", foreground: "#FFCEAD", cursor: "#FFCEAD", selection: "#FFCEAD",
-        comment: "#6D7DB6", string: "#92A593", keyword: "#C89DC1", type: "#A3BFD1", number: "#E9BB4F",
-        function: "#7D82D9", variable: "#FFCEAD", property: "#DFEAF0", accent: "#7D82D9",
-        sidebarBackground: "#040815", sidebarText: "#C8A38E", tabBarBackground: "#03050E",
-        tabText: "#877068", tabActiveText: "#FFE0CC", border: "#020309",
-        gutterBackground: "#060B1E", gutterText: "#655554", gutterActiveText: "#B99785",
-        statusBackground: "#03050E", statusText: "#C19D89",
-        ansiBlack: "#3C486D", ansiRed: "#ED5B5A", ansiGreen: "#92A593", ansiYellow: "#E9BB4F",
-        ansiBlue: "#7D82D9", ansiMagenta: "#C89DC1", ansiCyan: "#A3BFD1", ansiWhite: "#F99957",
-        ansiBrightBlack: "#6D7DB6", ansiBrightRed: "#FAAAA9", ansiBrightGreen: "#C4CFC4", ansiBrightYellow: "#F7DC9C",
-        ansiBrightBlue: "#C2C4F0", ansiBrightMagenta: "#EAD7E7", ansiBrightCyan: "#DFEAF0", ansiBrightWhite: "#FFCEAD",
-        selectionText: "#FFCEAD", identifier: "#F4D7C3",
-        indentGuide: "#1C1D2B", activeIndentGuide: "#605252",
-        gitAdded: "#3DB554", gitModified: "#7D82D9", gitDeleted: "#F24F4A",
-        buttonBackground: "#7D82D9", buttonForeground: "#131421",
-        secondaryButtonBackground: "#3D363D", secondaryButtonForeground: "#FFCEAD",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#FFCEAD"
     )
 
     /// Beacon — a Sidewatch original. Cool slate ground, one warm gold accent.
@@ -1908,79 +1478,6 @@ public enum BuiltInThemes {
         paneDivider: "#0000001A", sidebarSelection: "#E6E0F7"
     )
 
-    /// Volt — a modern dark. Graphite-black ground with a cold cast, one electric ice-cyan
-    /// signal for the accent, cursor and types, safety-orange keywords, amber strings and a
-    /// lilac-grey for functions: high contrast, few hues, nothing retro about it. Blackout is
-    /// black with acid lime; this is its cold, two-tone cousin.
-    public static let volt = ThemePalette(
-        name: "Volt",
-        appearance: "dark",
-        background: "#0A0C10",
-        foreground: "#EDEDED",
-        cursor: "#7DF9FF",
-        selection: "#14202A",
-        comment: "#4E5560",
-        string: "#FFD166",
-        keyword: "#FF6A1A",
-        type: "#7DF9FF",
-        number: "#FFB65C",
-        function: "#B8B8FF",
-        variable: "#EDEDED",
-        property: "#9AE6FF",
-        accent: "#7DF9FF",
-        sidebarBackground: "#07080C",
-        sidebarText: "#8A929C",
-        tabBarBackground: "#07080C",
-        tabText: "#4E5560",
-        tabActiveText: "#FFFFFF",
-        border: "#04050A",
-        gutterBackground: "#0A0C10",
-        gutterText: "#353B45",
-        gutterActiveText: "#9AA3AD",
-        statusBackground: "#07080C",
-        statusText: "#8A929C",
-        ansiBlack: "#0A0C10", ansiRed: "#FF5C5C", ansiGreen: "#5CFF9D", ansiYellow: "#FFD166",
-        ansiBlue: "#5CA8FF", ansiMagenta: "#D08CFF", ansiCyan: "#7DF9FF", ansiWhite: "#D6DADF",
-        ansiBrightBlack: "#4E5560", ansiBrightRed: "#FF8A8A", ansiBrightGreen: "#8CFFBE", ansiBrightYellow: "#FFE29A",
-        ansiBrightBlue: "#8CC4FF", ansiBrightMagenta: "#E2B3FF", ansiBrightCyan: "#B3FBFF", ansiBrightWhite: "#FFFFFF",
-        selectionText: "#EDEDED", identifier: "#D1EBF3",
-        indentGuide: "#1E2024", activeIndentGuide: "#5C5E60",
-        gitAdded: "#3DB554", gitModified: "#7DF9FF", gitDeleted: "#F24F4A",
-        buttonBackground: "#7DF9FF", buttonForeground: "#132526",
-        secondaryButtonBackground: "#3C3E41", secondaryButtonForeground: "#EDEDED",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#14202A"
-    )
-
-    /// Vesper — Rauno Freiberg's near-black theme: white names, grey keywords, one peach and one mint
-    /// (MIT, raunofreiberg/vesper, `themes/Vesper-dark-color-theme.json`, read with this package's
-    /// ``VSCodeThemeImporter``). Comments are the file's `#8B8B8B94` laid over the page. The file sets no
-    /// border, inactive tab or sidebar text: the border is its hover widget's `#282828`, the quiet text
-    /// its `#A0A0A0`. Names are the foreground a third of the way to the keyword grey.
-    /// Terminal colours: the Vesper scheme in mbadolato/iTerm2-Color-Schemes (`ghostty/Vesper`); the
-    /// VS Code theme carries none.
-    /// Git colours: raunofreiberg/vesper at 9043f38, `themes/Vesper-dark-color-theme.json` (its `editorGutter` change-bar colours).
-    /// Button: raunofreiberg/vesper at 9043f38, `themes/Vesper-dark-color-theme.json` (`button.background`, `button.foreground`).
-    public static let vesper = ThemePalette(
-        name: "Vesper", appearance: "dark",
-        background: "#101010", foreground: "#FFFFFF", cursor: "#FFFFFF", selection: "#333333",
-        comment: "#575757", string: "#99FFE4", keyword: "#A0A0A0", type: "#FFC799", number: "#FFC799",
-        function: "#FFC799", variable: "#FFFFFF", property: "#FFFFFF", accent: "#FFC799",
-        sidebarBackground: "#101010", sidebarText: "#A0A0A0", tabBarBackground: "#101010",
-        tabText: "#A0A0A0", tabActiveText: "#FFFFFF", border: "#282828",
-        gutterBackground: "#101010", gutterText: "#505050", gutterActiveText: "#FFFFFF",
-        statusBackground: "#101010", statusText: "#A0A0A0",
-        ansiBlack: "#101010", ansiRed: "#F5A191", ansiGreen: "#90B99F", ansiYellow: "#E6B99D",
-        ansiBlue: "#ACA1CF", ansiMagenta: "#E29ECA", ansiCyan: "#EA83A5", ansiWhite: "#A0A0A0",
-        ansiBrightBlack: "#7E7E7E", ansiBrightRed: "#FF8080", ansiBrightGreen: "#99FFE4", ansiBrightYellow: "#FFC799",
-        ansiBrightBlue: "#B9AEDA", ansiBrightMagenta: "#ECAAD6", ansiBrightCyan: "#F591B2", ansiBrightWhite: "#FFFFFF",
-        selectionText: "#FFFFFF", identifier: "#DFDFDF",
-        indentGuide: "#262626", activeIndentGuide: "#676767",
-        gitAdded: "#99FFE4", gitModified: "#FFC799", gitDeleted: "#FF8080",
-        buttonBackground: "#FFC799", buttonForeground: "#000000",
-        secondaryButtonBackground: "#454545", secondaryButtonForeground: "#FFFFFF",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#333333"
-    )
-
     /// Poimandres — a cool slate theme in blues and one teal (MIT, drcmda/poimandres-theme,
     /// `themes/poimandres-color-theme.json`, read with ``VSCodeThemeImporter``). The file paints a bare
     /// `keyword` in the foreground; the keyword here is its `storage.type` and `keyword.operator` blue
@@ -2167,7 +1664,7 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#29253C"
     )
 
-    /// Flexoki Dark — Steph Ango's inky scheme, the dark side of Flexoki Light above (MIT, kepano/flexoki,
+    /// Flexoki Dark — Steph Ango's inky scheme (MIT, kepano/flexoki,
     /// `vscode/Flexoki-Dark-color-theme.json`, read with ``VSCodeThemeImporter``). The accent is its
     /// button cyan.
     /// Terminal colours: the project's own terminal port (`kitty/flexoki_dark.conf`): the 600 shades
@@ -2199,27 +1696,24 @@ public enum BuiltInThemes {
     /// Every built-in theme, for populating a picker.
     public static let all: [ThemePalette] = [
         // Sidewatch originals.
-        beacon, orchid, sakura, peony, lilac, volt,
+        beacon, orchid, sakura, peony, lilac,
         // Ported from Omarchy (MIT, github.com/basecamp/omarchy): base colours and the full
         // 16-colour ANSI set come from each theme's colors.toml, mapped to the slots exactly as
         // Omarchy's terminal template does (black = background, bright black = muted, white =
         // foreground, bright white = bright_foreground); chrome is derived, syntax from each
         // theme's own editor theme where it has one.
-        osakaJade, miasma, retro82, hackerman, matteBlack,
-        flexokiLight, solitude, lastHorizon, ethereal,
+        miasma, matteBlack, solitude, lastHorizon,
         blackout,
-        redline,
-        ultraviolet,
         meridian,
-        windshieldDark, windshieldLight, claude,
-        notion, sidewatch, graphite, porcelain,
+        windshieldDark, windshieldLight, claude, claudius,
+        sidewatch, porcelain,
         carbon, synthwave,
-        oneDark, dracula, tokyoNight, catppuccin, rosePine, kanagawa, everforestDark, nightOwl, nord, gruvbox, ayu,
-        monokai, githubDark, solarizedDark, neon, vscodeDarkPlus, foundry,
-        frost, catppuccinLatte, rosePineDawn, githubLight, everforestLight, solarizedLight, gruvboxLight,
+        oneDark, dracula, tokyoNight, catppuccin, rosePine, kanagawa, everforestDark, nord, gruvbox, ayu,
+        monokai, githubDark, neon, vscodeDarkPlus, foundry,
+        frost, catppuccinLatte, githubLight, gruvboxLight,
         vscodeLightPlus, foundryLight,
         // Published themes of the 2020s, each read from its authors' own VS Code file.
-        vesper, poimandres, vitesseDark, houston, aura, flexokiDark,
+        poimandres, vitesseDark, houston, aura, flexokiDark,
         vitesseLight, tokyoNightLight,
     ]
 }
