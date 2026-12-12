@@ -579,7 +579,7 @@ public enum BuiltInThemes {
         comment: "#818897", string: "#9BE963", keyword: "#CC7BF4", type: "#FBAE60", number: "#5EEDEE",
         function: "#70B8FF", variable: "#EBECEF", property: "#F57A85", accent: "#D97757",
         sidebarBackground: "#242426", sidebarText: "#EFEFEF", tabBarBackground: "#191919",
-        tabText: "#9C9C9C", tabActiveText: "#FFFFFF", border: "#303030",
+        tabText: "#EFEFEF", tabActiveText: "#FFFFFF", border: "#303030",
         gutterBackground: "#191919", gutterText: "#9C9C9C", gutterActiveText: "#EBECEF",
         statusBackground: "#141414", statusText: "#9C9C9C",
         ansiBlack: "#303030", ansiRed: "#E8494D", ansiGreen: "#46A757", ansiYellow: "#FFC409", ansiBlue: "#2082F0", ansiMagenta: "#E0629F",
