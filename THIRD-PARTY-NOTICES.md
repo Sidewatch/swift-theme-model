@@ -1,6 +1,6 @@
 # Third-party colour schemes
 
-`BuiltInThemes` holds 49 palettes: 21 were designed for this package, and the other 28 follow colour schemes
+`BuiltInThemes` holds 57 palettes: 29 were designed for this package, and the other 28 follow colour schemes
 other people published. This file credits each of those from its upstream's own licence file, read on
 11 December 2026. A licence is never written here from memory: a row is added with the repository open.
 
@@ -53,14 +53,16 @@ has a repository of its own, that repository's licence is given too.
 
 ## Designed for this package
 
-Beacon, Blackout, Carbon, Clay, Clay Dark, Foundry, Foundry Light, Frost, Gelato, Lilac,
-Meridian, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Synthwave, Windshield Dark, Windshield Light.
+Azure, Beacon, Blackout, Burgundy, Carbon, Carrot, Clay, Clay Dark, Forest, Foundry, Foundry Light, Frost, Gelato,
+Gojiberry, Hazed, Lilac, Meridian, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Slate, Spearmint, Synthwave,
+Windshield Dark, Windshield Light.
 
 These are original palettes under this package's own licence. Three start from a company's colours: Clay is built
 around the clay of Anthropic's mark, Clay Dark follows the dark appearance of Anthropic's Claude desktop app, its
 colours, its code blocks' syntax colours among them, sampled from the app on 11 and 12 December 2026, and Sidewatch starts
-from the text colours Notion publishes. Gelato and Navy were designed
-for Sidewatch by a friend of the project, who gave them to it under this licence.
+from the text colours Notion publishes. Azure, Burgundy, Carrot, Forest, Gelato, Gojiberry, Hazed, Navy, Slate and
+Spearmint were designed for Sidewatch by a friend of the project, who gave them to it under this licence;
+only a few of their colours were moved, the least way that reads.
 
 ## Names
 

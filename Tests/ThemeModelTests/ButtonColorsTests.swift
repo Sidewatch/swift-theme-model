@@ -110,7 +110,7 @@ final class ButtonColorsTests: XCTestCase {
     /// near-white one of the app it follows; One Dark keeps its blue.
     func testTheOtherBuiltInsWriteOutTheDerivedButton() {
         let published = Set(authorsButtons.map(\.0.name))
-        for theme in BuiltInThemes.all where !published.contains(theme.name) {
+        for theme in BuiltInThemes.all where !published.contains(theme.name) && !FriendDesignedThemes.names.contains(theme.name) {
             if theme.name == "Clay Dark" {
                 XCTAssertEqual(theme.buttonBackground, "#EFEFEF")
                 XCTAssertNotEqual(theme.buttonBackground, theme.accent, "not its blue")
@@ -197,7 +197,7 @@ final class ButtonColorsTests: XCTestCase {
                 theme.secondaryButtonBackground, try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased()),
                 theme.name)
         }
-        for theme in BuiltInThemes.all where !published.contains(theme.name) {
+        for theme in BuiltInThemes.all where !published.contains(theme.name) && !FriendDesignedThemes.names.contains(theme.name) {
             var bare = theme
             bare.secondaryButtonBackground = nil; bare.secondaryButtonForeground = nil
             XCTAssertEqual(theme.secondaryButtonBackground, bare.resolvedSecondaryButtonBackground, theme.name)

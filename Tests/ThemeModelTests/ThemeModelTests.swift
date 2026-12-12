@@ -621,17 +621,18 @@ final class ThemeModelTests: XCTestCase {
         // distinct (near-duplicates under ~12 mean CIE76 ΔE are hard to tell apart in use and are
         // not kept). Omarchy themes already covered here under their own names keep ours;
         // Ristretto is left out because the name belongs to a commercial Monokai Pro variant.
-        XCTAssertEqual(BuiltInThemes.all.count, 49)
+        XCTAssertEqual(BuiltInThemes.all.count, 57)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 37)  // Clay Dark in; eleven taken out for harsh or weak contrast, or as look-alikes
+        XCTAssertEqual(dark.count, 42)  // Clay Dark in; eleven taken out for harsh or weak contrast, or as look-alikes
         // The point of the light additions: daylight work needs real options.
-        XCTAssertEqual(light.count, 12)  // five taken out on the same grounds
+        XCTAssertEqual(light.count, 15)  // five taken out on the same grounds
         XCTAssertEqual(
             light.map(\.name).sorted(),
             [
-                "Catppuccin Latte", "Foundry Light", "Frost", "GitHub Light", "Gruvbox Light", "Lilac", "Peony", "Porcelain",
-                "Tokyo Night Light", "VS Code Light+", "Vitesse Light", "Windshield Light",
+                "Azure", "Burgundy", "Catppuccin Latte", "Foundry Light", "Frost", "GitHub Light", "Gruvbox Light", "Lilac", "Peony",
+                "Porcelain",
+                "Spearmint", "Tokyo Night Light", "VS Code Light+", "Vitesse Light", "Windshield Light",
             ])
     }
 
@@ -830,8 +831,8 @@ final class ThemeModelTests: XCTestCase {
     /// they were before a palette could say.
     func testTheOtherBuiltInsWriteOutTheDerivedGuide() {
         let published = Set(authorsGuides.map(\.0.name))
-        let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 21)
+        let others = BuiltInThemes.all.filter { !published.contains($0.name) && !FriendDesignedThemes.names.contains($0.name) }
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 21 - FriendDesignedThemes.names.count)
         for theme in others {
             XCTAssertEqual(
                 theme.indentGuide, ThemePalette.blendHex(theme.background, toward: theme.foreground, fraction: 0.09), "\(theme.name)")
@@ -865,8 +866,8 @@ final class ThemeModelTests: XCTestCase {
     /// Every other built-in writes out the active guide a palette with none derives.
     func testTheOtherBuiltInsWriteOutTheDerivedActiveGuide() {
         let published = Set(authorsActiveGuides.map(\.0.name))
-        let others = BuiltInThemes.all.filter { !published.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 20)
+        let others = BuiltInThemes.all.filter { !published.contains($0.name) && !FriendDesignedThemes.names.contains($0.name) }
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 20 - FriendDesignedThemes.names.count)
         for theme in others {
             XCTAssertEqual(
                 theme.activeIndentGuide, ThemePalette.blendHex(theme.resolvedIndentGuide, toward: theme.foreground, fraction: 0.3),

@@ -119,7 +119,7 @@ final class GitColorsTests: XCTestCase {
     /// modified files are amber, chosen for it.
     func testTheOtherBuiltInsWriteOutTheDerivedGitColours() {
         let published = Set(authorsColours.map(\.0.name))
-        let chosen: Set<String> = ["Clay Dark"]
+        let chosen: Set<String> = FriendDesignedThemes.names.union(["Clay Dark"])
         let others = BuiltInThemes.all.filter { !published.contains($0.name) && !chosen.contains($0.name) }
         XCTAssertEqual(others.count, BuiltInThemes.all.count - 17 - chosen.count)
         XCTAssertEqual(

@@ -56,6 +56,8 @@ final class PaneColoursTests: XCTestCase {
             // Gelato's selection is its lime, under black text; a sidebar's grey names need a dark row of that lime.
             if theme.name == "Gelato" {
                 XCTAssertEqual(theme.sidebarSelection, "#2E3A00")
+            } else if FriendDesignedThemes.names.contains(theme.name) {
+                XCTAssertNotNil(theme.sidebarSelection, "\(theme.name): a row its names read on, chosen for it")
             } else {
                 XCTAssertEqual(theme.sidebarSelection?.uppercased(), theme.selection.uppercased(), theme.name)
             }
