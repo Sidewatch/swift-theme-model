@@ -27,7 +27,7 @@ import Foundation
 ///
 /// And its main button: a published theme's own `button.background` and `button.foreground` where its file
 /// sets them (One Dark excepted: its button is a grey, and it keeps its blue), its text derived where the file
-/// sets none or sets one that reads under 3:1; the rest the accent with the derived text (Claudius excepted:
+/// sets none or sets one that reads under 3:1; the rest the accent with the derived text (Clay Dark excepted:
 /// its button is the near-white one of the app it follows; Dracula and Poimandres too, whose authors' grey
 /// buttons stand under 20 from the page). Every other button: the theme's `button.secondaryBackground` and `button.secondaryForeground`
 /// where its file sets a fill standing 15 or more off the page (five do; the rest shade theirs a hair off it, for
@@ -561,7 +561,7 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#3A342E"
     )
 
-    /// Claudius — the neutral dark of Anthropic's Claude desktop app, sampled from the app and brought to sRGB:
+    /// Clay Dark — the neutral dark of Anthropic's Claude desktop app, sampled from the app and brought to sRGB:
     /// its page, its lighter sidebar, the grey of its selected rows and its lines, and the clay of its send button
     /// as the accent (folders, switches, the active tab); a modified file is amber, so no blue sits in the chrome.
     /// Its main button is the app's near-white one, not the accent; the secondary one is the grey of its Copy button,
@@ -573,8 +573,8 @@ public enum BuiltInThemes {
     /// stay dim, because a palette has no colour for the active tab's fill, which is how the app marks it.
     /// Terminal colours: designed for this theme from the app's own red, green, amber, blue and cyan, every
     /// colour at least 4.5:1 on its background.
-    public static let claudius = ThemePalette(
-        name: "Claudius", appearance: "dark",
+    public static let clayDark = ThemePalette(
+        name: "Clay Dark", appearance: "dark",
         background: "#191919", foreground: "#F2F3F5", cursor: "#F2F3F5", selection: "#3A3A3C",
         comment: "#818897", string: "#9BE963", keyword: "#CC7BF4", type: "#FBAE60", number: "#5EEDEE",
         function: "#70B8FF", variable: "#EBECEF", property: "#F57A85", accent: "#D97757",
@@ -1829,7 +1829,7 @@ public enum BuiltInThemes {
         miasma, matteBlack, solitude, lastHorizon,
         blackout,
         meridian,
-        windshieldDark, windshieldLight, clay, claudius,
+        windshieldDark, windshieldLight, clay, clayDark,
         sidewatch, porcelain,
         carbon, synthwave,
         oneDark, dracula, tokyoNight, catppuccin, rosePine, kanagawa, everforestDark, nord, gruvbox, ayu,

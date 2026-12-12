@@ -53,11 +53,11 @@ has a repository of its own, that repository's licence is given too.
 
 ## Designed for this package
 
-Beacon, Blackout, Carbon, Clay, Claudius, Foundry, Foundry Light, Frost, Gelato, Lilac,
+Beacon, Blackout, Carbon, Clay, Clay Dark, Foundry, Foundry Light, Frost, Gelato, Lilac,
 Meridian, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Synthwave, Windshield Dark, Windshield Light.
 
 These are original palettes under this package's own licence. Three start from a company's colours: Clay is built
-around the clay of Anthropic's mark, Claudius follows the dark appearance of Anthropic's Claude desktop app, its
+around the clay of Anthropic's mark, Clay Dark follows the dark appearance of Anthropic's Claude desktop app, its
 colours, its code blocks' syntax colours among them, sampled from the app on 11 and 12 December 2026, and Sidewatch starts
 from the text colours Notion publishes. Gelato and Navy were designed
 for Sidewatch by a friend of the project, who gave them to it under this licence.

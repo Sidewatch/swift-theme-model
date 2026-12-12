@@ -106,12 +106,12 @@ final class ButtonColorsTests: XCTestCase {
         }
     }
 
-    /// Every other built-in writes out the accent with the derived text, but Claudius, whose main button is the
+    /// Every other built-in writes out the accent with the derived text, but Clay Dark, whose main button is the
     /// near-white one of the app it follows; One Dark keeps its blue.
     func testTheOtherBuiltInsWriteOutTheDerivedButton() {
         let published = Set(authorsButtons.map(\.0.name))
         for theme in BuiltInThemes.all where !published.contains(theme.name) {
-            if theme.name == "Claudius" {
+            if theme.name == "Clay Dark" {
                 XCTAssertEqual(theme.buttonBackground, "#EFEFEF")
                 XCTAssertNotEqual(theme.buttonBackground, theme.accent, "not its blue")
             } else {

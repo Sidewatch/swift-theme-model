@@ -624,7 +624,7 @@ final class ThemeModelTests: XCTestCase {
         XCTAssertEqual(BuiltInThemes.all.count, 49)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 37)  // Claudius in; eleven taken out for harsh or weak contrast, or as look-alikes
+        XCTAssertEqual(dark.count, 37)  // Clay Dark in; eleven taken out for harsh or weak contrast, or as look-alikes
         // The point of the light additions: daylight work needs real options.
         XCTAssertEqual(light.count, 12)  // five taken out on the same grounds
         XCTAssertEqual(
@@ -923,7 +923,7 @@ final class ThemeModelTests: XCTestCase {
     /// of the six normal hues are the same colour.
     func testDesignedTerminalColoursAreLegibleAndDistinct() {
         let designed = [
-            "Blackout", "Carbon", "Synthwave", "Neon", "Foundry", "Frost", "Foundry Light", "Claudius",
+            "Blackout", "Carbon", "Synthwave", "Neon", "Foundry", "Frost", "Foundry Light", "Clay Dark",
         ]
         for name in designed {
             let t = try! XCTUnwrap(BuiltInThemes.all.first { $0.name == name })
