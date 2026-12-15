@@ -35,6 +35,11 @@ extension ThemeMockupCanvas {
         let lines = sample.lines
         fill(.background, "editor page", editor)
         fill(.gutterBackground, "gutter", CGRect(x: editor.minX, y: editor.minY, width: Layout.gutterWidth, height: editor.height))
+        // The hairline between the line numbers and the text, as the app draws it while the numbers show.
+        fill(
+            .foreground, "gutter edge",
+            CGRect(x: editor.minX + Layout.gutterWidth - 0.5, y: editor.minY, width: 0.5, height: editor.height),
+            opacity: hairlineOpacity)
         drawCaretLine()
         drawGuides()
         var stretches: [[(column: Int, length: Int, key: ThemeColorKey)]] = []
