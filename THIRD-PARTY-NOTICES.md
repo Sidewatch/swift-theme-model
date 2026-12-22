@@ -1,6 +1,6 @@
 # Third-party colour schemes
 
-`BuiltInThemes` holds 56 palettes: 29 were designed for this package, and the other 27 follow colour schemes
+`BuiltInThemes` holds 51 palettes: 28 were designed for this package, and the other 23 follow colour schemes
 other people published. This file credits each of those from its upstream's own licence file, read on
 11 December 2026. A licence is never written here from memory: a row is added with the repository open.
 
@@ -37,23 +37,10 @@ was changed.
 values here are those of Visual Studio Code's built-in Monokai theme, which Microsoft distributes under the MIT
 licence. Monokai Pro, his current product, is separate and proprietary, and nothing here is taken from it.
 
-## Schemes ported from Omarchy
-
-The palettes in this table are ported from themes Omarchy ships or shipped (omacom/omarchy, MIT, Copyright (c) David
-Heinemeier Hansson), each from its `colors.toml`. Omarchy's release notes say who made each theme. Where a theme
-has a repository of its own, that repository's licence is given too.
-
-| Palette | Made by, as Omarchy's release notes credit it | The theme's own repository | Syntax roles from |
-|---|---|---|---|
-| Miasma | @OldJobobo, v3.4.0, on the Miasma palette by xero | xero/miasma.nvim, CC0 1.0 (OldJobobo/omarchy-miasma-theme has no licence file) | xero/miasma.nvim |
-| Matte Black | @tahayvr, v1.4.0 | tahayvr/matteblack.nvim, MIT, Copyright (c) 2025 Taha Nejad | tahayvr/matteblack.nvim |
-| Solitude | @HANCORE-linux, v4.0.0 | HANCORE-linux/omarchy-solitude-theme, MIT, Copyright (c) 2026 HANCORE | ashen.nvim (codeberg.org/ficd/ashen.nvim), MIT, Copyright © 2025 Daniel Fichtinger, GitHub contributors |
-| Last Horizon | @HANCORE-linux, v4.0.0 | HANCORE-linux/omarchy-lasthorizon-theme, MIT, Copyright (c) 2025 HANCORE | none taken |
-
 ## Designed for this package
 
 Azure, Beacon, Blackout, Burgundy, Carbon, Carrot, Clay, Clay Dark, Forest, Foundry, Foundry Light, Frost, Gelato,
-Gojiberry, Hazed, Lilac, Meridian, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Slate, Spearmint, Synthwave,
+Gojiberry, Hazed, Lilac, Navy, Neon, Orchid, Peony, Porcelain, Sakura, Sidewatch, Slate, Spearmint, Synthwave,
 Windshield Dark, Windshield Light.
 
 These are original palettes under this package's own licence. Three start from a company's colours: Clay is built
@@ -105,8 +92,3 @@ Each MIT scheme and fixture above is used under these terms, with the copyright 
 > THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
 > CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 > DEALINGS IN THE SOFTWARE.
-
-## CC0 1.0
-
-Miasma's palette (xero/miasma.nvim) is dedicated to the public domain under CC0 1.0 Universal:
-https://creativecommons.org/publicdomain/zero/1.0/. It is credited here by choice.

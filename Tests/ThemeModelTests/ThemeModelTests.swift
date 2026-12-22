@@ -140,26 +140,6 @@ final class ThemeModelTests: XCTestCase {
         XCTAssertEqual(paper.function.uppercased(), "#1F5FA8")
     }
 
-    /// The Omarchy ports carry a real 16-colour terminal palette, as Omarchy's own terminals do, not
-    /// one colour sixteen times (Miasma's red is 685742, its bright white C2C2B0).
-    func testOmarchyPortsHaveRealTerminalColours() {
-        let ports = [
-            BuiltInThemes.miasma, BuiltInThemes.matteBlack, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
-        ]
-        for p in ports {
-            let ansi = [
-                p.ansiBlack, p.ansiRed, p.ansiGreen, p.ansiYellow, p.ansiBlue, p.ansiMagenta, p.ansiCyan, p.ansiWhite,
-                p.ansiBrightBlack, p.ansiBrightRed, p.ansiBrightGreen, p.ansiBrightYellow, p.ansiBrightBlue,
-                p.ansiBrightMagenta, p.ansiBrightCyan, p.ansiBrightWhite,
-            ].compactMap { $0?.uppercased() }
-            XCTAssertEqual(ansi.count, 16, p.name)
-            XCTAssertGreaterThanOrEqual(Set(ansi).count, 5, "\(p.name) has a one-colour terminal")
-            XCTAssertEqual(ansi.first, p.background.uppercased(), "\(p.name): ANSI black is the page, as Omarchy maps it")
-        }
-        XCTAssertEqual(BuiltInThemes.miasma.ansiRed?.uppercased(), "#685742")
-        XCTAssertEqual(BuiltInThemes.miasma.ansiBrightWhite?.uppercased(), "#C2C2B0")
-    }
-
     func testAppearanceDetection() throws {
         for name in lightThemes {
             let p = try XCTUnwrap(VSCodeThemeImporter.palette(from: try load(name), fallbackName: name))
@@ -337,14 +317,13 @@ final class ThemeModelTests: XCTestCase {
     }
 
     /// Built-in names are unique — the name is the picker's identity and the persisted
-    /// selection, so two palettes sharing one would collide in both. Added with
-    /// Meridian, which also must not reuse another built-in's accent + background pair.
+    /// selection, so two palettes sharing one would collide in both; nor do two share
+    /// an accent + background pair.
     func testBuiltInNamesAndSignatureColorsAreUnique() {
         let names = BuiltInThemes.all.map(\.name)
         XCTAssertEqual(Set(names).count, names.count, "duplicate built-in names: \(names)")
         let signatures = BuiltInThemes.all.map { "\($0.background.uppercased())|\($0.accent.uppercased())" }
         XCTAssertEqual(Set(signatures).count, signatures.count, "two built-ins share a background + accent pair")
-        XCTAssertTrue(names.contains("Meridian"))
     }
 
     /// Every built-in theme resolves to a full 16 valid hex colors — whether it
@@ -538,20 +517,10 @@ final class ThemeModelTests: XCTestCase {
                 XCTAssertGreaterThanOrEqual(d, 12, "\(all[i].name) vs \(all[j].name) ΔE \(String(format: "%.1f", d)) — near-duplicates")
             }
         }
-        // The new one specifically: further than the floor from everything, by a margin.
-        if let m = all.first(where: { $0.name == "Meridian" }) {
-            var nearest: (name: String, d: Double) = ("", .infinity)
-            for other in all where other.name != "Meridian" {
-                let d = distance(m, other)
-                if d < nearest.d { nearest = (other.name, d) }
-                XCTAssertGreaterThanOrEqual(d, 15, "Meridian vs \(other.name)")
-            }
-            print("Meridian's nearest built-in: \(nearest.name) ΔE \(String(format: "%.1f", nearest.d))")
-        }
         print("closest built-in pair: \(closest.a) vs \(closest.b) ΔE \(String(format: "%.1f", closest.d))")
     }
 
-    /// Every built-in paints code in more than one colour. Two Omarchy ports (Miasma, Matte Black)
+    /// Every built-in paints code in more than one colour. Two ports, since removed,
     /// shipped with all eight syntax roles equal to the foreground —
     /// their ANSI sets are one colour and "syntax derived from the ANSI set" made every token
     /// the foreground — so a Swift file under them read as plain text and the app's
@@ -583,48 +552,14 @@ final class ThemeModelTests: XCTestCase {
         }
     }
 
-    /// The four neutral Omarchy ports carry their source's syntax hues (not a ramp in one key), and
-    /// every role reads on the page: 4.5:1 for code, 3:1 for comments.
-    func testNeutralOmarchyPortsPaintSyntaxInTheirSourceHues() {
-        let themes = [
-            BuiltInThemes.matteBlack, BuiltInThemes.miasma, BuiltInThemes.solitude, BuiltInThemes.lastHorizon,
-        ]
-        for t in themes {
-            let roles = [t.string, t.keyword, t.type, t.number, t.function, t.variable, t.property]
-            // Hue families (30-degree bins) among the roles that carry a colour at all.
-            var bins = Set<Int>()
-            for hex in roles {
-                let c = rgb(hex)
-                let maxC = max(c.r, c.g, c.b), minC = min(c.r, c.g, c.b), delta = maxC - minC
-                guard maxC > 0, delta / maxC > 0.15 else { continue }
-                var hue: Double
-                if maxC == c.r {
-                    hue = (c.g - c.b) / delta
-                } else if maxC == c.g {
-                    hue = (c.b - c.r) / delta + 2
-                } else {
-                    hue = (c.r - c.g) / delta + 4
-                }
-                hue = (hue * 60).truncatingRemainder(dividingBy: 360)
-                bins.insert(Int((hue < 0 ? hue + 360 : hue) / 30))
-            }
-            XCTAssertGreaterThanOrEqual(bins.count, 2, "\(t.name): syntax spans \(bins.count) hue family")
-            for hex in roles {
-                XCTAssertGreaterThanOrEqual(contrast(hex, t.background), 4.5, "\(t.name): \(hex) on \(t.background)")
-            }
-            XCTAssertGreaterThanOrEqual(contrast(t.comment, t.background), 3.0, "\(t.name): comment \(t.comment)")
-        }
-    }
-
     func testBuiltInThemeInventory() {
         // Pins the inventory; `testBuiltInThemesAreMeasurablyDistinct` proves the themes are
         // distinct (near-duplicates under ~12 mean CIE76 ΔE are hard to tell apart in use and are
-        // not kept). Omarchy themes already covered here under their own names keep ours;
-        // Ristretto is left out because the name belongs to a commercial Monokai Pro variant.
-        XCTAssertEqual(BuiltInThemes.all.count, 56)
+        // not kept).
+        XCTAssertEqual(BuiltInThemes.all.count, 51)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 41)  // Clay Dark in; twelve taken out for harsh or weak contrast, as look-alikes, or on taste
+        XCTAssertEqual(dark.count, 36)  // Clay Dark in; seventeen taken out for harsh or weak contrast, as look-alikes, or on taste
         // The point of the light additions: daylight work needs real options.
         XCTAssertEqual(light.count, 15)  // five taken out on the same grounds
         XCTAssertEqual(

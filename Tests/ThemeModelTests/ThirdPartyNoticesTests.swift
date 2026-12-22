@@ -47,7 +47,6 @@ final class ThirdPartyNoticesTests: XCTestCase {
     func testEveryBuiltInIsCreditedOrListedAsOursAndNeverBoth() throws {
         let text = try notices()
         let credited = Set(palettes(rows(under: "Schemes read from their own repositories", in: text)))
-            .union(palettes(rows(under: "Schemes ported from Omarchy", in: text)))
         let ours = Set(originals(in: text))
         let builtIn = Set(BuiltInThemes.all.map(\.name))
         XCTAssertEqual(builtIn.subtracting(credited.union(ours)).sorted(), [], "in neither list")
@@ -60,7 +59,6 @@ final class ThirdPartyNoticesTests: XCTestCase {
     func testTheCountsItOpensWithAreTheListsOwn() throws {
         let text = try notices()
         let credited = Set(palettes(rows(under: "Schemes read from their own repositories", in: text)))
-            .union(palettes(rows(under: "Schemes ported from Omarchy", in: text)))
         XCTAssertTrue(text.contains("holds \(BuiltInThemes.all.count) palettes"), "the total")
         XCTAssertTrue(text.contains("\(originals(in: text).count) were designed for this package"), "our own")
         XCTAssertTrue(text.contains("the other \(credited.count) follow"), "the credited")
@@ -77,13 +75,6 @@ final class ThirdPartyNoticesTests: XCTestCase {
             XCTAssertFalse(row.contains(""), row[0])
             XCTAssertTrue(["MIT", "MIT/X11"].contains(row[3]), "\(row[0]): \(row[3])")
         }
-        let ported = rows(under: "Schemes ported from Omarchy", in: text)
-        XCTAssertFalse(ported.isEmpty)
-        for row in ported {
-            XCTAssertEqual(row.count, 4, row[0])
-            XCTAssertFalse(row.contains(""), row[0])
-            XCTAssertTrue(row[2].contains("MIT") || row[2].contains("CC0 1.0"), "\(row[0]): \(row[2])")
-        }
-        XCTAssertTrue(text.contains("## The MIT License") && text.contains("## CC0 1.0"))
+        XCTAssertTrue(text.contains("## The MIT License"))
     }
 }
