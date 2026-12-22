@@ -1,6 +1,6 @@
 # Third-party colour schemes
 
-`BuiltInThemes` holds 57 palettes: 29 were designed for this package, and the other 28 follow colour schemes
+`BuiltInThemes` holds 56 palettes: 29 were designed for this package, and the other 27 follow colour schemes
 other people published. This file credits each of those from its upstream's own licence file, read on
 11 December 2026. A licence is never written here from memory: a row is added with the repository open.
 
@@ -32,7 +32,6 @@ was changed.
 | Vitesse Dark, Vitesse Light | Vitesse | antfu/vscode-theme-vitesse | MIT | Copyright (c) 2020 Primer; Copyright (c) 2021 Anthony Fu |
 | Houston | Houston | withastro/houston-vscode | MIT | Copyright (c) 2022 The Astro Technology Company |
 | Aura | Aura | daltonmenezes/aura-theme | MIT | Copyright (c) 2021 - * Dalton Menezes |
-| Flexoki Dark | Flexoki, by Steph Ango: https://stephango.com/flexoki | kepano/flexoki | MIT | Copyright (c) 2023 Steph Ango |
 
 **Monokai.** Wimer Hazenberg (monokai.com) created Monokai and publishes no licence for the 2006 scheme. The
 values here are those of Visual Studio Code's built-in Monokai theme, which Microsoft distributes under the MIT

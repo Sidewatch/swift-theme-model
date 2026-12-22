@@ -2259,35 +2259,6 @@ public enum BuiltInThemes {
         paneDivider: "#FFFFFF1F", sidebarSelection: "#29253C"
     )
 
-    /// Flexoki Dark — Steph Ango's inky scheme (MIT, kepano/flexoki,
-    /// `vscode/Flexoki-Dark-color-theme.json`, read with ``VSCodeThemeImporter``). The accent is its
-    /// button cyan.
-    /// Terminal colours: the project's own terminal port (`kitty/flexoki_dark.conf`): the 600 shades
-    /// as the normal colours, the 400 shades as the bright ones.
-    /// Indent guides: the file's `editorIndentGuide.background1`.
-    /// Git colours: kepano/flexoki at 8d723ba, `vscode/Flexoki-Dark-color-theme.json` (its `editorGutter` change-bar colours).
-    /// Button: kepano/flexoki at 8d723ba, `vscode/Flexoki-Dark-color-theme.json` (`button.background`, `button.foreground`).
-    public static let flexokiDark = ThemePalette(
-        name: "Flexoki Dark", appearance: "dark",
-        background: "#100F0F", foreground: "#CECDC3", cursor: "#CECDC3", selection: "#363533",
-        comment: "#878580", string: "#3AA99F", keyword: "#879A39", type: "#D0A215", number: "#8B7EC8",
-        function: "#DA702C", variable: "#CECDC3", property: "#4385BE", accent: "#3AA99F",
-        sidebarBackground: "#100F0F", sidebarText: "#CECDC3", tabBarBackground: "#100F0F",
-        tabText: "#878580", tabActiveText: "#CECDC3", border: "#343331",
-        gutterBackground: "#100F0F", gutterText: "#403E3C", gutterActiveText: "#CECDC3",
-        statusBackground: "#100F0F", statusText: "#CECDC3",
-        ansiBlack: "#100F0F", ansiRed: "#AF3029", ansiGreen: "#66800B", ansiYellow: "#AD8301",
-        ansiBlue: "#205EA6", ansiMagenta: "#A02F6F", ansiCyan: "#24837B", ansiWhite: "#878580",
-        ansiBrightBlack: "#6F6E69", ansiBrightRed: "#D14D41", ansiBrightGreen: "#879A39", ansiBrightYellow: "#D0A215",
-        ansiBrightBlue: "#4385BE", ansiBrightMagenta: "#CE5D97", ansiBrightCyan: "#3AA99F", ansiBrightWhite: "#CECDC3",
-        selectionText: "#CECDC3", identifier: "#A0B5C1",
-        indentGuide: "#343331", activeIndentGuide: "#62615D",
-        gitAdded: "#879A39", gitModified: "#3AA99F", gitDeleted: "#D14D41",
-        buttonBackground: "#3AA99F", buttonForeground: "#100F0F",
-        secondaryButtonBackground: "#3A3937", secondaryButtonForeground: "#CECDC3",
-        paneDivider: "#FFFFFF1F", sidebarSelection: "#363533"
-    )
-
     /// Every built-in theme, for populating a picker.
     public static let all: [ThemePalette] = [
         // Sidewatch originals.
@@ -2309,7 +2280,7 @@ public enum BuiltInThemes {
         frost, catppuccinLatte, githubLight, gruvboxLight,
         vscodeLightPlus, foundryLight,
         // Published themes of the 2020s, each read from its authors' own VS Code file.
-        poimandres, vitesseDark, houston, aura, flexokiDark,
+        poimandres, vitesseDark, houston, aura,
         vitesseLight, tokyoNightLight,
     ]
 }

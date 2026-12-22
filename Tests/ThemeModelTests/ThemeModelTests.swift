@@ -621,10 +621,10 @@ final class ThemeModelTests: XCTestCase {
         // distinct (near-duplicates under ~12 mean CIE76 ΔE are hard to tell apart in use and are
         // not kept). Omarchy themes already covered here under their own names keep ours;
         // Ristretto is left out because the name belongs to a commercial Monokai Pro variant.
-        XCTAssertEqual(BuiltInThemes.all.count, 57)
+        XCTAssertEqual(BuiltInThemes.all.count, 56)
         let light = BuiltInThemes.all.filter { !$0.isDark }
         let dark = BuiltInThemes.all.filter { $0.isDark }
-        XCTAssertEqual(dark.count, 42)  // Clay Dark in; eleven taken out for harsh or weak contrast, or as look-alikes
+        XCTAssertEqual(dark.count, 41)  // Clay Dark in; twelve taken out for harsh or weak contrast, as look-alikes, or on taste
         // The point of the light additions: daylight work needs real options.
         XCTAssertEqual(light.count, 15)  // five taken out on the same grounds
         XCTAssertEqual(
@@ -814,13 +814,13 @@ final class ThemeModelTests: XCTestCase {
             (BuiltInThemes.everforestDark, "#9aa79d20"),
             (BuiltInThemes.vscodeDarkPlus, "#e3e4e229"), (BuiltInThemes.vscodeLightPlus, "#33333333"),
             (BuiltInThemes.poimandres, "#303340"), (BuiltInThemes.vitesseDark, "#ffffff15"), (BuiltInThemes.vitesseLight, "#00000015"),
-            (BuiltInThemes.houston, "#343841"), (BuiltInThemes.aura, "#2d2d2d"), (BuiltInThemes.flexokiDark, "#343331"),
+            (BuiltInThemes.houston, "#343841"), (BuiltInThemes.aura, "#2d2d2d"),
         ]
     }
 
     /// A published theme wears its authors' guide colour, laid over its own page.
     func testPublishedBuiltInsWearTheirAuthorsGuideColour() {
-        XCTAssertEqual(authorsGuides.count, 21)
+        XCTAssertEqual(authorsGuides.count, 20)
         for (theme, written) in authorsGuides {
             let laid = VSCodeThemeImporter.hex6(written, over: theme.background)?.uppercased()
             XCTAssertEqual(theme.indentGuide, laid, theme.name)
@@ -832,7 +832,7 @@ final class ThemeModelTests: XCTestCase {
     func testTheOtherBuiltInsWriteOutTheDerivedGuide() {
         let published = Set(authorsGuides.map(\.0.name))
         let others = BuiltInThemes.all.filter { !published.contains($0.name) && !FriendDesignedThemes.names.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 21 - FriendDesignedThemes.names.count)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 20 - FriendDesignedThemes.names.count)
         for theme in others {
             XCTAssertEqual(
                 theme.indentGuide, ThemePalette.blendHex(theme.background, toward: theme.foreground, fraction: 0.09), "\(theme.name)")

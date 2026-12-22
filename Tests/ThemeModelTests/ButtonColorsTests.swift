@@ -72,7 +72,6 @@ final class ButtonColorsTests: XCTestCase {
             (BuiltInThemes.catppuccinLatte, "#8839ef", "#dce0e8"),
             (BuiltInThemes.dracula, "#44475A", "#F8F8F2"),
             (BuiltInThemes.everforestDark, "#a7c080", "#2d353b"),
-            (BuiltInThemes.flexokiDark, "#3AA99F", "#100F0F"),
             (BuiltInThemes.githubDark, "#238636", "#ffffff"),
             (BuiltInThemes.githubLight, "#1f883d", "#ffffff"),
             (BuiltInThemes.houston, "#4bf3c8", "#17191e"),
@@ -91,7 +90,7 @@ final class ButtonColorsTests: XCTestCase {
     /// (Dracula's and Poimandres' greys), when it is the accent; its text is theirs, laid over the button,
     /// unless they set none or one that reads under 3:1 there, when it is derived.
     func testPublishedBuiltInsWearTheirAuthorsButton() throws {
-        XCTAssertEqual(authorsButtons.count, 18)
+        XCTAssertEqual(authorsButtons.count, 17)
         for (theme, background, foreground) in authorsButtons {
             let theirs = try XCTUnwrap(VSCodeThemeImporter.hex6(background, over: theme.background)?.uppercased())
             let standsOff = (ColorDifference.ciede2000(theirs, theme.background) ?? 0) >= 20

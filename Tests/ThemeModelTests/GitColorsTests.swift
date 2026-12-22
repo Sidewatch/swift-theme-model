@@ -90,7 +90,6 @@ final class GitColorsTests: XCTestCase {
             (BuiltInThemes.catppuccinLatte, "#40a02b", "#df8e1d", "#d20f39"),
             (BuiltInThemes.dracula, "#50FA7B80", "#8BE9FD", "#FF5555"),
             (BuiltInThemes.everforestDark, "#a7c080", "#7fbbb3", "#e67e80"),
-            (BuiltInThemes.flexokiDark, "#879A39", "#3AA99F", "#D14D41"),
             (BuiltInThemes.githubDark, "#3fb950", "#d29922", "#f85149"),
             (BuiltInThemes.githubLight, "#1a7f37", "#9a6700", "#cf222e"),
             (BuiltInThemes.houston, "#4bf3c8", "#ffd493", "#f4587e"),
@@ -106,7 +105,7 @@ final class GitColorsTests: XCTestCase {
 
     /// A published theme wears its authors' git colours, laid over its own page.
     func testPublishedBuiltInsWearTheirAuthorsGitColours() {
-        XCTAssertEqual(authorsColours.count, 17)
+        XCTAssertEqual(authorsColours.count, 16)
         for (theme, added, modified, deleted) in authorsColours {
             let laid = [added, modified, deleted].map { VSCodeThemeImporter.hex6($0, over: theme.background)?.uppercased() }
             XCTAssertEqual([theme.gitAdded, theme.gitModified, theme.gitDeleted], laid, theme.name)
@@ -121,7 +120,7 @@ final class GitColorsTests: XCTestCase {
         let published = Set(authorsColours.map(\.0.name))
         let chosen: Set<String> = FriendDesignedThemes.names.union(["Clay Dark"])
         let others = BuiltInThemes.all.filter { !published.contains($0.name) && !chosen.contains($0.name) }
-        XCTAssertEqual(others.count, BuiltInThemes.all.count - 17 - chosen.count)
+        XCTAssertEqual(others.count, BuiltInThemes.all.count - 16 - chosen.count)
         XCTAssertEqual(
             [BuiltInThemes.clayDark.gitAdded, BuiltInThemes.clayDark.gitModified, BuiltInThemes.clayDark.gitDeleted],
             [BuiltInThemes.clayDark.resolvedGitAdded, "#D9A54A", BuiltInThemes.clayDark.resolvedGitDeleted])
